@@ -17,10 +17,11 @@ def stamp(root):
     atlas = root + 'models/atlas.json'                       # the list of 3D models carries their fingerprints too
     with open(atlas, encoding='utf-8') as f:
         a = json.load(f)
+    same = {}
     for p in a['packs'].values():
         p['h'] = mark(root + 'models/' + p['file'])
-        if p.get('z'):
-            p['z']['h'] = mark(root + 'models/' + p['z']['file'])
+        if p.get('z'):                                       # the squeezed copy goes by the model inside it, so a different zip program does not look like a new model
+            p['z']['h'] = same['models/' + p['z']['file']] = p['h']
     with open(atlas, 'w', encoding='utf-8') as f:
         json.dump(a, f, separators=(',', ':'), ensure_ascii=False)
     files = {}
@@ -29,7 +30,7 @@ def stamp(root):
         for n in sorted(names):
             path = os.path.relpath(os.path.join(here, n), root).replace(os.sep, '/')
             if n[0] != '.' and path not in SKIP:
-                files[path] = mark(os.path.join(here, n))
+                files[path] = same.get(path) or mark(os.path.join(here, n))
     with open(root + 'sw.js', encoding='utf-8') as f:
         s = f.read()
     s, n = re.subn(r'^const FILES = .*;$', lambda m: 'const FILES = ' + json.dumps(files, separators=(',', ':'), sort_keys=True) + ';', s, count=1, flags=re.M)
