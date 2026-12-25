@@ -19,14 +19,36 @@ Open http://localhost:8080. To try a live class, open it in two windows, start a
 
 ## Put it online
 
-Any host that runs Node and allows WebSockets will do.
+### The app, on GitHub Pages
 
-- **Render, Railway, Fly.io and similar:** connect this repository. Build command `npm install`, start command `npm start`. The server listens on `PORT`.
+GitHub can host the app itself, free for a public repository. This is done once:
+
+1. Open **Settings > Pages** in this repository.
+2. Under "Build and deployment", set the source to **Deploy from a branch**.
+3. Choose the branch `gh-pages` and the folder `/ (root)`, then press **Save**.
+
+A minute or two later the app is at https://elighty01.github.io/Bodybase/. After that, every change on `main` reaches the site by itself: `.github/workflows/site.yml` compiles the lessons, stops if one of them names a structure that is not in the 3D model, and updates `gh-pages`.
+
+### Live classes, on a small room server
+
+GitHub Pages hands out files and runs no programs. Live classes and room games need a program that passes messages between phones, and `server.js` is that program. Until there is one, the Class screen says that live classes are not switched on, and everything else works.
+
+1. [Set up a free room server on Render](https://render.com/deploy?repo=https://github.com/Elighty01/Bodybase). `render.yaml` holds the settings, so there is nothing to fill in.
+2. Copy the address Render gives it. It ends in `.onrender.com`.
+3. Put that address between the quotes in `public/config.json` and commit the change.
+
+Render's free servers sleep after 15 quiet minutes and take about a minute to wake. The app wakes the server as soon as somebody opens the app, and tells anyone who still has to wait.
+
+### Or everything on one server
+
+Any host that runs Node and allows WebSockets can serve the app and the rooms together. Leave `public/config.json` as it is.
+
+- **Render, Railway, Fly.io and similar:** build command `npm install`, start command `npm start`. The server listens on `PORT`.
 - **Your own server:** `docker build -t bodybase . && docker run -p 8080:8080 bodybase`, then put HTTPS in front of it. Browsers only allow offline use and installing to the home screen over HTTPS.
 
-Once it is online, people can add it to their home screen. Lessons they have opened keep working without a connection. Live rooms always need one.
+Settings, all optional: `PORT` (default 8080), `MAX_PEOPLE` in one room (default 80), and `APP_URL`, the app's address when this server only carries rooms.
 
-Settings, all optional: `PORT` (default 8080), `MAX_PEOPLE` in one room (default 80).
+However it is hosted, people can add the app to their home screen. Lessons they have opened keep working without a connection. Live rooms always need one.
 
 ## What is where
 
@@ -36,11 +58,16 @@ Settings, all optional: `PORT` (default 8080), `MAX_PEOPLE` in one room (default
 | `server.js` | Serves `public/` and passes messages between people in a room |
 | `content/` | Every lesson, quiz, clinical case and structure note, as text you can edit |
 | `tools/content.py` | Turns `content/` into the app's data and checks every structure name |
+| `tools/site.py` | Makes the copy for GitHub Pages, in `_site/` |
+| `public/config.json` | The address of the room server, when it is not the server that serves the app |
+| `render.yaml` | Settings for the free room server |
 | `blender/` | The Python and Blender scripts that made the 3D models and course covers |
 
 ## Change or add lessons
 
-Edit the files in `content/`, then run `python3 tools/content.py`. It rebuilds `public/data/` and lists any structure name that does not exist in the 3D model. `content/README.md` explains the format.
+Edit the files in `content/`. `content/README.md` explains the format. If the site is on GitHub Pages, commit the change to `main` and the site updates itself.
+
+To see it on your own computer first, run `python3 tools/content.py`. It rebuilds `public/data/` and lists any structure name that does not exist in the 3D model. After changing anything else in `public/`, run `python3 tools/stamp.py`, so that phones which already have the app notice.
 
 ## Good to know
 

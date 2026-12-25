@@ -91,7 +91,7 @@ export class Stage {
   load(name) {                                   // fetch and unpack one pack; repeat calls share the work
     const pk = this.packs[name]; if (!pk) return Promise.reject(new Error('no pack ' + name)); if (pk.promise) return pk.promise;
     pk.state = 'loading'; return pk.promise = (async () => {
-      const buf = await this.fetchPack(pk); await this.decoder.ready; const m = pk.meta, L = m.len; let o = 0; const cut = n => buf.subarray(o, o += n), D = this.decoder;
+      const buf = await this.fetchPack(pk), m = pk.meta, L = m.len; if (buf.length !== m.bytes) throw new Error('version'); await this.decoder.ready; let o = 0; const cut = n => buf.subarray(o, o += n), D = this.decoder;
       const vb = (n, st) => { const t = new Uint8Array(m.v * st); D.decodeVertexBuffer(t, m.v, st, cut(n)); return t.buffer; };
       const A = new Uint16Array(vb(L[0], 8)), B = new Int16Array(vb(L[1], 4)), C = new Uint8Array(vb(L[2], 4)), F = L[3] ? new Int16Array(vb(L[3], 4)) : null;
       const ib = (n, c) => { const t = new Uint8Array(c * 4); D.decodeIndexBuffer(t, c, 4, cut(n)); return new Uint32Array(t.buffer); }; pk.I0 = ib(L[4], m.i[0]); pk.I1 = ib(L[5], m.i[1]); pk.A = A;
@@ -102,9 +102,9 @@ export class Stage {
     })().catch(e => { pk.state = 'error'; pk.promise = null; this.emit('packerror', { name, e }); throw e; });
   }
   async fetchPack(pk) {
-    const m = pk.meta, r = await fetch(this.base + m.file); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const m = pk.meta, z = m.z && globalThis.DecompressionStream ? m.z : null, r = await fetch(this.base + (z ? z.file + '?v=' + z.h : m.file + (m.h ? '?v=' + m.h : ''))); if (!r.ok) throw new Error('HTTP ' + r.status);
     if (m.file.endsWith('.json')) { const t = await this.progress(r, pk, m.wire || m.bytes); const b = JSON.parse(new TextDecoder().decode(t)).b64; if (Uint8Array.fromBase64) return Uint8Array.fromBase64(b); const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-    return this.progress(r, pk, m.bytes);
+    const b = await this.progress(r, pk, z ? z.bytes : m.bytes); return z && b[0] === 31 && b[1] === 139 ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : b;   // a host that only hands out files gets ready-squeezed copies
   }
   async progress(r, pk, total) {
     if (!r.body?.getReader) { const b = new Uint8Array(await r.arrayBuffer()); pk.got = 1; this.emit('progress', pk); return b; }

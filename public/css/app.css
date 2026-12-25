@@ -107,5 +107,5 @@ claude-share{--claude-color:var(--bone);--claude-background:var(--lift);--claude
 .half.lock{filter:grayscale(.8) brightness(.8)}
 .sheet>.row,.sheet>.acts,.sheet>.btn,.sheet>.cta{flex:none}.polling .sheet.tabbed.fit:not(.pollb){display:none}
 .asking>.sheet:not(.tutor){display:none}
-.shut{background:var(--lift);color:var(--bone);margin:6px 0 4px}.shut p{margin-top:5px;color:#c9ddd6}claude-share[hidden]{display:none}
+.shut{background:var(--lift);color:var(--bone);margin:6px 0 4px}.shut p{margin-top:5px;color:#c9ddd6}.wake{height:6px;border-radius:3px;background:rgba(0,0,0,.22);overflow:hidden;margin:14px 0 4px}.wake i{display:block;height:100%;width:34%;border-radius:3px;background:var(--mint2);animation:wake 1.7s ease-in-out infinite alternate}@keyframes wake{to{transform:translateX(196%)}}@media (prefers-reduced-motion:reduce){.wake i{animation:none;width:100%;opacity:.6}}claude-share[hidden]{display:none}
 @media (max-width: 345px) { .word { font-size: 18px; } }

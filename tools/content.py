@@ -158,3 +158,7 @@ paths=json.load(open(W+'tools/paths.json'))
 seen=json.load(open(W+'tools/hide.json')); hide,peel=seen['hide'],seen['peel']                       # structures nobody could tap from outside: asked by name instead (made by a render check)
 json.dump(dict(sets=sets,courses=idx,cases=cases,routes=routes,paths=paths,hide=hide,peel=peel),open(OUT+'core.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(info,open(OUT+'info.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(idx),'courses',dict(tot),'|',len(sets),'sets',len(info),'notes',len(cases),'cases',len(routes),'routes'); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')
+
+from stamp import stamp
+if err: sys.exit('Fix these, then run it again.')
+stamp(W+'public')

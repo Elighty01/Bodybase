@@ -1,6 +1,6 @@
 # Writing lessons
 
-Each `c_<id>.txt` file is one course. `order.txt` sets the order of the courses. After any change run `python3 tools/content.py`.
+Each `c_<id>.txt` file is one course. `order.txt` sets the order of the courses. After any change run `python3 tools/content.py`. If the site is on GitHub Pages you can skip that: commit the change to `main`, and the site compiles it.
 
 ```
 @course The heart|One line that sells it

@@ -1,0 +1,16 @@
+# The free room server for live classes, on render.com. The app itself can stay on GitHub Pages.
+services:
+  - type: web
+    name: bodybase-rooms
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_URL            # people who open the room server's own address are sent here
+        value: https://elighty01.github.io/Bodybase/

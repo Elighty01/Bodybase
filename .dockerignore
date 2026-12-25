@@ -3,4 +3,6 @@ blender
 content
 tools
 docs
+_site
 .git
+.github

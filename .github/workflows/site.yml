@@ -1,0 +1,44 @@
+# Keeps the GitHub Pages copy up to date: every change on main is compiled and sent to the gh-pages branch.
+# Pages has to be switched on once, in Settings > Pages: deploy from the branch gh-pages, folder / (root).
+name: Update the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compile the lessons and build the site
+        run: |
+          python3 tools/content.py
+          python3 tools/site.py
+
+      - name: Send it to the gh-pages branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd _site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+
+      # GitHub does not always rebuild Pages after a push made by a workflow, so ask for it. Harmless while Pages is off.
+      - name: Ask Pages for a fresh build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent || echo "Pages is not switched on yet."

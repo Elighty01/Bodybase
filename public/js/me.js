@@ -3,6 +3,7 @@ import { h, ib, icon, clear, sfx, toast, modal, sheetHead, plural, sideName, ric
 import { D, SYS, note, lessonsWith, loadInfo } from './data.js';
 import { S, save, level, streak, due, known, mastery, today, weekXp, weekKey, reset, cloud, leaveBoard } from './store.js';
 import { locate } from './tutor.js';
+import { hosted } from './net.js';
 
 const count = n => n.toLocaleString('en-GB');
 export function me(A, root) {
@@ -14,7 +15,10 @@ export function me(A, root) {
     h('h2', 'Your sets'), h('p.lead', 'Make a deck from any structures, then play it alone or run it with a class.'), sets, h('div.row.wrap.gapt', h('button.btn.sm', { onclick: () => paste(A, draw) }, icon('list'), 'Make one from a list')), board, h('h2', 'About'), about())));
   function draw() { clear(sets, S.sets.map(s => h('div.gamec', h('span.gi', icon('star')), h('div.grow', h('b', s.t), h('small', plural(s.m.length, 'structure'))), h('button.btn.bone.sm', { onclick: () => s.m.length > 3 ? A.play({ mode: 'mix', custom: s.m, title: s.t, vs: 'solo' }) : toast('Add at least four structures first.') }, 'Play'), ib('gear', 'Edit ' + s.t, () => edit(A, s, draw))))); } draw(); drawBoard(board);
 }
-export const share = (w = 'Share') => { const t = document.createElement('claude-share'); t.hidden = true; t.append(h('button.btn.sm', icon('share'), w)); return t; };   // the app shows this only where sharing is offered
+export const address = () => location.origin + location.pathname.replace(/index\.html$/, '');
+export const send = async (text, url) => { if (navigator.share) return navigator.share({ title: 'Bodybase', text, url }).catch(() => {}); try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Copied. Paste it wherever you like.', 'good'); } catch { toast(url, '', 6000); } };
+export const share = (w = 'Share') => {              // on a web host: the phone's own share sheet. Inside Claude: its sharing, shown only where it is offered
+  if (hosted) return h('button.btn.sm', { onclick: () => send('Learn anatomy on a 3D body you can peel, slice and play with.', address()) }, icon('share'), w); const t = document.createElement('claude-share'); t.hidden = true; t.append(h('button.btn.sm', icon('share'), w)); return t; };
 
 // ---------- a deck from a pasted list: a tutor can drop in a syllabus ----------
 function paste(A, done) {
