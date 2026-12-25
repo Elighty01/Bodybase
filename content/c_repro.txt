@@ -1,0 +1,58 @@
+@course Reproduction|The organs that make the next generation, explained plainly
+@lesson Uterus, tubes and ovaries|7
+V s=@fempelvis; g=female|Urinary bladder,female|Rectum,female|Sacrum,female|Coccyx; az=10; el=20; f=@fempelvis; l=female|Uterus,female|Ovary,female|Uterine (fallopian) tube,female|Cervix; z=1.08
+- A small set of organs with a big job|The female reproductive organs sit deep in the pelvis, between the bladder in front and the rectum behind. Two **ovaries**, two **tubes**, one **uterus**, one **vagina**.
+~ An upside-down pear|x-pear|The uterus has the size and shape of a small pear hanging upside down. The wide end is at the top, the narrow neck points down, and the core is the cavity. Hold a pear by its stalk and you have it.|Flesh>Myometrium, thick muscle>female|Uterus;Core>Uterine cavity>female|Uterus;Pips>Endometrium, the lining>female|Uterus;Stalk end>Cervix>female|Cervix;Leaves>Ovaries and tubes>female|Ovary+female|Uterine (fallopian) tube|az=14;el=8
+V h=female|Uterus,female|Cervix; l=female|Uterus,female|Cervix,female|Vagina; d=.3; az=70; el=10; g=female|Urinary bladder,female|Rectum
+- It leans forward|In most women the uterus tips forward and rests on the bladder. That is why a growing pregnancy means more trips to the toilet. In about one woman in five it tips backwards, which is normal.
+V h=female|Ovary,female|Uterine (fallopian) tube; l=female|Ovary:L,female|Uterine (fallopian) tube:L; az=10; el=20
+- Fingers that catch|Each **ovary** is the size of an almond. The tube is not joined to it. Its open end has fringes, **fimbriae**, that sweep over the ovary and catch the egg, like a hand catching a ball.
+V fx=flow:egg; h=female|Uterine (fallopian) tube
+- The meeting place|An egg lives about a day. Sperm can wait up to five. They usually meet in the widest part of the **tube**, not in the uterus. The fertilised egg takes about a week to travel down and settle in the lining.
++ In the wrong place|If the embryo settles in the tube, it is an **ectopic pregnancy**. It cannot survive, and as it grows it can burst the tube and cause deadly bleeding. Lower belly pain in someone who has missed a period needs urgent care.
+V! s=@fempelvis; g=female|Urinary bladder,female|Rectum; az=10; el=20; f=@fempelvis
+! Tap an ovary|female|Ovary|The **ovaries** release eggs and make oestrogen and progesterone.
+> Follow the egg|Ovary>Fimbriae>Ampulla of the tube>Isthmus of the tube>Uterus|Caught, met, carried, settled.
+? Where does fertilisation usually happen?|*Uterine tube|Uterus|Ovary|Vagina|!In its widest part, the **ampulla**.
+
+@lesson The monthly cycle|6
+V s=@fempelvis; az=14; el=16; f=@fempelvis; h=female|Uterus; l=female|Uterus>Lining sheds; d=.3
+- A room prepared for a guest|Each month the uterus prepares a soft bed in case an embryo arrives. If nobody comes, it strips the bed and starts again. Day 1 is the first day of bleeding. An average cycle is 28 days, but 21 to 35 is normal.
+V h=female|Ovary; l=female|Ovary>Follicle grows
+- Days 1 to 13: growing|The pituitary sends **FSH**, which wakes a few follicles in the ovary. They make **oestrogen**, which rebuilds the lining. One follicle wins the race.
+V fx=flow:egg; l=female|Ovary>Egg released
+- About day 14: release|Oestrogen peaks and triggers a surge of **LH**. A day or so later the egg bursts out: **ovulation**. It comes about **14 days before the next period**, not always on day 14.
+V fx=-; h=female|Ovary,female|Uterus; l=female|Uterus>Lining thickens,female|Ovary>Corpus luteum
+- Days 15 to 28: waiting|The empty follicle turns into a yellow gland, the **corpus luteum**, and makes **progesterone**: pro-gestation. It keeps the lining thick. With no pregnancy it fades after two weeks, hormones fall, and the lining sheds.
+. Four hormones|FSH=Grows the follicle;Oestrogen=Rebuilds the lining;LH=Triggers ovulation;Progesterone=Holds the lining ready
++ When periods hurt too much|In **endometriosis** tissue like the lining grows outside the uterus and bleeds with every cycle, causing pain and scarring. It affects about one woman in ten, and takes years to diagnose because severe pain is too often called normal. It is not.
+V h=-; l=-; d=0
+> Order the events|Period starts>Follicle grows>LH surge>Ovulation>Corpus luteum forms|Shed, grow, surge, release, wait.
+? Which hormone surge triggers ovulation?|*LH|FSH|Progesterone|Insulin|!**L**H for **l**aunch.
+? A pregnancy test detects|*hCG, made by the embryo's tissue|LH|oestrogen|adrenaline|!hCG tells the corpus luteum to keep working.
+
+@lesson The male pathway|5
+V s=@malerep,Urinary bladder,Ureter; g=sys:skeletal; az=58; el=6; f=Prostate,Testis,Urinary bladder; l=Testis:L,Epididymis:L,Vas deferens:L,Prostate; z=1.1
+- Kept cool on purpose|The **testes** make about a thousand sperm with every heartbeat. They hang outside because sperm need to be about 2 to 3 degrees cooler than the body.
+V h=Epididymis:L; l=Epididymis:L; d=.3
+- Finishing school|New sperm cannot swim. They spend about two weeks in the [[Epididymis]], a tube six metres long coiled behind the testis, and learn.
+V h=Vas deferens:L,Seminal vesicle:L,Prostate; l=Vas deferens:L,Seminal vesicle:L,Prostate; fx=flow:sperm; f=Prostate,Testis,Urinary bladder,Seminal vesicle
+- The long way round|The [[Vas deferens]] carries them up over the pubic bone, behind the bladder and through the prostate. On the way, glands add fluid: sugar from the [[Seminal vesicle]], a thin milky fluid from the [[Prostate]]. Sperm are only a few per cent of semen.
+" SEVEN UP|**S**eminiferous tubules, **E**pididymis, **V**as deferens, **E**jaculatory duct, **N**othing, **U**rethra, **P**enis. The nothing is just there to make the word.
++ A twisted cord|Sudden, severe pain in one testis, often in a teenager, may be **torsion**: the cord has twisted and cut off the blood. There are about **six hours** to save it. Embarrassment costs testicles. Go to hospital at once.
+V fx=-; h=-; l=-; d=0
+! Tap the tube that is cut in a vasectomy|Vas deferens|The [[Vas deferens]]. Sperm are still made, but reabsorbed.
+> Follow the sperm|Testis>Epididymis>Vas deferens>Prostate>Urethra|Make, mature, carry, mix, exit.
+? Why do the testes hang outside the body?|*Sperm need a cooler temperature|To save space|To get more blood|To be near the bladder|!Two to three degrees cooler.
+
+@lesson The breast|4
+V s=female|Mammary gland lobes:L,female|Lactiferous ducts:L,female|Lactiferous sinuses:L,female|Nipple:L,female|Areola:L,female|Suspensory ligaments of breast:L; g=female|Breast fat:L; az=34; el=8; f=female|Breast fat:L; l=female|Mammary gland lobes:L,female|Lactiferous ducts:L,female|Nipple:L; z=1.15
+- A gland in a cushion of fat|The breast is a modified sweat gland. Fifteen to twenty **lobes** are arranged like the segments of an orange, set in fat. Each has its own **duct** to the nipple. Size depends on fat, not on how much milk it can make.
+V h=female|Suspensory ligaments of breast:L; l=female|Suspensory ligaments of breast:L; d=.3
+- Built-in slings|Fine bands, the **suspensory ligaments**, run from the skin to the chest wall. A tumour that pulls on them can **dimple** the skin like orange peel.
+V h=female|Mammary gland lobes:L,female|Lactiferous ducts:L; l=female|Mammary gland lobes:L,female|Lactiferous ducts:L
+- Two hormones for milk|**Prolactin** makes milk. **Oxytocin** lets it down when the baby sucks, or even cries. The more the baby feeds, the more is made: supply follows demand.
+V! s=Axillary lymph nodes,Axillary vein; g=sys:skeletal,Pectoralis major; h=Axillary lymph nodes; l=Axillary lymph nodes:L; az=20; el=4; f=Axillary lymph nodes:L,Rib 3:L; d=.3
++ Know your normal|About three quarters of the lymph from the breast drains to the [[Axillary lymph nodes]] in the armpit, so that is where cancer spreads first. Get to know how yours normally look and feel, and see someone about a new lump, dimple, or change in the nipple. Most lumps are harmless. Men can get breast cancer too.
+? Most lymph from the breast drains to the|*axillary nodes|inguinal nodes|cervical nodes|spleen|!In the armpit.
+? Breast size depends mainly on|*fat|the number of lobes|the number of ducts|muscle|!Milk capacity is much the same.

@@ -1,0 +1,95 @@
+@course The brain|1.4 kilograms that hold every memory you have
+@lesson A crumpled sheet|6
+V s=@brainview; az=66; el=12; z=1.08
+- The most expensive organ|Your brain is about 2 per cent of your weight but uses about **20 per cent** of your energy. It has some 86 billion nerve cells, and the ones that make you _you_ live in a wrinkled outer layer only 2 to 4 millimetres thick: the **cortex**.
+~ Paper in a small box|x-paper|How do you fit a big sheet into a small box? Crumple it. Flattened out, your cortex would be about the size of a pillowcase. Folding packs it into a skull that can still fit through the birth canal.|Flat sheet>Unfolded cortex>@brainview;Crumpled paper>Folded cortex>@brainview;Small box>Skull>@skullcap|az=24;el=16
+V l=Precentral gyrus:L>Gyrus (a ridge); h=Precentral gyrus:L; d=.3
+- Hills and valleys|Each ridge is a **gyrus**. Each groove is a **sulcus**. The big folds are in nearly the same place in everyone, so they work like rivers on a map.
+V h=@frontal; l=Middle frontal gyrus:L>Frontal lobe; d=.5
+- The four provinces|The **frontal lobe** is at the front: planning, personality, speech and movement. It is the last to mature, at around 25.
+V h=@parietal; l=Supramarginal gyrus:L>Parietal lobe
+- |The **parietal lobe** is behind it: touch, position and space. It tells you where your hand is with your eyes closed.
+V h=@temporal; l=Middle temporal gyrus:L>Temporal lobe
+- |The **temporal lobe** is by the ear, like the thumb of a boxing glove: hearing, language and memory.
+V h=Occipital lobe; l=Occipital lobe:L
+- |The **occipital lobe** is at the very back and does one thing: **vision**. That is why a blow to the back of the head makes you see stars.
+V h=-; l=-; d=0
+! Tap the lobe that processes vision|Occipital lobe|The [[Occipital lobe]]. Your eyes are at the front, but you see with the back of your head.
+? A ridge on the surface of the brain is called a|*gyrus|sulcus|fissure|ventricle|!**Gyrus** for ridge, **sulcus** for groove.
+= Match the lobe to its main job|Frontal=Planning and movement;Parietal=Touch and space;Temporal=Hearing and memory;Occipital=Vision|Front plans, top feels, side hears, back sees.
+
+@lesson Who does what|7
+V s=@brainview; az=72; el=14; z=1.08; h=Precentral gyrus,Postcentral gyrus; l=Precentral gyrus:L>Motor strip,Postcentral gyrus:L>Sensory strip; d=.5
+- Two strips side by side|A deep groove, the **central sulcus**, runs down the side like a parting in hair. In front is the [[Precentral gyrus]], which **moves** you. Behind is the [[Postcentral gyrus]], which **feels**.
+- A strange little person|Every body part has its own patch on these strips, but not a fair one. Hands, lips and tongue get huge patches; the back gets almost none. Draw a body in those proportions and you get the **homunculus**, with giant hands and lips. Skill needs space.
+V l=Precentral gyrus:L>Controls the right side
+- Crossed wires|The left strip moves the **right** side of the body, and the right strip moves the left. The wires cross in the medulla. So a stroke in the left brain weakens the right arm.
+V h=Inferior frontal gyrus:L,Superior temporal gyrus:L; l=Inferior frontal gyrus:L>Broca: speaks,Superior temporal gyrus:L>Wernicke: understands
+- Two halves of a conversation|In most people language lives on the **left**. **Broca's area**, in the [[Inferior frontal gyrus]], builds speech. **Wernicke's area**, at the back of the [[Superior temporal gyrus]], understands it.
++ Two kinds of silence|Damage Broca's area and the person knows what they want to say but can only force out a word or two: "Water... want." Damage Wernicke's area and speech flows, but it makes no sense, and they do not notice. Both are called **aphasia**.
+V h=-; l=-; d=0
+! Tap the strip that sends movement commands|Precentral gyrus|The [[Precentral gyrus]], just in front of the central sulcus.
+? A patient cannot move the right leg. The stroke is most likely in the|*left side of the brain|right side of the brain|cerebellum|spinal cord only|!Wires cross, so look on the other side.
+? Fluent speech that makes no sense suggests damage to|*Wernicke's area|Broca's area|the occipital lobe|the cerebellum|!**W**ernicke's: **w**ord salad. **B**roca's: **b**roken speech.
+? Which body part has one of the largest patches on the motor strip?|*Hand|Back|Thigh|Abdomen|!Fine control needs many cells.
+
+@lesson Deep inside|7
+V g=@gyri; s=Thalamus,Hypothalamus,@basal,Hippocampus,Amygdala,Corpus callosum,Pituitary gland,@stem; f=Corpus callosum,Pons,Pituitary gland; az=62; el=10; z=1.15; l=Corpus callosum,Hippocampus:L,Caudate nucleus:L
+- Under the bark|_Cortex_ means bark. Beneath it are older rooms that run emotion, memory, movement and the needs of the body. You cannot command them. They get on with it.
+V h=Thalamus; l=Thalamus:L; d=.4
+- The switchboard|The [[Thalamus]] is two eggs in the centre. Nearly every sense except **smell** stops here to be sorted before it goes up to the cortex. During sleep the switchboard turns the volume down.
+V h=Hypothalamus,Pituitary gland; l=Hypothalamus,Pituitary gland
+- The caretaker|Below it the [[Hypothalamus]], no bigger than an almond, keeps temperature, thirst, hunger and sleep in balance. It holds the [[Pituitary gland]] on a stalk and gives it orders.
+V h=@basal; l=Caudate nucleus:L,Putamen:L,Globus pallidus:L
+- The gearbox|The **basal ganglia** choose which movement to let through and hold back the rest. When they fail, movements will not start, as in **Parkinson's disease**, or will not stop, as in **Huntington's**.
+V h=Hippocampus,Amygdala; l=Hippocampus:L,Amygdala:L
+- Memory and alarm|The [[Hippocampus]], named after the seahorse, turns today into memory. In front of it the [[Amygdala]] is the smoke alarm: it shouts "danger" before you have worked out what you saw.
++ The man who could not make memories|In 1953 surgeons removed most of both hippocampi from a young man, known as H.M., to stop his fits. He could hold a conversation, but minutes later it was gone. For 55 years every day was new. He taught us where memories are made.
+V h=-; l=-; d=0
+! Tap the structure that turns today's events into lasting memories|Hippocampus|The [[Hippocampus]], curled inside the temporal lobe.
+? Which sense does not pass through the thalamus first?|*Smell|Vision|Touch|Hearing|!Smell goes straight to the cortex and emotional centres, which is why a scent can bring back a memory so sharply.
+= Match structure to job|Thalamus=Relays the senses;Hypothalamus=Keeps the body in balance;Amygdala=Fear;Basal ganglia=Choose movements|Switchboard, caretaker, alarm, gearbox.
+
+@lesson Stem and little brain|5
+V s=@stem,Cerebellum; g=@gyri; az=80; el=4; f=Cerebellum,Midbrain,Medulla oblongata; z=1.15; l=Midbrain,Pons,Medulla oblongata,Cerebellum
+- The oldest part|The **brainstem** is as thick as your thumb and does what you must never forget to do: breathe, beat, swallow, stay awake. You can lose a good deal of cortex and live. Lose this and you cannot.
+V h=@stem; d=.4; l=Midbrain,Pons,Medulla oblongata
+- Three storeys|[[Midbrain]] on top, for eye movement and reflexes. [[Pons]] in the middle, the bridge to the cerebellum. [[Medulla oblongata]] at the bottom, for heartbeat and breathing.
+V h=Cerebellum; l=Cerebellum; az=150
+- The little brain|The [[Cerebellum]] is only a tenth of the brain by weight but holds more than **half of its nerve cells**. It does not start movements. It makes them smooth, by comparing what you meant to do with what you did. Think of it as autocorrect.
++ Drunk or damaged?|Alcohol hits the cerebellum early. That is why police ask drivers to walk a line and touch their nose. The same wobble in someone sober points to cerebellar disease, and it shows on the **same** side as the damage, not the opposite.
+V h=-; l=-; d=0; az=80
+! Tap the part that controls breathing and heartbeat|Medulla oblongata|The [[Medulla oblongata]]. Pressure here can stop breathing.
+> From top to bottom|Midbrain>Pons>Medulla>Spinal cord|Remember **M**y **P**et **M**onkey: Midbrain, Pons, Medulla.
+? A lesion in the right half of the cerebellum causes clumsiness on the|*right side|left side|both sides|face only|!Cerebellar signs are on the **same** side.
+
+@lesson The cushion|6
+V s=@ventric; g=@gyri; az=60; el=10; z=1.1; f=@gyri; l=Lateral ventricle:L,Third ventricle,Fourth ventricle; fx=flow:csf
+- A brain that floats|Your brain is as soft as tofu and would sag under its own weight. So it **floats** in 150 ml of clear fluid, which cuts its weight from 1,400 grams to about 50.
+~ A crash helmet|x-helmet|A hard shell takes the blow, a tough lining spreads it, and foam softens it. The skull is the shell, the **dura** is the lining, and **cerebrospinal fluid** is the foam. The brain is you, inside.|Hard shell>Skull>@skullcap;Tough lining>Dura mater>Tentorium cerebelli;Foam>Cerebrospinal fluid>@ventric;Head>Brain>@brainview
+V fx=flow:csf; l=Choroid plexus:L,Cerebral aqueduct
+- A spring and a stream|Fluid is made in chambers called **ventricles** by a frilly tissue, the [[Choroid plexus]]. It flows from the two lateral ventricles to the third, down a narrow channel to the fourth, then out around the brain and cord. The whole lot is replaced three or four times a day.
+" The meninges PAD the brain|From inside to outside: **P**ia, **A**rachnoid, **D**ura. Pia is cling film, arachnoid is a spider's web, dura is canvas.
++ Blocked drain|If the narrow aqueduct is blocked, fluid backs up: **hydrocephalus**. A baby's skull can still stretch, so the head grows fast. An adult's cannot, so pressure rises: headache, vomiting, drowsiness. A thin tube called a **shunt** can drain it.
+V s=@lumbar,@discs,Sacrum,Spinal cord,Cauda equina; g=-; fx=-; f=L3 vertebra,L4 vertebra; az=64; el=4; l=L3 vertebra,L4 vertebra>Needle goes between,Cauda equina
++ Lumbar puncture|To test the fluid for **meningitis**, a needle goes in between [[L3 vertebra|L3]] and L4. The cord has already ended at about L1 to L2, so the needle meets only loose nerve roots that float aside, like spaghetti in water.
+V! s=@ventric; g=@gyri; az=60; el=10; f=@gyri
+> Follow the fluid|Lateral ventricles>Third ventricle>Cerebral aqueduct>Fourth ventricle>Space around the brain|Two, three, tunnel, four, out.
+? Which layer lies directly on the brain?|*Pia mater|Dura mater|Arachnoid mater|Periosteum|!**P**ia is the inner **p**ad.
+? Why is a lumbar puncture done below L2?|*The spinal cord has ended|The bones are softer|There is more blood|The fluid is made there|!Loose roots move out of the way. The cord would not.
+
+@lesson Blood to the brain|6
+V s=@brainart,Anterior communicating artery,Cortical arteries,Anterior inferior cerebellar artery,Superior cerebellar artery; g=@gyri; az=40; el=8; f=@gyri; l=Internal carotid artery:L,Vertebral artery:L,Middle cerebral artery:L
+- Ten seconds|Cut off the brain's blood and you faint in about ten seconds. Within minutes cells die. So nature sends **four** arteries: two carotids at the front, two vertebrals at the back.
+V s=@brainart,Anterior communicating artery; az=14; el=-46; l=Internal carotid artery:L,Basilar artery,Posterior communicating artery:L,Anterior cerebral artery:L; g=-; f=Basilar artery,Middle cerebral artery,Anterior cerebral artery
+- A roundabout|Under the brain they join in a ring, the **circle of Willis**. If one road closes, traffic can go round the other way. In many people the ring is incomplete, so the back-up is not guaranteed.
+V s=@brainart; g=@gyri; az=66; el=10; f=@gyri; h=Middle cerebral artery; l=Middle cerebral artery:L; d=.4
+- The big one|The [[Middle cerebral artery]] feeds the side of the brain: face, arm and, on the left, speech. It is the straightest path for a clot, so most strokes happen here.
+V h=Anterior cerebral artery,Posterior cerebral artery; l=Anterior cerebral artery:L,Posterior cerebral artery:L
+- Front and back|The [[Anterior cerebral artery]] runs over the top, between the halves, and feeds the **leg** area. The [[Posterior cerebral artery]] feeds the **visual** cortex.
+" BE FAST|**B**alance lost, **E**yes blurred, **F**ace drooping, **A**rm weak, **S**peech slurred: **T**ime to call. A clot can be dissolved or pulled out, but only in the first hours.
++ Clot or bleed?|Most strokes, about 85 per cent, are blocked arteries. The rest are bleeds. They look the same from outside, but the clot-busting drug that saves one can kill the other. That is why a brain **scan** comes before treatment.
+V h=-; l=-; d=0
+? Sudden weakness of the right face and arm with loss of speech points to which artery?|*Left middle cerebral|Right middle cerebral|Left anterior cerebral|Basilar|!Right body, left brain. Face, arm and speech are middle cerebral territory.
+! Tap the single artery formed by the two vertebral arteries|Basilar artery|The [[Basilar artery]] runs up the front of the pons.
+? A patient suddenly loses half of their vision but moves normally. Which artery?|*Posterior cerebral|Middle cerebral|Anterior cerebral|Vertebral in the neck|!It feeds the occipital lobe.

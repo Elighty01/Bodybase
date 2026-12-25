@@ -1,0 +1,47 @@
+@course Hormones and defence|Slow messages, and the security service
+@lesson The thermostat|6
+V s=@glands; g=sys:skeletal; az=14; el=4; f=Pituitary gland,Adrenal gland,Thyroid gland; l=Pituitary gland,Thyroid gland,Adrenal gland:L,Pancreas; z=1.05
+- Post, not telephone|Nerves are phone calls: instant, private, brief. **Hormones** are letters: slow to arrive, carried by blood to every house, and lasting for hours or days. Only cells with the right letterbox, a **receptor**, can read them.
+~ Thermostat and radiator|x-thermostat|Set the dial to 21 degrees. When the room is cold the thermostat sends a signal and the radiator heats up. When it is warm enough, the heat itself tells the thermostat to stop. This is **negative feedback**.|Dial>Set point in the hypothalamus>Hypothalamus;Thermostat>Hypothalamus and pituitary>Pituitary gland;Pipes>Hormone in the blood>Thyroid gland;Radiator>Target gland>Thyroid gland;Heat rising>Hormone tells the brain to stop>Pituitary gland|az=12;el=8
+V! s=Hypothalamus,Pituitary gland,Thyroid gland,@stem; g=sys:skeletal,@gyri; l=Hypothalamus,Pituitary gland,Thyroid gland; h=Hypothalamus,Pituitary gland,Thyroid gland; az=60; el=4; f=Frontal bone,Thyroid gland; d=.3
+- A real one|The [[Hypothalamus]] sends TRH to the [[Pituitary gland]]. The pituitary sends TSH to the [[Thyroid gland]]. The thyroid sends out **thyroxine**, which speeds up every cell. When there is enough, it switches off the two above.
++ Reading the letters|A tired patient has low thyroxine and **high** TSH. The pituitary is shouting and the thyroid is not answering, so the fault is in the **thyroid**. If both are low, the fault is in the pituitary. Once you see the loop, blood tests read themselves.
+V l=-; h=-; d=0
+? In negative feedback, a rise in the final hormone|*switches off the signal that caused it|increases the signal further|has no effect|destroys the gland|!Like a warm room switching off the heating.
+> Put the chain in order|Hypothalamus releases TRH>Pituitary releases TSH>Thyroid releases thyroxine>Thyroxine tells the brain to stop|Boss, manager, worker, report.
+? Low thyroxine with high TSH means the fault is in the|*thyroid|pituitary|hypothalamus|adrenal|!The order is being sent but not obeyed.
+
+@lesson A tour of the glands|7
+V s=@glands,Hypothalamus; g=sys:skeletal,@gyri; az=60; el=4; h=Pituitary gland; l=Pituitary gland,Hypothalamus; f=Pituitary gland,Hypothalamus,Midbrain; d=.3; z=2.9
+- The conductor|The [[Pituitary gland]] is the size of a pea and hangs under the brain. It controls growth, milk, the thyroid, the adrenals and the ovaries or testes. It takes its own orders from the hypothalamus.
+V! s=Thyroid gland,Parathyroid glands,Trachea,Thyroid cartilage,Cricoid cartilage,Hyoid bone; g=sys:skeletal; az=16; el=4; h=Thyroid gland; l=Thyroid gland,Thyroid cartilage; f=Thyroid gland,Hyoid bone; d=.3
+- The accelerator|The [[Thyroid gland]] sits on the windpipe like a butterfly. Too much hormone: thin, hot, shaky, racing heart. Too little: tired, cold, slow, heavier. It needs **iodine**, which is why salt is iodised.
+V az=170; h=Parathyroid glands; l=Parathyroid glands:L
+- Four grains of rice|Behind it sit four [[Parathyroid glands]]. They guard **calcium**, on which every nerve and muscle depends. Remove them by accident in thyroid surgery and the hands go into spasm.
+V! s=Kidney,Adrenal gland,Pancreas,Spleen,Duodenum; g=sys:skeletal; h=Adrenal gland; l=Adrenal gland:L,Kidney:L; f=Kidney,Adrenal gland; az=12; el=6; d=.3
+- Two hats|An [[Adrenal gland]] sits on each kidney like a hat. The core makes **adrenaline** for the next few seconds. The outer layer makes **cortisol** for the hours and days after, and **aldosterone** to hold on to salt.
+V h=Pancreas; l=Pancreas; f=Pancreas,Duodenum
+- Sugar in, sugar out|Islands in the [[Pancreas]] make **insulin**, the key that lets sugar into cells. With no key, sugar piles up outside while cells starve: **diabetes**. In type 1 the key is missing. In type 2 the locks are rusty.
++ A racing heart in a thin patient|Weight falls although she eats well. Hands shake, eyes look wide, the neck is swollen. An overactive thyroid explains all of it. One gland can look like ten different illnesses, so think **hormones** when many systems are out of tune.
+V! s=@glands,Kidney; g=sys:skeletal; az=14; el=4; f=Pituitary gland,Adrenal gland,Thyroid gland
+! Tap the gland shaped like a butterfly|Thyroid gland|The [[Thyroid gland]], just below the voice box.
+= Match gland to hormone|Pancreas=Insulin;Adrenal=Cortisol;Thyroid=Thyroxine;Parathyroid=Parathyroid hormone|Sugar, stress, speed, calcium.
+? In type 1 diabetes the problem is|*no insulin is made|cells ignore insulin|the liver is missing|too much glucagon only|!The immune system destroys the cells that make it.
+? Which mineral does the thyroid need?|*Iodine|Iron|Calcium|Zinc|!Too little and the gland swells: a **goitre**.
+
+@lesson The security service|7
+V s=@lymphoid; g=sys:skeletal; az=14; el=4; f=Cervical lymph nodes,Inguinal lymph nodes; l=Cervical lymph nodes:L,Axillary lymph nodes:L,Spleen,Thymus,Inguinal lymph nodes:L; z=1.04
+- The drains|Every day about three litres more fluid leaks out of capillaries than goes back in. **Lymph vessels** collect it and return it to the blood. On the way it passes through checkpoints.
+V! s=space:node; az=20; el=14; z=1.1; g=node|Node capsule; s=space:node,-node|Node capsule; l=node|Afferent lymphatic vessel,node|Efferent lymphatic vessel,node|Lymphoid follicle (B cells); fx=flow:node
+- Inside a checkpoint|You have around **600** lymph nodes, most smaller than a bean. Lymph trickles in, is searched by white cells, and leaves by the other side.
+~ Airport security|x-checkpoint|Bags ride the belt through the scanner. Harmless ones pass. A suspicious bag stops the line, the guards gather, and the hall fills up. That crowd is why a node **swells** when you are ill.|Conveyor belt>Lymph flow>node|Afferent lymphatic vessel;Scanner arch>Lymph node>node|Medulla;Guards>B cells and T cells>node|Lymphoid follicle (B cells)+node|Paracortex (T cells);Suspicious bag>Bacterium>node|Paracortex (T cells)|az=24;el=16
+V fx=-; h=node|Lymphoid follicle (B cells),node|Paracortex (T cells); l=node|Lymphoid follicle (B cells),node|Paracortex (T cells); d=.4
+- Two kinds of guard|**B cells** make **antibodies**, wanted posters that stick to the invader. **T cells** hunt and kill infected cells, and give orders. HIV destroys the T cells that give orders, so the whole force loses its command.
+V! s=Spleen,Thymus,Thoracic duct,@lungview,Ventricles; g=sys:skeletal,@lungview,Ventricles; s=Spleen,Thymus,Thoracic duct; az=16; el=4; f=Spleen,Thymus; l=Spleen,Thymus,Thoracic duct
+- School and recycling|T cells train in the [[Thymus]], a strict school where over 95 per cent fail. The [[Spleen]] searches the **blood** instead of lymph, and breaks up worn red cells, about 120 days old.
++ Which lump matters?|A node that is sore, soft and came with a sore throat is doing its job. A node that is **hard, painless, fixed or growing** for weeks needs checking. Doctors know which area each group drains, so a lump in the armpit sends them to look at the breast and arm.
+V! s=@lymphoid; g=sys:skeletal; az=14; el=4; f=Cervical lymph nodes,Inguinal lymph nodes
+! Tap the organ that filters blood and recycles red cells|Spleen|The [[Spleen]], tucked under the left ribs.
+? Why do lymph nodes swell during an infection?|*White cells gather and multiply|They fill with fat|They block completely|They make red cells|!The security hall is crowded.
+? Which cells make antibodies?|*B cells|T cells|Red cells|Platelets|!**B** cells build the wanted posters.
+= Match the place to its job|Thymus=Trains T cells;Spleen=Filters blood;Lymph node=Filters lymph;Bone marrow=Makes all blood cells|Factory, school, checkpoints.

@@ -1,0 +1,75 @@
+@course The heart|Two pumps in one fist-sized muscle, beating about 100,000 times a day
+@lesson Four rooms, two pumps|6
+V s=@heart; az=12; el=6; fx=beat
+- A fist that never rests|Make a fist. That is about the size of your heart. It sits just left of centre behind the breastbone and beats about **100,000 times a day**. It is not one pump but **two**, side by side, squeezing together.
+V s=Left atrium,Right atrium,Ventricles; l=Left atrium,Right atrium,Ventricles; fx=beat
+- Two floors|The top floor has two thin-walled receiving rooms, the **atria**. The bottom floor has two thick-walled pumping rooms, the **ventricles**. Blood arrives upstairs and is pumped out from downstairs. Always.
+~ A two-storey house|x-house|Picture two flats built back to back. Each has a room upstairs, a room downstairs and a trapdoor between them that opens only downwards. No door joins the two flats. The flats share a wall, so when one shakes, both do.|Upstairs rooms>Atria>Left atrium+Right atrium;Downstairs rooms>Ventricles>Ventricles;Trapdoors>Valves between floors>Mitral valve+Tricuspid valve;Blue pipe out>Pulmonary trunk;Red pipe out>Aorta>Ascending aorta+Arch of aorta;Thick wall>Left ventricle's wall>Ventricles
+V s=@heart; l=Superior vena cava,Pulmonary trunk,Arch of aorta,Right atrium; fx=beat
+- Blue flat, red flat|The **right** side takes tired, oxygen-poor blood from the body and sends it next door to the lungs. The **left** side takes fresh blood from the lungs and sends it everywhere. Pictures use blue for low oxygen, but real blood is never blue. It goes from bright red to dark red.
+V s=Ventricles,Left atrium,Right atrium,Papillary muscles,@valves; c=y:1.3; el=52; az=8; fx=-; l=-; f=Ventricles
+- Why one wall is thicker|Slice across the ventricles. The left wall is about **three times as thick** as the right. The right side only has to reach the lungs, a hand's width away. The left side must reach your toes, then push blood all the way back.
+V! s=@heart; az=12; el=6; fx=beat
+! Tap the chamber that receives blood from the body|Right atrium|The [[Right atrium]]. Remember it is the **heart's** right, so it is on your left as you look at it.
+? Which chamber has the thickest wall?|*Left ventricle|Right ventricle|Left atrium|Right atrium|!It pumps to the whole body against high pressure.
+? What separates the two sides of the heart?|*The septum|The mitral valve|The aorta|The coronary sinus|!The **septum** is the wall between the flats. A hole in it lets blue and red blood mix.
+
+@lesson One-way doors|6
+V s=@valves,Ventricles,Left atrium,Right atrium; g=Ventricles,Left atrium,Right atrium; s=@valves,Papillary muscles; az=10; el=20; f=Ventricles; l=Mitral valve,Tricuspid valve,Aortic valve,Pulmonary valve
+- Four doors, one direction|Blood must never flow backwards. Four **valves** see to it. Two sit between atria and ventricles. Two sit at the exits. They have no muscle of their own: blood itself pushes them open and slams them shut.
+" Try before you buy|Blood meets the **Tri**cuspid valve before the **Bi**cuspid. Right side first, then left. The bicuspid is better known as the **mitral** valve, because it looks like a bishop's mitre.
+V h=Papillary muscles; l=Papillary muscles; d=.5; el=8
+- Parachute cords|When a ventricle squeezes, what stops its valve from blowing inside out like an umbrella? Fine cords tie the leaflets to little pillars, the [[Papillary muscles]]. They tighten just before the squeeze, like cords on a parachute.
+V! s=@heart; az=12; el=6; fx=beat
+- Lub, dub|Heart sounds are doors closing. **Lub** is the mitral and tricuspid valves shutting as the ventricles begin to squeeze. **Dub** is the aortic and pulmonary valves shutting as they relax. The gap after dub is the longer one: that is when the heart fills.
++ Murmurs|A door that will not open fully makes blood hiss through the gap: **stenosis**. A door that will not close lets it leak back: **regurgitation**. Both are heard as **murmurs**. Rheumatic fever, which can follow an untreated sore throat, still scars many mitral valves in Africa and Asia.
+V! g=Ventricles,Left atrium,Right atrium,Ascending aorta,Pulmonary trunk; s=@valves,Papillary muscles; az=10; el=20; f=Ventricles
+! Tap the valve between the left atrium and left ventricle|Mitral valve|The [[Mitral valve]] has two leaflets. You never want to be **right**, so the **tri**cuspid is on the right.
+? The first heart sound, "lub", is made by|*mitral and tricuspid valves closing|aortic valve opening|atria contracting|blood hitting the ribs|!Doors make noise when they **close**.
+= Match valve to position|Tricuspid=Right atrium to right ventricle;Pulmonary=Right ventricle to lungs;Mitral=Left atrium to left ventricle;Aortic=Left ventricle to body|Follow the blood and you meet them in this order.
+
+@lesson The journey of a red cell|6
+V g=Ventricles,Left atrium,Right atrium; s=Superior vena cava,Pulmonary trunk,Ascending aorta,Arch of aorta,@valves; az=12; el=8; f=Ventricles,Arch of aorta; fx=flow:heart
+- Follow the beads|You are a red blood cell. The beads show your road. **Blue** beads are short of oxygen, **red** beads are loaded. One full lap of the body takes about a minute at rest.
+V h=Superior vena cava,Right atrium; l=Superior vena cava,Right atrium
+- Arriving tired|You come home through the great veins, the **venae cavae**, and drop into the [[Right atrium]]. You have given away your oxygen and carry carbon dioxide instead.
+V h=Tricuspid valve,Pulmonary trunk,Pulmonary valve; l=Tricuspid valve,Pulmonary valve,Pulmonary trunk
+- The short loop|Through the [[Tricuspid valve]] to the right ventricle, then a squeeze sends you out of the [[Pulmonary trunk]] to the lungs. There you swap gases in less than a second. This is the **pulmonary circulation**.
+V h=Left atrium,Mitral valve; l=Left atrium,Mitral valve
+- Back, bright red|Four **pulmonary veins** bring you to the [[Left atrium]]. They are the only veins that carry oxygen-rich blood. Then down through the [[Mitral valve]] to the left ventricle.
+V h=Aortic valve,Ascending aorta,Arch of aorta; l=Aortic valve,Arch of aorta
+- The long loop|The strongest squeeze of all fires you through the [[Aortic valve]] into the **aorta**, at about a metre a second. Next stop, anywhere: this is the **systemic circulation**.
+V h=-; l=-
+" Arteries away|**A**rteries carry blood **a**way from the heart. Veins bring it back. The name says nothing about oxygen, so the pulmonary artery can carry blue blood and still be an artery.
+> Trace the route from body to body|Vena cava>Right atrium>Tricuspid valve>Right ventricle>Pulmonary artery>Lungs>Pulmonary vein>Left atrium>Mitral valve>Left ventricle>Aorta|Right side, lungs, left side, body.
+? Which vessel carries oxygen-poor blood away from the heart?|*Pulmonary trunk|Aorta|Pulmonary vein|Coronary artery|!Away means **artery**. To the lungs means blue.
+? How many pulmonary veins usually enter the left atrium?|*4|1|2|3|!Two from each lung.
+
+@lesson Feeding the pump|6
+V s=@heart; az=16; el=6; h=Left coronary artery,Right coronary artery; l=Left coronary artery,Right coronary artery; d=.5
+- A baker who needs bread|The heart is full of blood but cannot drink from it: its walls are too thick. Like a baker who must still buy lunch, it has its own supply. Two **coronary arteries** leave the aorta just above its valve and wrap the heart like a crown. _Corona_ means crown.
+V h=Left coronary artery; l=Left coronary artery; az=30
+- The left|The [[Left coronary artery]] is short and splits in two. One branch runs down the front groove between the ventricles: the **anterior interventricular**, or LAD. The other curls round the left side: the **circumflex**.
+V h=Right coronary artery; l=Right coronary artery; az=-30
+- The right|The [[Right coronary artery]] runs in the groove between right atrium and ventricle. In most people it also feeds the pacemaker, so a block here can make the heart dangerously **slow**.
+~ A furred garden hose|x-hose|Water runs freely through a clean hose. Limescale builds up over years and the jet weakens. You only notice when you turn the tap up. Fatty **plaque** in an artery does the same.|Tap>Heart>Ventricles;Hose wall>Artery wall>Left coronary artery;Limescale>Fatty plaque>Left coronary artery;Water>Blood>Right coronary artery
+V! s=@heart; az=30; el=6; h=Left coronary artery; d=.5; l=Left coronary artery>Blocked here
++ Heart attack|If a plaque splits, a clot forms on it within minutes. Muscle beyond the block starts to die in about 20 minutes. Crushing chest pain, sweat, pain in the arm or jaw: **call for help at once**. Women, older people and those with diabetes may have only breathlessness or nausea. Doctors say **time is muscle**.
+V h=-; l=-; d=0; az=16
+! Tap an artery that feeds the heart's own muscle|Left coronary artery+Right coronary artery|The red vessels on its surface are the coronaries.
+? Coronary arteries fill mostly when the heart is|*relaxed|squeezing|beating its fastest|pushing blood out|!When the muscle squeezes, it pinches its own arteries. They fill during **diastole**, so a racing heart is a hungry heart.
+? Which artery is nicknamed the widow-maker?|*Anterior interventricular (LAD)|Circumflex|Right marginal|Coronary sinus|!It feeds the front wall and much of the septum.
+
+@lesson The spark|6
+V g=Ventricles,Left atrium,Right atrium; s=@valves; f=Ventricles,Left atrium; az=10; el=6; fx=flow:conduct
+- A heart in a dish still beats|Take a heart out of the body and, for a while, it goes on beating. It makes its own electricity. Nerves only speed it up or slow it down.
+V l=Right atrium>SA node is here; h=Right atrium
+- The pacemaker|High in the wall of the [[Right atrium]] is the **sinoatrial node**. About 70 times a minute it fires, and the spark spreads across both atria, which squeeze.
+~ Falling dominoes|x-dominoes|One push and the row falls by itself. But there is one heavy domino in the middle that takes a moment to tip. That pause is not a fault. It gives the atria time to empty before the ventricles squeeze.|First push>SA node, the pacemaker>Right atrium;Atrial wave>Atria contract>Left atrium+Right atrium;Slow gate>AV node, beside this valve>Tricuspid valve;Ventricular wave>Ventricles contract>Ventricles|fx=dominoes;az=14;el=16
+V l=-; h=-; fx=flow:conduct,beat
+- Down the wires, then up|After the pause at the **atrioventricular node**, the signal races down the **bundle of His** in the septum and out along the **Purkinje fibres**. The ventricles squeeze from the tip **upwards**, like toothpaste pushed from the bottom of the tube, because the exits are at the top.
+. Reading the trace|P wave=Atria contract;Gap after P=The AV node's pause;QRS spike=Ventricles contract;T wave=Ventricles recharge
++ When the beat goes wrong|In **atrial fibrillation** the atria quiver instead of squeezing. Blood sits still and can clot, and a clot can travel to the brain and cause a stroke. If the **ventricles** fibrillate, no blood moves at all. Only a shock from a **defibrillator** can reset them.
+> Follow the spark|SA node>Atria>AV node>Bundle of His>Purkinje fibres>Ventricles|Down the wall, then up from the tip.
+? Why is there a delay at the AV node?|*So the atria can empty first|To save energy|To let the valves open fully|There is no delay|!About a tenth of a second, just enough to finish filling.
+? Where is the normal pacemaker of the heart?|*Right atrium|Left atrium|Left ventricle|Septum|!The SA node, near the opening of the superior vena cava.

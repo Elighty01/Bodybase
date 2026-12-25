@@ -1,0 +1,147 @@
+# teeth
+i|Lower central incisor|A small chisel for biting. It is among the first adult teeth to appear, at about six or seven.
+i|Lower lateral incisor|A chisel-edged biter, slightly wider than its neighbour in the middle.
+i|Lower canine|A pointed tooth for tearing. One long root anchors it at the corner of the jaw.
+i|Lower first premolar|Tears and crushes. Premolars take the place of the baby molars at about ten to twelve.
+i|Lower second premolar|Crushes food just in front of the molars.|After the wisdom teeth, it is one of the teeth most often missing from birth.
+i|Lower first molar|The big grinder of the lower jaw, and usually the first adult tooth to arrive, at about six.|Early arrival and deep grooves make it one of the teeth most often lost to decay.
+i|Lower second molar|A broad grinder behind the first molar. It arrives at about twelve.
+i|Upper central incisor|The wide front tooth that slices food and shapes the smile.|It is the tooth most often knocked out by a fall. An adult tooth can be saved if it goes back in, or into milk, and a dentist sees it at once.
+i|Upper lateral incisor|The smaller biter beside the front tooth. Its shape varies more than that of most teeth.
+i|Upper canine|The longest tooth in the mouth. Its root supports the corner of the lip.|It comes in late, so it sometimes gets stuck in the gum or palate.
+i|Upper first premolar|Crushes and tears. It is the premolar that often has two roots.
+i|Upper second premolar|Crushes food just in front of the first molar, usually on a single root.
+i|Upper first molar|The largest upper tooth, held by three roots.|Its roots reach up close to the maxillary sinus, so toothache here can feel like sinusitis, and the other way round.
+i|Upper second molar|Grinds food at the back. The duct of the parotid gland opens into the cheek opposite this tooth.
+# nose, face and voice box
+i|Major alar cartilage|The bent strip of cartilage that holds a nostril open.
+i|Lateral nasal cartilage|A thin plate below the nasal bone. It shapes the side of the nose.
+i|Septal nasal cartilage|The gristly front part of the wall between the nostrils.|After a knock, blood trapped under its lining can starve it within days, and the bridge of the nose sinks.
+i|Inferior nasal concha|A scroll of bone along the side wall of the nose. It stirs the air so that it is warmed and moistened.|Its lining swells in a cold, and the nose feels blocked.
+i|Lacrimal bone|The smallest bone of the face, about the size of a little fingernail. Tears drain down a groove in it.
+i|Palatine bone|An L-shaped bone that forms the back of the hard palate and part of the wall of the nose.
+i|Vomer|A thin blade that forms the lower back part of the wall between the nostrils. Its name is Latin for ploughshare.
+i|Arytenoid cartilage|A small pyramid that swivels on the cricoid. As it turns, it opens and closes the vocal cords.
+i|Corniculate cartilage|A tiny horn that sits on the tip of the arytenoid.
+i|Cuneiform cartilage|A tiny rod in the fold between arytenoid and epiglottis. It keeps the entrance of the airway stiff.
+i|Costal cartilages|Springy bars that join the ribs to the breastbone, so the chest can widen with each breath.|They stiffen with age.
+# spine
+i|C3 vertebra|A small neck vertebra, level with the hyoid bone. The holes in its sides carry the vertebral arteries.
+i|C4 vertebra|Lies about level with the top of the Adam's apple, where the common carotid artery divides.|The nerve to the diaphragm comes mainly from C4. A cord injury above it can stop breathing.
+i|C5 vertebra|Sits in the middle of the neck's curve, where the neck bends a great deal.|With C6, it is one of the levels most often hurt in neck injuries.
+i|C6 vertebra|Level with the cricoid cartilage, where the throat becomes the oesophagus and the voice box becomes the windpipe.
+i|T1 vertebra|The first vertebra to carry ribs. Its nerve helps to supply the small muscles of the hand.
+i|T2 vertebra|Lies behind the notch at the top of the breastbone.
+i|T3 vertebra|Level with the inner end of the ridge on the shoulder blade.
+i|T4 vertebra|The disc just below it marks the sternal angle, where the windpipe splits and the arch of the aorta begins and ends.|Its nerve supplies the band of skin at the nipples.
+i|T5 vertebra|Heart-shaped from above, like its neighbours. From here down to T8 the heart lies in front of the spine.
+i|T6 vertebra|Its spine slopes steeply down and overlaps the next, like a roof tile.|Its nerve supplies the skin at about the lower tip of the breastbone.
+i|T7 vertebra|Level with the lower tip of the shoulder blade when the arms hang down.
+i|T8 vertebra|The inferior vena cava passes through the diaphragm at this level.
+i|T9 vertebra|Level with the lower end of the body of the breastbone.
+i|T10 vertebra|The oesophagus passes through the diaphragm at this level.|Its nerve supplies the skin at the navel, which is where appendix pain often starts.
+i|T11 vertebra|Carries the first pair of floating ribs.
+i|T12 vertebra|The hinge between the stiff chest and the flexible lower back. The aorta passes behind the diaphragm here.|With L1, it is the part of the spine most often crushed by a fall or by thin bones.
+i|L1 vertebra|The spinal cord ends at about its lower edge in most adults.|With T12, it is a common place for a crush fracture.
+i|L2 vertebra|Below here the canal holds no cord, only the loose nerve roots of the cauda equina.
+i|L3 vertebra|The middle of the lower back, about level with the lowest edge of the rib cage.
+i|L4 vertebra|Level with the tops of the hip bones. The aorta divides in front of it.|Doctors feel for the hip bones to find L4, then pass a lumbar puncture needle just above or below it.
+i|C2–C3 disc|The highest disc in the spine. There is none between C1 and C2, where the head turns.|It rarely slips.
+i|C3–C4 disc|A cushion in the upper neck.|If it bulges, it presses the C4 nerve, and the pain spreads over the top of the shoulder.
+i|C4–C5 disc|A cushion in the middle of the neck.|If it slips, it presses the C5 nerve. The deltoid weakens and the outer shoulder goes numb.
+i|C5–C6 disc|Takes much of the strain when the neck bends.|If it slips, it presses the C6 nerve. The biceps weakens and the thumb side of the hand goes numb.
+i|C6–C7 disc|One of the discs in the neck that slips most often.|It presses the C7 nerve. The triceps weakens and the middle finger goes numb.
+i|C7–T1 disc|The cushion where the neck meets the chest.|If it slips, it presses the C8 nerve. The grip weakens and the little finger goes numb.
+i|T1–T2 disc|A thin cushion at the top of the chest. The ribs steady this part of the spine, so its discs rarely slip.
+i|T2–T3 disc|A thin cushion behind the top of the breastbone. The ribs on each side keep it from bending far.
+i|T3–T4 disc|A thin cushion in the upper chest, thinner than the discs of the neck and lower back.
+i|T4–T5 disc|Level with the sternal angle, where the windpipe splits in two.
+i|T5–T6 disc|A thin cushion in the middle of the chest. It allows a little twisting and hardly any bending.
+i|T6–T7 disc|A thin cushion behind the heart. The rib cage keeps it steady.
+i|T7–T8 disc|A thin cushion level with the tips of the shoulder blades.
+i|T8–T9 disc|A thin cushion in the lower chest, where the spine still twists more than it bends.
+i|T9–T10 disc|A thin cushion in the lower chest. Below here the ribs hold the spine less tightly.
+i|T10–T11 disc|A cushion near the bottom of the rib cage.
+i|T11–T12 disc|Sits between the vertebrae that carry the floating ribs.|Slipped discs are rare in the chest. When they happen, it is usually down here, where the spine moves more.
+i|T12–L1 disc|The cushion where the stiff chest meets the flexible lower back.
+i|L1–L2 disc|A thick cushion beside the end of the spinal cord. It rarely slips.
+i|L2–L3 disc|A thick cushion in the lower back.|If it slips, pain runs down the front of the thigh.
+i|L3–L4 disc|A thick cushion in the lower back.|If it slips, it usually presses the L4 nerve. The knee jerk fades and the inner shin feels numb.
+# ribs
+i|Rib 2|Meets the breastbone at the sternal angle, a bump you can feel. Doctors count the ribs from here.
+i|Rib 3|A true rib: its own cartilage runs straight to the breastbone.
+i|Rib 4|A true rib.|The first two chest leads of an ECG go in the space just below it, one on each side of the breastbone.
+i|Rib 5|A true rib.|The heartbeat is felt best in the space below it on the left, in line with the middle of the collarbone.
+i|Rib 6|A true rib, and a typical one: head, neck, a small bump called the tubercle, and a long curved shaft.
+i|Rib 7|The last of the true ribs, and usually the longest.
+i|Rib 8|The first of the false ribs. Its cartilage joins the one above instead of the breastbone.
+i|Rib 9|A false rib.|On the left, ribs 9 to 11 cover the spleen, so a hard blow here can tear it.
+i|Rib 10|The lowest rib that still reaches the front, by way of the cartilage above it.
+i|Rib 11|A floating rib: short, with a free tip in the muscle of the flank.
+i|Rib 12|The shortest floating rib. The kidney lies partly in front of it.|Kidney pain is felt in the angle between this rib and the spine.
+# hand
+i|1st metacarpal|The short, thick bone of the thumb. Its saddle joint with the trapezium lets the thumb cross the palm.|That joint is a very common place for arthritis.
+i|2nd metacarpal|Held firmly to the wrist. With the third, it forms the steady post that the other fingers move around.
+i|3rd metacarpal|The central post of the hand. To spread the fingers is to move them away from this line.
+i|4th metacarpal|A slim bone that moves slightly when you cup your palm.
+i|5th metacarpal|The bone behind the little finger. It moves the most when you make a fist.|Its neck breaks when a fist hits something hard. Doctors call this a boxer's fracture.
+i|Proximal phalanx of thumb|The first of the thumb's two bones. Every other finger has three.
+i|Distal phalanx of thumb|The broad tip of the thumb, bent by a muscle of its own, flexor pollicis longus.
+i|Proximal phalanx of index finger|The long first bone of the pointing finger, between the knuckle and the middle joint.
+i|Middle phalanx of index finger|The second of three bones. The joint at its base bends further than the others in the finger.
+i|Distal phalanx of index finger|Carries the nail and one of the most sensitive patches of skin on the body.
+i|Proximal phalanx of middle finger|The longest of the 14 finger bones.
+i|Middle phalanx of middle finger|A tendon splits in two to grip its sides, and a deeper tendon passes through the split.
+i|Distal phalanx of middle finger|The tip of the longest finger.|A ball that hits a straight fingertip can tear the tendon off this bone. The tip then droops: a mallet finger.
+i|Proximal phalanx of ring finger|The bone that a ring sits on.
+i|Middle phalanx of ring finger|The second bone of the ring finger, held on both sides by strong short ligaments.
+i|Distal phalanx of ring finger|The tip of the ring finger.|Its deep tendon can tear off when a player grabs a shirt and the shirt pulls away: jersey finger.
+i|Proximal phalanx of little finger|The first bone of the shortest finger.
+i|Middle phalanx of little finger|A very short bone. In some families it is wedge-shaped and curves the finger inwards, which is usually harmless.
+i|Distal phalanx of little finger|The smallest bone of the fingers.
+# foot
+i|1st metatarsal|The shortest and thickest metatarsal. It carries much of your weight as you push off.
+i|2nd metatarsal|The longest metatarsal, wedged firmly between the cuneiforms.|Long marches and hard training can crack it: a stress fracture.
+i|3rd metatarsal|A slim bone in the middle of the forefoot.|With the second, it is a common place for a stress fracture.
+i|4th metatarsal|Meets the cuboid, like the fifth. The two form the flexible outer edge of the foot.
+i|5th metatarsal|Its base is the bump you can feel halfway along the outer edge of the foot.|A twisted ankle can snap off that bump, where the tendon of fibularis brevis pulls.
+i|Cuboid|A block on the outer side of the foot, in front of the heel bone. The tendon of fibularis longus runs in a groove beneath it.
+i|Medial cuneiform|The largest of three wedges that build the arch across the foot.
+i|Intermediate cuneiform|The smallest wedge. It is set back a little, which locks the second metatarsal in place.
+i|Lateral cuneiform|The outer wedge, beside the cuboid.
+i|Sesamoid bones of foot|Two pea-like bones under the ball of the big toe. Like small kneecaps, they give a tendon better leverage.
+i|Proximal phalanx of big toe|A short, strong bone. The foot pushes off through the joint at its base.|When the toe leans outwards here, the bump on the inner side is a bunion.
+i|Distal phalanx of big toe|The last bone to leave the ground at each step.
+i|Proximal phalanx of second toe|The first bone of the second toe, which is longer than the big toe in many people.
+i|Middle phalanx of second toe|A short bone in the middle of the toe.|If the joint behind it stays bent, the result is a hammer toe. The second toe gets it most often.
+i|Distal phalanx of second toe|The tip of the second toe. It helps to grip the ground.
+i|Proximal phalanx of third toe|A slim bone that helps to steady the forefoot.
+i|Middle phalanx of third toe|A short bone, far shorter than its partner in the middle finger.
+i|Distal phalanx of third toe|A tiny bone under the nail of the third toe.
+i|Proximal phalanx of fourth toe|A slim bone. The toe muscles pull on its base.
+i|Middle phalanx of fourth toe|A bone hardly longer than it is wide.
+i|Distal phalanx of fourth toe|The tip of the fourth toe.
+i|Proximal phalanx of little toe|The first bone of the little toe.|Stub the toe on furniture, and this is the bone that usually breaks.
+i|Middle phalanx of little toe|In many people it is fused with the bone at the tip, so the toe has only two bones.
+i|Distal phalanx of little toe|The tiny tip of the little toe.
+# ligaments and sheets
+i|Check ligament of lateral rectus|A band from the muscle to the cheekbone. It limits how far the eye turns outwards.
+i|Check ligament of medial rectus|A band from the muscle to the lacrimal bone. It limits how far the eye turns inwards.
+i|Trochlea of superior oblique|A tiny loop of cartilage at the inner upper corner of the eye socket. The tendon of superior oblique turns through it like a rope in a pulley.
+i|Tendon of levator palpebrae superioris|The broad tendon that lifts the upper eyelid.
+i|Common tendinous ring|A ring of tendon at the back of the eye socket. The four straight muscles of the eye start here, and the optic nerve runs through it.
+i|Interosseous membrane of leg|A tough sheet between tibia and fibula. It ties the bones together and gives muscles more room to attach.
+i|Interosseous membrane of forearm|A sheet between radius and ulna. When you lean on your hand, it passes the load from the radius to the ulna.
+i|Long plantar ligament|A strong strap under the heel bone and the cuboid. It helps to hold up the outer arch of the foot.
+i|Linea alba|The pale seam down the middle of the belly, where the tendons of the flat muscles meet. It holds little blood, so surgeons often cut here.|In pregnancy it stretches, and the two halves of rectus abdominis can drift apart.
+i|Intermediate tendon|The cord between the two bellies of the digastric muscle. A loop holds it down to the hyoid bone.
+i|Pterygomandibular raphe|A seam behind the last molar where the cheek muscle meets the throat muscle.|Dentists use it as a landmark when they numb the lower jaw.
+i|Pharyngeal raphe|The seam down the back of the throat where the muscles of the two sides meet.
+i|Stylohyoid ligament|A thin cord that helps to hang the hyoid bone from the skull.|If it turns to bone, it can cause pain in the throat.
+i|Hyo-epiglottic ligament|Ties the epiglottis to the hyoid bone.|The tip of a laryngoscope presses on it to lift the epiglottis out of the way.
+i|Conus elasticus|An elastic cone between the cricoid cartilage and the vocal cords. Its thick upper edge is the vocal ligament.
+i|Thyrohyoid membrane|A sheet that hangs the thyroid cartilage from the hyoid bone.
+i|Lateral thyrohyoid ligament|The thick back edge of the thyrohyoid membrane.
+i|Median thyrohyoid ligament|The thick middle part of the thyrohyoid membrane.
+i|Median cricothyroid ligament|The soft spot just below the Adam's apple.|If the throat is blocked, doctors can cut through it to let air in.
+i|Thyro-epiglottic ligament|Fixes the stalk of the epiglottis to the inside of the thyroid cartilage.

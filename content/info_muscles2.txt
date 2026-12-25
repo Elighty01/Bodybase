@@ -1,0 +1,109 @@
+# name|origin|insertion|nerve|action|what it is|in the clinic
+m|Levator palpebrae superioris|Sphenoid bone, above the optic canal|Tarsal plate and skin of the upper eyelid|Oculomotor nerve (III)|Lifts the upper eyelid|The muscle that opens your eyes every morning.|A drooping lid, ptosis, means that this muscle or its nerve is weak.
+# foot
+m|Lumbricals of foot|Tendons of flexor digitorum longus|Extensor tendons of the four smaller toes|First by the medial plantar nerve, the rest by the lateral plantar nerve|Bend the toes at their base and straighten the far joints|Four worm-shaped muscles that ride on tendons.
+m|Plantar interossei|Inner sides of metatarsals 3 to 5|Inner sides of toes 3 to 5|Lateral plantar nerve|Draw toes 3 to 5 towards the second toe|Three slim muscles on the underside of the metatarsals. Plantar ones adduct: PAD.
+m|Dorsal interossei of foot|Facing sides of all five metatarsals|Proximal phalanges of toes 2 to 4|Lateral plantar nerve|Spread the toes away from the second toe|Four muscles that fill the gaps between the metatarsals. Dorsal ones abduct: DAB.
+m|Abductor digiti minimi of foot|Heel bone|Outer side of the base of the little toe|Lateral plantar nerve|Draws the little toe outwards|The muscle that forms the outer edge of the sole.
+m|Flexor digiti minimi brevis of foot|Base of the fifth metatarsal|Base of the proximal phalanx of the little toe|Lateral plantar nerve|Bends the little toe at its base|A small muscle that lies along the fifth metatarsal.
+m|Opponens digiti minimi of foot|Base of the fifth metatarsal and the ligament beside it|Outer edge of the fifth metatarsal|Lateral plantar nerve|Draws the fifth metatarsal slightly inwards|A small slip that many people do not have.
+m|Flexor hallucis brevis|Cuboid and lateral cuneiform|Both sides of the base of the big toe|Medial plantar nerve|Bends the big toe at its base|Two short bellies under the ball of the foot. Each tendon holds a sesamoid bone.
+m|Adductor hallucis|Oblique head: bases of metatarsals 2 to 4. Transverse head: ligaments at the base of toes 3 to 5|Outer side of the base of the big toe|Lateral plantar nerve|Draws the big toe towards the others and supports the front arch|Two heads that meet at the big toe. In apes this muscle gives the foot its grip.
+m|Abductor hallucis|Heel bone|Inner side of the base of the big toe|Medial plantar nerve|Draws the big toe away from the others and helps to bend it|The soft bulge along the inner arch of the foot.
+m|Extensor hallucis brevis|Top of the heel bone|Base of the proximal phalanx of the big toe|Deep fibular nerve|Straightens the big toe at its base|The inner slip of the short toe extensor.
+m|Extensor digitorum brevis|Top of the heel bone|Long extensor tendons of toes 2 to 4|Deep fibular nerve|Helps to straighten toes 2 to 4|The fleshy bump on the upper outer side of the foot.|It is easily mistaken for the swelling of a sprained ankle.
+m|Flexor digitorum brevis|Heel bone and plantar aponeurosis|Middle phalanges of the four smaller toes|Medial plantar nerve|Bends the four smaller toes|The central muscle of the sole. Its tendons split to let the long flexor through, just as in the hand.
+m|Quadratus plantae|Heel bone, by two heads|Tendon of flexor digitorum longus|Lateral plantar nerve|Straightens the pull of flexor digitorum longus|The long flexor tendon crosses the sole at a slant. This muscle pulls it straight.
+m|Fibularis tertius|Lower front of the fibula|Base of the fifth metatarsal|Deep fibular nerve|Lifts the foot and turns the sole outwards|A slip of the long toe extensor that never reaches the toes. Some people are born without it.
+# hip and pelvis
+m|Adductor brevis|Pubis|Upper part of the linea aspera of the femur|Obturator nerve|Adducts the thigh|A short muscle deep to adductor longus. One branch of the obturator nerve runs in front of it, the other behind.
+m|Adductor minimus|Lower branch of the pubis|Upper back of the femur|Obturator nerve|Adducts the thigh|The upper front part of adductor magnus, often counted as a muscle of its own.
+m|Gemellus superior|Ischial spine|Greater trochanter, with obturator internus|Nerve to obturator internus (L5, S1)|Turns the thigh outwards|Gemellus means little twin. The pair hug the tendon of obturator internus from above and below.
+m|Gemellus inferior|Ischial tuberosity|Greater trochanter, with obturator internus|Nerve to quadratus femoris (L5, S1)|Turns the thigh outwards|The lower of the two small twins behind the hip.
+m|Obturator internus|Inner surface of the obturator membrane and the bone around it|Greater trochanter|Nerve to obturator internus (L5, S1)|Turns the thigh outwards and steadies the hip|Its tendon leaves the pelvis and bends sharply round the ischium, like a rope round a corner.
+m|Obturator externus|Outer surface of the obturator membrane and the bone around it|Pit beside the greater trochanter|Obturator nerve|Turns the thigh outwards|A fan that covers the outside of the obturator hole.
+m|Quadratus femoris|Ischial tuberosity|Ridge between the trochanters at the back of the femur|Nerve to quadratus femoris (L5, S1)|Turns the thigh outwards|A flat, square muscle low behind the hip.
+m|Coccygeus|Ischial spine|Edge of the lower sacrum and coccyx|S4 and S5|Helps to hold up the pelvic organs|The back part of the pelvic floor.
+m|Superficial transverse perineal|Ischial tuberosity|Perineal body|Pudendal nerve|Steadies the perineal body|A narrow strip across the perineum.|The perineal body that it steadies can tear in childbirth.
+m|External anal sphincter|Coccyx and perineal body|Encircles the anal canal|Pudendal nerve|Closes the anus at will|A ring of muscle that you control. The ring inside it, the internal sphincter, works on its own.
+# chest wall
+m|Innermost intercostals|Inner side of the rib above|The rib below|Intercostal nerves|Help to draw the ribs down|The deepest layer between the ribs. The vessels and nerve run just outside it.
+m|Subclavius|First rib|Underside of the clavicle|Nerve to subclavius (C5, C6)|Lowers and steadies the clavicle|A small cushion beneath the collarbone.|When the clavicle breaks, it helps to shield the great vessels underneath.
+m|Transversus thoracis|Back of the lower breastbone|Inner side of costal cartilages 2 to 6|Intercostal nerves|Draws the ribs down in a forced breath out|A star-shaped sheet on the inside of the breastbone.
+m|Levatores costarum|Transverse processes of C7 to T11|The rib below|Posterior rami of the spinal nerves|Help to lift the ribs|Twelve small triangles on each side of the spine.
+m|Serratus posterior superior|Spines of C7 to T3|Ribs 2 to 5|Intercostal nerves 2 to 5|Helps to lift the upper ribs|A thin sheet hidden under the rhomboids.
+m|Serratus posterior inferior|Spines of T11 to L2|Ribs 9 to 12|T9 to T12|Draws the lower ribs down|A thin sheet hidden under latissimus dorsi.
+m|Pyramidalis|Pubis|Linea alba|Subcostal nerve (T12)|Tightens the linea alba|A small triangle low in the belly wall. About one person in five does not have it.
+# hand
+m|Abductor digiti minimi of hand|Pisiform|Inner side of the base of the little finger|Ulnar nerve, deep branch|Spreads the little finger away from the others|The muscle along the little-finger edge of the palm.
+m|Flexor digiti minimi brevis of hand|Hook of the hamate|Base of the proximal phalanx of the little finger|Ulnar nerve, deep branch|Bends the little finger at its base|A small muscle in the pad below the little finger.
+m|Opponens digiti minimi of hand|Hook of the hamate|Inner edge of the fifth metacarpal|Ulnar nerve, deep branch|Swings the fifth metacarpal forward to cup the palm|The deepest muscle in the pad below the little finger. It brings the little finger to meet the thumb.
+m|Flexor pollicis brevis|Flexor retinaculum and trapezium|Base of the proximal phalanx of the thumb|Median nerve, often with help from the ulnar nerve|Bends the thumb at its base|Part of the pad at the base of the thumb.
+m|Dorsal interossei of hand|Facing sides of all five metacarpals|Proximal phalanges and extensor tendons of fingers 2 to 4|Ulnar nerve, deep branch|Spread the fingers|Four muscles that fill the gaps between the metacarpals. Dorsal ones abduct: DAB.|The first one bulges between thumb and index finger. It wastes away when the ulnar nerve is damaged.
+m|Palmar interossei of hand|Sides of metacarpals 2, 4 and 5|Extensor tendons of the same fingers|Ulnar nerve, deep branch|Bring the fingers together|Three slim muscles in the palm. Palmar ones adduct: PAD.|To test them, ask the person to hold a sheet of paper between straight fingers while you pull.
+m|Lumbricals of hand|Tendons of flexor digitorum profundus|Thumb side of the extensor tendons|First two by the median nerve, last two by the ulnar nerve|Bend the fingers at the knuckles and straighten the other joints|Four worm-shaped muscles that start on one tendon and end on another. They give you the flat grip that holds a book.
+m|Extensor digiti minimi|Lateral epicondyle of the humerus|Extensor tendon of the little finger|Posterior interosseous nerve (C7, C8)|Straightens the little finger|It lets you raise your little finger on its own as you drink tea.
+m|Extensor indicis|Back of the ulna|Extensor tendon of the index finger|Posterior interosseous nerve (C7, C8)|Straightens the index finger|The muscle that lets you point.
+m|Extensor pollicis brevis|Back of the radius|Base of the proximal phalanx of the thumb|Posterior interosseous nerve (C7, C8)|Straightens the thumb at its base|Its tendon forms the front edge of the anatomical snuffbox, beside that of abductor pollicis longus.|These two tendons share a tunnel. When it is inflamed, lifting a baby or wringing a cloth hurts at the wrist.
+# back and back of the neck
+m|Rhomboid minor|Spines of C7 and T1|Inner border of the scapula, at its spine|Dorsal scapular nerve (C4, C5)|Draws the shoulder blade back|The small partner just above rhomboid major.
+m|Semispinalis|Transverse processes of the neck and chest vertebrae|Spines several levels higher, and the occipital bone|Posterior rami of the spinal nerves|Extends the head and neck|Makes the two long ridges at the back of the neck.
+m|Rotatores|Transverse processes|Spine of the vertebra one or two levels higher|Posterior rami of the spinal nerves|Turn and steady one vertebra on the next|Tiny muscles packed with position sensors. They tell the brain how the spine is bent.
+m|Interspinales|Spine of one vertebra|Spine of the next|Posterior rami of the spinal nerves|Help to extend the spine|Short pairs between the spines of the neck and lower back.
+m|Intertransversarii|Transverse process of one vertebra|Transverse process of the next|Branches of the spinal nerves|Help to bend the spine sideways|Small bridges between neighbouring vertebrae.
+m|Splenius capitis|Lower ligamentum nuchae, spines of C7 to T3|Mastoid process and occipital bone|Posterior rami of the neck nerves|Turns the head to the same side. Both together extend it|A strap wrapped round the back of the neck. Its name comes from the Greek for bandage.
+m|Splenius cervicis|Spines of T3 to T6|Transverse processes of C1 to C3|Posterior rami of the lower neck nerves|Turns and extends the neck|The lower part of the bandage, wrapped deep to the first.
+m|Rectus capitis posterior major|Spine of the axis (C2)|Occipital bone|Suboccipital nerve (C1)|Extends the head and turns it to the same side|One of the small muscles just below the skull that fine-tune how the head is held.
+m|Rectus capitis posterior minor|Back of the atlas (C1)|Occipital bone, near the midline|Suboccipital nerve (C1)|Extends the head|A small muscle that also has fibres joined to the covering of the spinal cord.
+m|Obliquus capitis inferior|Spine of the axis (C2)|Transverse process of the atlas (C1)|Suboccipital nerve (C1)|Turns the head to the same side|It turns the atlas on the axis, as when you shake your head.
+m|Obliquus capitis superior|Transverse process of the atlas (C1)|Occipital bone|Suboccipital nerve (C1)|Extends the head and tilts it to the side|One side of a small triangle below the skull that the vertebral artery crosses.
+# front of the neck
+m|Longus colli|Bodies of C5 to T3 and nearby transverse processes|Atlas, and the bodies and transverse processes of the upper neck vertebrae|C2 to C6|Bends the neck forward|A long muscle on the front of the spine that keeps the neck steady.|It can be strained in a whiplash injury.
+m|Longus capitis|Transverse processes of C3 to C6|Base of the occipital bone|C1 to C3|Bends the head forward|The nodding muscle on the front of the upper neck.
+m|Rectus capitis anterior|Front of the atlas (C1)|Base of the occipital bone|C1 and C2|Bends the head forward|A tiny strap that links the first vertebra to the skull.
+m|Rectus capitis lateralis|Transverse process of the atlas (C1)|Occipital bone|C1 and C2|Tilts the head to the side|A tiny muscle that steadies the skull on the spine.
+m|Scalenus medius|Transverse processes of the neck vertebrae|First rib|C3 to C8|Lifts the first rib and bends the neck sideways|The longest of the three scalenes. The nerves of the arm leave the neck between it and scalenus anterior.
+m|Scalenus posterior|Transverse processes of C4 to C6|Second rib|C6 to C8|Lifts the second rib and bends the neck sideways|The smallest and deepest of the scalenes.
+m|Geniohyoid|Inside of the chin|Hyoid bone|C1 fibres, carried by the hypoglossal nerve|Pulls the hyoid forward, or lowers the jaw|A narrow strap above mylohyoid.
+m|Mylohyoid|Inner side of the mandible|Hyoid bone and its partner in the midline|Nerve to mylohyoid (from V3)|Lifts the floor of the mouth when you swallow|A sling that forms the floor of the mouth.
+m|Stylohyoid|Styloid process of the temporal bone|Hyoid bone|Facial nerve (VII)|Draws the hyoid up and back when you swallow|A slim muscle whose tendon splits around that of the digastric.
+m|Omohyoid|Upper border of the scapula|Hyoid bone|Ansa cervicalis (C1 to C3)|Lowers and steadies the hyoid|Two bellies joined by a tendon that a sling ties to the collarbone. The tendon crosses the internal jugular vein.
+m|Sternohyoid|Back of the upper breastbone and inner end of the clavicle|Hyoid bone|Ansa cervicalis (C1 to C3)|Lowers the hyoid after you swallow|A flat strap on the front of the neck.
+m|Sternothyroid|Back of the upper breastbone|Thyroid cartilage|Ansa cervicalis (C1 to C3)|Lowers the voice box|A strap that covers the thyroid gland.|It stops an enlarged thyroid from growing upwards, so a goitre tends to grow down behind the breastbone.
+m|Thyrohyoid|Thyroid cartilage|Hyoid bone|C1 fibres, carried by the hypoglossal nerve|Lowers the hyoid, or lifts the voice box|A short strap that carries on from sternothyroid.
+# tongue, palate and throat
+m|Genioglossus|Inside of the chin|The whole length of the tongue, and the hyoid|Hypoglossal nerve (XII)|Pushes the tongue out|A fan that makes up most of the tongue.|In deep unconsciousness it goes slack and the tongue falls back over the airway. If one side is paralysed, the tongue points to the weak side.
+m|Hyoglossus|Hyoid bone|Side of the tongue|Hypoglossal nerve (XII)|Pulls the tongue down|A flat sheet on the side of the tongue.
+m|Superior pharyngeal constrictor|Pterygoid process, pterygomandibular raphe and mandible|Pharyngeal raphe|Vagus nerve (X)|Squeezes food down the throat|The top one of three muscles stacked like flowerpots, one inside the next.
+m|Middle pharyngeal constrictor|Hyoid bone and stylohyoid ligament|Pharyngeal raphe|Vagus nerve (X)|Squeezes food down the throat|The middle flowerpot. It fans out from the hyoid bone.
+m|Inferior pharyngeal constrictor|Thyroid and cricoid cartilages|Pharyngeal raphe|Vagus nerve (X)|Squeezes food down. Its lowest fibres keep the top of the oesophagus shut|The lowest and thickest of the three.|A pouch can push out through a weak spot in its lower part and trap food.
+m|Stylopharyngeus|Styloid process of the temporal bone|Wall of the pharynx and thyroid cartilage|Glossopharyngeal nerve (IX)|Lifts the throat when you swallow|The only muscle supplied by the ninth cranial nerve.
+m|Salpingopharyngeus|Cartilage of the Eustachian tube|Wall of the pharynx|Vagus nerve (X)|Lifts the throat and helps to open the Eustachian tube|A slim muscle that helps your ears to pop.
+m|Palatopharyngeus|Soft palate|Thyroid cartilage and wall of the pharynx|Vagus nerve (X)|Lifts the throat and lowers the palate|It forms the arch behind the tonsil.
+m|Levator veli palatini|Temporal bone and Eustachian tube|Soft palate|Vagus nerve (X)|Lifts the soft palate to seal off the nose|Say "ah" in a mirror and you can watch it work.|If one side is paralysed, the uvula swings to the healthy side.
+m|Tensor veli palatini|Sphenoid bone and Eustachian tube|Soft palate, after turning round a small hook of bone|Mandibular nerve (V3)|Tightens the soft palate and opens the Eustachian tube|The muscle that pops your ears when you yawn or swallow.
+m|Musculus uvulae|Back of the hard palate|Uvula|Vagus nerve (X)|Shortens and lifts the uvula|The tiny muscle inside the drop that hangs at the back of the mouth.
+# voice box
+m|Cricothyroid|Front of the cricoid cartilage|Lower edge of the thyroid cartilage|External laryngeal nerve (from X)|Stretches the vocal cords and raises the pitch|The singer's muscle.|Its nerve runs beside the artery to the top of the thyroid gland. If surgery harms it, high notes are lost.
+m|Posterior crico-arytenoid|Back of the cricoid cartilage|Arytenoid cartilage|Recurrent laryngeal nerve (from X)|Opens the vocal cords|The only muscle that opens the vocal cords. Every breath in depends on it.|If both sides are paralysed, the airway shrinks to a slit.
+m|Lateral crico-arytenoid|Arch of the cricoid cartilage|Arytenoid cartilage|Recurrent laryngeal nerve (from X)|Closes the vocal cords|It swings the cords together so that you can speak.
+m|Transverse arytenoid|Back of one arytenoid cartilage|Back of the other|Recurrent laryngeal nerve (from X)|Closes the back of the gap between the vocal cords|The only unpaired muscle of the voice box.
+m|Oblique arytenoid|Back of one arytenoid cartilage|Tip of the other|Recurrent laryngeal nerve (from X)|Narrows the entrance of the voice box|Two slips that cross like an X.
+m|Aryepiglotticus|Tip of the arytenoid cartilage|Side of the epiglottis|Recurrent laryngeal nerve (from X)|Narrows the entrance of the voice box when you swallow|It draws the airway shut like the string of a purse.
+m|Thyro-arytenoid|Inside of the thyroid cartilage|Arytenoid cartilage|Recurrent laryngeal nerve (from X)|Relaxes the vocal cords and lowers the pitch|The muscle that gives each vocal cord its bulk.
+m|Vocalis|Arytenoid cartilage|Vocal ligament|Recurrent laryngeal nerve (from X)|Fine-tunes the tension of the vocal cord|The inner strip of thyro-arytenoid, right along the edge of the cord.
+# face and scalp
+m|Temporoparietalis|Tissue above the ear|Epicranial aponeurosis|Facial nerve (VII)|Tightens the scalp|A thin sheet at the side of the scalp. Most people cannot move it on its own.
+i|Epicranial aponeurosis|The flat tendon over the top of the skull. It joins the muscle of the forehead to the muscle at the back of the head.|Cuts that go right through it gape open, because the two muscles pull its edges apart.
+m|Corrugator supercilii|Inner end of the brow ridge|Skin above the middle of the eyebrow|Facial nerve (VII)|Draws the eyebrows together|The frowning muscle.|Botulinum toxin is injected here to smooth frown lines.
+m|Procerus|Nasal bone|Skin between the eyebrows|Facial nerve (VII)|Pulls down the skin between the eyebrows|It makes the wrinkles across the top of the nose when you squint at bright light.
+m|Nasalis|Maxilla|Bridge and side of the nose|Facial nerve (VII)|Narrows and widens the nostrils|The muscle you use to flare your nostrils.
+m|Depressor septi nasi|Maxilla, above the front teeth|Wall between the nostrils|Facial nerve (VII)|Pulls the tip of the nose down|A tiny muscle between lip and nose. In some people the nose tip dips as they smile.
+m|Levator labii superioris alaeque nasi|Maxilla, beside the nose|Side of the nostril and upper lip|Facial nerve (VII)|Lifts the lip and widens the nostril|The snarling muscle. It has one of the longest names in the body.
+m|Levator labii superioris|Maxilla, just below the eye socket|Upper lip|Facial nerve (VII)|Lifts the upper lip|It helps to show the upper teeth.
+m|Levator anguli oris|Maxilla, below the eye socket|Corner of the mouth|Facial nerve (VII)|Lifts the corner of the mouth|It lies deep to the other lip lifters and helps with a smile.
+m|Zygomaticus minor|Zygomatic bone|Upper lip|Facial nerve (VII)|Lifts the upper lip|The small partner of the smiling muscle.
+m|Risorius|Tissue over the masseter|Corner of the mouth|Facial nerve (VII)|Draws the corner of the mouth sideways|Its name means laughing, though the grin that it makes looks forced.
+m|Depressor anguli oris|Lower edge of the mandible|Corner of the mouth|Facial nerve (VII)|Pulls the corner of the mouth down|The muscle of a sad face.
+m|Depressor labii inferioris|Mandible, beside the chin|Lower lip|Facial nerve (VII)|Pulls the lower lip down|It bares the lower teeth.
+m|Mentalis|Mandible, below the front teeth|Skin of the chin|Facial nerve (VII)|Pushes up the lower lip and wrinkles the chin|The pouting muscle.

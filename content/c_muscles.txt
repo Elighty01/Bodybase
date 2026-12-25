@@ -1,0 +1,139 @@
+@course Muscles|How they pull, and the crews that move your face, arms, trunk and legs
+@lesson Rope within rope|5
+V s=sys:muscular,sys:skeletal; az=16; el=4; z=1.03
+- About 650 engines|You own about **650 skeletal muscles**, some 40 per cent of your weight. Most are fixed to bone at both ends, and each can do exactly one thing: pull by getting shorter. Everything from a blink to a sprint is built from that single trick.
+~ A thick rope|x-rope|Cut a ship's rope and look at the end. The rope is made of strands, each strand of strings, each string of threads. A muscle is built the same way, and each level has its own thin wrapper.|Whole rope>Muscle>Biceps brachii:L;Wrapping>Epimysium, the outer wrapper>Biceps brachii:L;Strand>Fascicle, the grain you see in meat>Biceps brachii:L;String>Muscle fibre, a single cell>Biceps brachii:L;Thread>Myofibril>Biceps brachii:L
+V s=sys:muscular,sys:skeletal; f=Biceps brachii:L,Deltoid:L; h=Biceps brachii:L; l=Biceps brachii:L; az=24; d=.6
+- A cell as long as a ruler|A **muscle fibre** is one cell, thinner than a hair but sometimes 30 cm long, with hundreds of nuclei. Look at a slice of beef: each strand you can pull apart is a **fascicle**, a bundle of these cells.
+V h=Achilles tendon:L; l=Achilles tendon:L,Gastrocnemius:L; f=Achilles tendon:L,Gastrocnemius:L; az=170
+- From red to white|The wrappers run on past the end of the muscle and twist together into a **tendon**. Tendon does not contract. It is a cable, weight for weight about as strong as steel, that carries the pull to the bone.
+= Match the rope to the muscle|Strand=Fascicle;String=Muscle fibre;Thread=Myofibril;Outer wrapping=Epimysium|Rope inside rope inside rope.
+? What does a muscle do to move a bone?|*It pulls by shortening|It pushes by lengthening|It twists the bone directly|It inflates|!Muscles only ever **pull**.
+? A single muscle fibre is|*one long cell with many nuclei|a bundle of fascicles|a kind of tendon|made of collagen|!Cells fuse during development, which is why each fibre has hundreds of nuclei.
+
+@lesson How a muscle pulls|6
+V s=space:sarcomere; az=12; el=8; z=1.06
+- Zoom in ten thousand times|Inside each thread is a repeating unit, the **sarcomere**, only about two thousandths of a millimetre long. Thousands of them sit end to end. When each shortens a little, the whole muscle shortens a lot.
+V l=sarcomere|Actin (thin filament),sarcomere|Myosin (thick filament),sarcomere|Z disc:L>Z disc,sarcomere|Titin; l=sarcomere|Actin (thin filament),sarcomere|Myosin (thick filament),sarcomere|Z disc,sarcomere|M line
+- Two kinds of rod|Thin rods of **actin** are fixed to the end walls, the **Z discs**. Thick rods of **myosin** float in the middle. They overlap like the fingers of two hands pushed together.
+V fx=slide; l=-
+- Sliding, not shrinking|Watch. The rods stay the same length. They **slide** past each other and pull the Z discs closer. This is the **sliding filament theory**, and it earned two teams fame in 1954.
+V h=sarcomere|Myosin heads; l=sarcomere|Myosin heads; d=.6; fx=slide
+- Rowers in a boat|Each thick rod has hundreds of tiny **heads**. Like rowers, they grab, pull, let go and reach again. Each stroke burns one molecule of **ATP**. No ATP and the heads cannot let go, which is why the body stiffens after death: **rigor mortis**.
+V h=-; d=0; fx=-; l=-
+- The key is calcium|At rest the binding sites are covered. A nerve signal floods the fibre with **calcium**, which moves the cover aside. Rowers grab, the muscle pulls. When calcium is pumped away, it relaxes.
+> Put contraction in order|Nerve signal arrives>Calcium is released>Heads grab actin>Filaments slide>Calcium is pumped away|Signal, calcium, grab, slide, reset.
+? During contraction, what happens to the length of the actin filaments?|*It stays the same|It halves|It doubles|It shrinks a little|!The filaments **slide**. They do not shrink.
+! Tap the thick filament|sarcomere|Myosin (thick filament)|**Myosin** is the thick one with heads. **Actin** is the thin one: act**in**, th**in**.
+? Rigor mortis happens because|*without ATP, heads cannot release|calcium runs out|the tendons shrink|actin dissolves|!ATP is needed to **let go**.
+
+@lesson Muscles only pull|5
+V s=Humerus:L,Scapula:L,Radius:L,Ulna:L,@handL,Biceps brachii:L,Brachialis:L,Triceps brachii:L; f=Humerus:L,Radius:L; az=60; el=4; l=Biceps brachii:L,Triceps brachii:L
+- Pairs on duty|If a muscle can only pull, how do you push open a door? With its partner. Muscles work in **pairs** on opposite sides of a joint. When one pulls, the other lets go.
+~ A crane with two ropes|x-boom|The boom goes up when the front rope shortens, and down when the back rope shortens. Neither rope can push. The elbow works exactly like this.|Front rope>Biceps and brachialis>Biceps brachii:L+Brachialis:L;Back rope>Triceps>Triceps brachii:L;Pivot>Elbow>Humerus:L;Boom>Forearm>Radius:L+Ulna:L;Load>Whatever you lift>@handL|fx=boom;az=10;el=6
+V h=Biceps brachii:L,Brachialis:L; l=Biceps brachii:L>Agonist,Triceps brachii:L>Antagonist; d=.5
+- Naming the team|The muscle doing the job is the **agonist**. The one that opposes it is the **antagonist**. Helpers that steady things are **synergists**. Lower a glass slowly and biceps still works, but while lengthening: an **eccentric** contraction, the kind that leaves you sore.
+V h=Biceps brachii:L; l=Biceps brachii:L; d=.5; az=20
+- Where it starts, where it acts|The **origin** is the end that stays still. The **insertion** is the end that moves. If you know both, and which side of the joint the muscle crosses, you can **work out its action** without memorising it.
+V h=-; l=-; d=0; az=60
+? A muscle crosses the front of the elbow. What must it do?|*Flex the elbow|Extend the elbow|Straighten the fingers|Nothing|!Anything that crosses the front pulls the bones together at the front.
+! Tap the muscle that straightens the elbow|Triceps brachii|[[Triceps brachii]] is the only big muscle on the back of the arm.
+? You lower a heavy bag slowly to the floor. Which muscle controls it?|*Biceps and brachialis, lengthening|Triceps, shortening|Deltoid only|None, gravity does it|!Gravity straightens the elbow. The flexors pay out the rope gently: an **eccentric** contraction.
+
+@lesson Face and jaw|6
+V s=sys:muscular,sys:skeletal; f=Frontal bone,Mandible; az=34; el=4; z=1.1
+- Muscles that move skin|Most muscles move bones. The muscles of the face move **skin**. That is why your face can say more than your hands. About twenty pairs pull like strings on a mask.
+V h=@faceexp; d=.7; l=Orbicularis oculi:L,Orbicularis oris,Zygomaticus major:L,Buccinator:L,Occipitofrontalis:L
+- Rings and strings|Two **rings** close things: [[Orbicularis oculi]] shuts the eye, [[Orbicularis oris]] purses the lips. The rest are **strings** that open or lift them. [[Zygomaticus major]] pulls the corner of your mouth into a smile.
+V s=Facial nerve:L,Parotid gland:L,sys:skeletal,Masseter:L,Buccinator:L,Orbicularis oculi:L,Orbicularis oris,Occipitofrontalis:L,Platysma:L,Zygomaticus major:L; h=Facial nerve:L; l=Facial nerve:L,Parotid gland:L; d=.5; az=62
+- One nerve, five fingers|All of them obey the [[Facial nerve]], cranial nerve seven. Lay your hand on your cheek with fingers spread: it leaves the ear and fans into five branches, passing right through the [[Parotid gland]].
+" To Zanzibar By Motor Car|From top to bottom: **T**emporal, **Z**ygomatic, **B**uccal, **M**arginal mandibular, **C**ervical.
+V s=sys:skeletal,@chew; h=@chew; l=Masseter:L,Temporalis:L; d=.5; az=70; f=Frontal bone,Mandible
+- The bite|Chewing is a different crew with a different nerve, the **mandibular** branch of cranial nerve five. [[Temporalis]] and [[Masseter]] close the jaw. Clench your teeth and feel both harden. [[Lateral pterygoid]] is the odd one out: it opens the mouth.
++ Stroke or Bell's palsy?|Half a face droops. Ask the person to raise their eyebrows. If the forehead **cannot** wrinkle, the facial nerve itself has failed: **Bell's palsy**. If the forehead still works, the problem is in the brain and it may be a **stroke**, because the forehead is wired from both halves. Call an ambulance, and if you are not sure which it is, treat it as a stroke.
+V s=sys:muscular,sys:skeletal; h=-; l=-; d=0; az=40
+! Tap the muscle you feel when you clench your jaw|Masseter|[[Masseter]], for its size one of the strongest muscles in the body.
+! Tap the ring that closes the eye|Orbicularis oculi|_Oculi_ means of the eye. _Oris_ means of the mouth.
+? Which nerve supplies the muscles of facial expression?|*Facial (VII)|Trigeminal (V)|Accessory (XI)|Vagus (X)|!Seven for the face. Five for chewing.
+
+@lesson The shoulder crew|6
+V s=sys:muscular,sys:skeletal; f=@uplimbfit; az=24; el=6; z=1.05
+- A joint held by crews|The shoulder has so little bone that muscles do three jobs: **movers** swing the arm, **steerers** hold the ball in the socket, and **anchors** fix the shoulder blade to the back.
+V h=Deltoid,Pectoralis major,Latissimus dorsi; l=Deltoid:L,Pectoralis major:L; d=.6
+- The movers|[[Deltoid]] lifts the arm sideways. [[Pectoralis major]] hugs it across the chest. [[Latissimus dorsi]] pulls it down and back, as in a pull-up.
+V s=sys:skeletal,@cuff; h=@cuff; l=Supraspinatus:L,Infraspinatus:L,Teres minor:L; az=164; el=8; f=Scapula:L,Humerus:L; d=.4
+- The steerers|Under the movers is the **rotator cuff**. As the deltoid pulls up, the cuff pulls in, so the ball rolls instead of jamming under the roof of bone.
+V s=sys:skeletal,Serratus anterior,Trapezius,Rhomboid major,Levator scapulae; h=Serratus anterior:L,Trapezius:L; l=Serratus anterior:L,Trapezius:L; f=Scapula:L,Serratus anterior:L; az=110; el=4
+- The anchors|To lift your arm above your head, the shoulder blade itself must turn. [[Trapezius]] and [[Serratus anterior]] turn it, like two hands turning a steering wheel.
++ The winged scapula|Ask someone to push against a wall. If one shoulder blade sticks out like a wing, [[Serratus anterior]] is not working. Its **long thoracic nerve** runs down the side of the chest, where heavy bags, surgery and stab wounds can reach it.
+V s=sys:muscular,sys:skeletal; h=-; l=-; d=0; f=@uplimbfit; az=30
+! Tap the muscle that forms the rounded cap of the shoulder|Deltoid|[[Deltoid]], shaped like the Greek letter delta.
+! Turn the body and tap the widest muscle of the back|Latissimus dorsi|_Latissimus_ means widest.
+? A patient cannot shrug one shoulder. Which nerve?|*Accessory (XI)|Axillary|Radial|Phrenic|!The **accessory nerve** supplies [[Trapezius]] and [[Sternocleidomastoid]].
+= Match muscle to action|Deltoid=Lifts the arm sideways;Pectoralis major=Hugs the arm in;Trapezius=Shrugs;Subscapularis=Turns the arm inwards|Movers, anchors and steerers.
+
+@lesson Forearm and hand|7
+V s=sys:muscular,sys:skeletal; f=Flexor carpi radialis:L,Abductor pollicis brevis:L; az=6; el=4; z=1.05
+- A puppet on strings|There is almost no muscle in your fingers. The engines sit in the forearm and pull long tendons, like a puppeteer above the stage. Watch the back of your hand as you play the piano on a table.
+V h=@flexfore; l=Flexor carpi radialis:L,Palmaris longus:L,Flexor carpi ulnaris:L,Pronator teres:L; d=.7
+- Front: the benders|The front of the forearm holds the **flexors** and pronators. Most start at the bump on the inner elbow, the **medial epicondyle**. Nearly all obey the [[Median nerve]].
+V h=@extfore; l=Extensor digitorum:L,Extensor carpi ulnaris:L,Extensor carpi radialis longus:L; az=176
+- Back: the straighteners|The back holds the **extensors**. Most start at the outer bump, the **lateral epicondyle**, which is where tennis elbow hurts. All obey the **radial** nerve.
+V s=@handL,Flexor retinaculum:L,Median nerve:L,Flexor digitorum superficialis:L,Flexor digitorum profundus:L,Flexor pollicis longus:L; h=Median nerve:L,Flexor retinaculum:L; l=Median nerve:L,Flexor retinaculum:L; az=4; f=Capitate:L,Scaphoid:L,1st metacarpal:L,5th metacarpal:L; d=.5; z=1.35
+- A crowded tunnel|At the wrist, **nine tendons and one nerve** squeeze under a tight strap, the [[Flexor retinaculum]]. This is the **carpal tunnel**. Tendons can swell. The nerve is the softest thing in there.
++ Tingling at night|A typist wakes at night shaking a tingling hand. Thumb, index and middle fingers are numb and the thumb pad is wasting. That is **carpal tunnel syndrome**: the [[Median nerve]] is squeezed. A splint, an injection, or cutting the strap relieves it. The little finger is spared because the ulnar nerve runs **outside** the tunnel.
+V s=sys:muscular,sys:skeletal; h=@thenar; l=Abductor pollicis brevis:L; az=0; f=Capitate:L,1st metacarpal:L,5th metacarpal:L,Distal phalanx of thumb:L; d=.6
+- The thumb pad|Three short muscles form the **thenar** pad and bring the thumb across to meet the fingers. **Opposition** is what lets you thread a needle. The median nerve drives it.
+V h=-; l=-; d=0; f=Flexor carpi radialis:L,Abductor pollicis brevis:L; az=6
+? Which nerve supplies all the extensors of the forearm?|*Radial|Median|Ulnar|Axillary|!Radial for reaching back. Damage gives **wrist drop**.
+! Tap a muscle that starts from the medial epicondyle|@flexfore|The superficial flexors and [[Pronator teres]] share this origin.
+? Which finger keeps normal feeling in carpal tunnel syndrome?|*Little|Thumb|Index|Middle|!It belongs to the [[Ulnar nerve]].
+
+@lesson Core and back|6
+V s=sys:muscular,sys:skeletal; f=Rectus abdominis,External oblique; az=26; el=4; z=1.05
+- Plywood for a belly|There are no bones between your ribs and pelvis at the front. The wall is **three sheets** of muscle whose fibres run in three directions, like plywood. Thin, but very hard to split.
+V s=sys:skeletal,External oblique,Rectus abdominis:R; h=External oblique:L; l=External oblique:L; d=.4
+- Layer one|[[External oblique]]: fibres slope down and in, like **hands in your front pockets**.
+V s=sys:skeletal,Internal oblique,Rectus abdominis:R; h=Internal oblique:L; l=Internal oblique:L
+- Layer two|[[Internal oblique]]: fibres run the other way, at right angles to the first.
+V s=sys:skeletal,Transversus abdominis,Rectus abdominis; h=Transversus abdominis:L,Rectus abdominis; l=Transversus abdominis:L,Rectus abdominis:L
+- Layer three, and the straps|[[Transversus abdominis]] runs straight across like a corset. In front, the two straps of [[Rectus abdominis]] are crossed by bands of tendon. That is the six-pack.
+~ A radio mast|x-mast|A tall mast stands because wires pull on it evenly from all sides. Your spine is the mast. Cut the wires on one side and it leans. This is why weak abdominals can give you a sore back.|Mast>Spine>@spine;Cushions>Discs>@discs;Guy wires>Back and belly muscles>@erector+@abwall;Ground pegs>Pelvis and ribs>Hip bone+@ribs;Flag>Head>@skull
+V! s=sys:skeletal,@erector,Multifidus; h=@erector; l=Iliocostalis:L,Longissimus:L,Spinalis:L; az=180; el=4; f=T4 vertebra,Sacrum,Rib 8; d=.4
+" I Like Standing|From the outside in, the **erector spinae** columns are **I**liocostalis, **L**ongissimus, **S**pinalis. They keep you upright.
++ Hernia|A weak spot in the wall lets a loop of bowel push through. The groin is weakest, because the cord to the testis passes there. A lump that appears on coughing and slides back when you lie down is a **hernia**. If it becomes hard, painful and stuck, it is an emergency.
+V! s=sys:muscular,sys:skeletal; f=Rectus abdominis,External oblique; az=26; el=4
+? Fibres like hands in front pockets describe|*external oblique|internal oblique|transversus abdominis|rectus abdominis|!Down and in, towards the pubis.
+> From outside to inside at the side of the belly|External oblique>Internal oblique>Transversus abdominis|Three sheets, three directions.
+
+@lesson Hip and thigh|7
+V s=sys:muscular,sys:skeletal; f=Rectus femoris,Gluteus maximus; az=20; el=4; z=1.04
+- The engine room|The biggest muscles in your body are between your waist and your knees. They stand you up, push you forward and catch you on every step.
+V h=@glutes; az=160; l=Gluteus maximus:L,Gluteus medius:L; d=.6; f=Gluteus maximus,Femur
+- Three on the hip|[[Gluteus maximus]] drives you up stairs and out of chairs. Beneath it, [[Gluteus medius]] and minimus hold the pelvis **level** whenever one foot is off the ground.
++ The dipping pelvis|Watch someone walk. If the pelvis drops on the side of the lifted leg, the gluteus medius of the **standing** leg is weak. That is the **Trendelenburg sign**. It can follow a badly placed buttock injection that hits the nerve, so injections go in the **upper outer** quarter.
+V h=@quads,Sartorius; l=Rectus femoris:L,Vastus lateralis:L,Vastus medialis:L,Sartorius:L; az=16; f=Rectus femoris,Patella
+- Front: four become one|The **quadriceps** has four heads that join in one tendon over the kneecap. It straightens the knee. The [[Femoral nerve]] drives it. A tap below the kneecap makes it jump: the knee reflex, testing L3 and L4.
+V h=@hams; l=Biceps femoris:L,Semitendinosus:L,Semimembranosus:L; az=184
+- Back: the brakes|The **hamstrings** bend the knee and extend the hip. In a sprint they brake the leg as it swings forward, which is when they tear. _Ham_ is an old word for the back of the knee, and these are its strings.
+V h=@adductors; l=Adductor longus:L,Gracilis:L,Adductor magnus:L; az=8; s=sys:skeletal,@adductors
+- Inside: the squeezers|The **adductors** pull the thighs together and steady you on one leg. The [[Obturator nerve]] drives them. A pulled groin is usually [[Adductor longus]].
+V! s=sys:muscular,sys:skeletal; f=Rectus femoris,Patella,Gluteus maximus; az=16; el=4
+= Match the compartment to its nerve|Front=Femoral;Inside=Obturator;Back=Sciatic (tibial part);Gluteus medius=Superior gluteal|Know the nerve and you know the whole compartment.
+! Tap the longest muscle in the body|Sartorius|[[Sartorius]], the tailor's muscle, crosses the thigh like a sash.
+? Which quadriceps muscle also flexes the hip?|*Rectus femoris|Vastus lateralis|Vastus medialis|Vastus intermedius|!It starts on the hip bone, so it crosses **both** joints.
+
+@lesson Leg and foot|6
+V s=sys:muscular,sys:skeletal; f=Gastrocnemius,Calcaneus; az=150; el=4; z=1.04
+- Three rooms in the leg|Below the knee, tough fascia divides the muscles into three **compartments**: front, side and back. Each has its own nerve and its own job.
+V h=Gastrocnemius,Soleus,Achilles tendon; l=Gastrocnemius:L,Soleus:L,Achilles tendon:L; az=172; d=.6
+- Back: push off|[[Gastrocnemius]] and [[Soleus]] share the [[Achilles tendon]] and lift your heel. The [[Tibial nerve]] drives them. Soleus never rests while you stand, and its squeeze pumps blood up to the heart.
+V h=@shin; l=Tibialis anterior:L,Extensor digitorum longus:L; az=22
+- Front: toes up|[[Tibialis anterior]] lifts the foot so your toes clear the ground. Its nerve is the **deep fibular**. Lose it and the foot slaps with every step: **foot drop**.
+V h=Fibularis longus,Fibularis brevis; l=Fibularis longus:L,Fibularis brevis:L; az=84
+- Side: tilt out|The **fibularis** muscles turn the sole outwards and stop you rolling your ankle. The tendon of the long one runs under the whole foot like a stirrup.
++ Too tight inside|After a broken shin or a tight plaster, a compartment can swell inside its unstretchable wrapper. Pain gets **worse**, and stretching the toes is agony. This is **compartment syndrome**. Surgeons must slit the fascia within hours to save the muscle.
+V h=-; l=-; d=0; az=30
+! Tap the muscle that lifts the foot as you walk|Tibialis anterior|[[Tibialis anterior]], just lateral to the shin.
+? A patient has foot drop after a tight cast below the knee. Which nerve?|*Common fibular|Tibial|Femoral|Obturator|!It winds round the neck of the fibula, just under the skin.
+? Which muscle is called the second heart, because it pumps venous blood?|*Soleus|Sartorius|Plantaris|Popliteus|!Each step squeezes the deep veins of the calf.

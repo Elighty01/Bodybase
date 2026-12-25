@@ -1,0 +1,121 @@
+# key|Title|flags t=game topic g=odd-one-out group|members | v: view | x: tempting wrong members | odd: groups
+skullcap|Bones of the skull vault|g|Frontal bone,Parietal bone,Temporal bone,Occipital bone,Sphenoid bone,Ethmoid | x: Mandible,Maxilla,Zygomatic bone,Vomer,Nasal bone
+facebones|Bones of the face|g|Maxilla,Mandible,Zygomatic bone,Nasal bone,Lacrimal bone,Palatine bone,Vomer,Inferior nasal concha | x: Frontal bone,Parietal bone,Temporal bone,Occipital bone
+teeth|Teeth||Upper central incisor,Upper lateral incisor,Upper canine,Upper first premolar,Upper second premolar,Upper first molar,Upper second molar,Lower central incisor,Lower lateral incisor,Lower canine,Lower first premolar,Lower second premolar,Lower first molar,Lower second molar
+skull|Skull|t|Frontal bone,Parietal bone,Temporal bone,Occipital bone,Sphenoid bone,Ethmoid,Maxilla,Mandible,Zygomatic bone,Nasal bone,Lacrimal bone,Palatine bone,Vomer,Inferior nasal concha | v: s=@skullall;az=30;el=6 | odd: skullcap,facebones
+skullall|Skull||@skull,@teeth
+carpals|Carpal bones|g|Scaphoid,Lunate,Triquetrum,Pisiform,Trapezium,Trapezoid,Capitate,Hamate | x: Talus,Cuboid,Navicular,Medial cuneiform,1st metacarpal,Calcaneus
+metacarpals|Metacarpals|g|1st metacarpal,2nd metacarpal,3rd metacarpal,4th metacarpal,5th metacarpal | x: 1st metatarsal,3rd metatarsal,Capitate
+fingers|Finger bones||Proximal phalanx of thumb,Distal phalanx of thumb,Proximal phalanx of index finger,Middle phalanx of index finger,Distal phalanx of index finger,Proximal phalanx of middle finger,Middle phalanx of middle finger,Distal phalanx of middle finger,Proximal phalanx of ring finger,Middle phalanx of ring finger,Distal phalanx of ring finger,Proximal phalanx of little finger,Middle phalanx of little finger,Distal phalanx of little finger
+handbones|Hand|t|@carpals,@metacarpals,Radius,Ulna,Distal phalanx of thumb,Middle phalanx of index finger,Proximal phalanx of little finger | v: s=@handL;f=@handfit;az=4;el=4;z=1.05 | odd: carpals,metacarpals
+handL|Left hand||Scaphoid:L,Lunate:L,Triquetrum:L,Pisiform:L,Trapezium:L,Trapezoid:L,Capitate:L,Hamate:L,1st metacarpal:L,2nd metacarpal:L,3rd metacarpal:L,4th metacarpal:L,5th metacarpal:L,Proximal phalanx of thumb:L,Distal phalanx of thumb:L,Proximal phalanx of index finger:L,Middle phalanx of index finger:L,Distal phalanx of index finger:L,Proximal phalanx of middle finger:L,Middle phalanx of middle finger:L,Distal phalanx of middle finger:L,Proximal phalanx of ring finger:L,Middle phalanx of ring finger:L,Distal phalanx of ring finger:L,Proximal phalanx of little finger:L,Middle phalanx of little finger:L,Distal phalanx of little finger:L,Radius:L,Ulna:L
+handfit|Hand||Scaphoid:L,Lunate:L,Triquetrum:L,1st metacarpal:L,5th metacarpal:L,Distal phalanx of middle finger:L,Distal phalanx of thumb:L,Distal phalanx of little finger:L
+hand|Hand||Scaphoid:L,Lunate:L,Triquetrum:L,Pisiform:L,Trapezium:L,Trapezoid:L,Capitate:L,Hamate:L,1st metacarpal:L,2nd metacarpal:L,3rd metacarpal:L,4th metacarpal:L,5th metacarpal:L,Proximal phalanx of thumb:L,Distal phalanx of thumb:L,Proximal phalanx of index finger:L,Middle phalanx of index finger:L,Distal phalanx of index finger:L,Proximal phalanx of middle finger:L,Middle phalanx of middle finger:L,Distal phalanx of middle finger:L,Proximal phalanx of ring finger:L,Middle phalanx of ring finger:L,Distal phalanx of ring finger:L,Proximal phalanx of little finger:L,Middle phalanx of little finger:L,Distal phalanx of little finger:L
+tarsals|Tarsal bones|g|Talus,Calcaneus,Navicular,Cuboid,Medial cuneiform,Intermediate cuneiform,Lateral cuneiform | x: Scaphoid,Lunate,Hamate,Trapezium,Patella,1st metatarsal,Capitate
+metatarsals|Metatarsals|g|1st metatarsal,2nd metatarsal,3rd metatarsal,4th metatarsal,5th metatarsal | x: 1st metacarpal,Cuboid,Navicular
+foot|Foot||Talus:L,Calcaneus:L,Navicular:L,Cuboid:L,Medial cuneiform:L,Intermediate cuneiform:L,Lateral cuneiform:L,1st metatarsal:L,2nd metatarsal:L,3rd metatarsal:L,4th metatarsal:L,5th metatarsal:L,Sesamoid bones of foot:L,Proximal phalanx of big toe:L,Distal phalanx of big toe:L,Proximal phalanx of second toe:L,Middle phalanx of second toe:L,Distal phalanx of second toe:L,Proximal phalanx of third toe:L,Middle phalanx of third toe:L,Distal phalanx of third toe:L,Proximal phalanx of fourth toe:L,Middle phalanx of fourth toe:L,Distal phalanx of fourth toe:L,Proximal phalanx of little toe:L,Middle phalanx of little toe:L,Distal phalanx of little toe:L
+footbones|Foot|t|@tarsals,@metatarsals,Sesamoid bones of foot,Proximal phalanx of big toe,Distal phalanx of big toe | v: s=@foot;az=70;el=30;z=1.1 | odd: tarsals,metatarsals
+cervical|Cervical vertebrae||Atlas (C1),Axis (C2),C3 vertebra,C4 vertebra,C5 vertebra,C6 vertebra,C7 vertebra
+thoracic|Thoracic vertebrae||T1 vertebra,T2 vertebra,T3 vertebra,T4 vertebra,T5 vertebra,T6 vertebra,T7 vertebra,T8 vertebra,T9 vertebra,T10 vertebra,T11 vertebra,T12 vertebra
+lumbar|Lumbar vertebrae||L1 vertebra,L2 vertebra,L3 vertebra,L4 vertebra,L5 vertebra
+discs|Intervertebral discs||C2–C3 disc,C3–C4 disc,C4–C5 disc,C5–C6 disc,C6–C7 disc,C7–T1 disc,T1–T2 disc,T2–T3 disc,T3–T4 disc,T4–T5 disc,T5–T6 disc,T6–T7 disc,T7–T8 disc,T8–T9 disc,T9–T10 disc,T10–T11 disc,T11–T12 disc,T12–L1 disc,L1–L2 disc,L2–L3 disc,L3–L4 disc,L4–L5 disc,L5–S1 disc
+spine|Spine||@cervical,@thoracic,@lumbar,@discs,Sacrum
+trueribs|True ribs||Rib 1,Rib 2,Rib 3,Rib 4,Rib 5,Rib 6,Rib 7
+falseribs|False ribs||Rib 8,Rib 9,Rib 10
+floatribs|Floating ribs||Rib 11,Rib 12
+ribs|Ribs||@trueribs,@falseribs,@floatribs
+sternum|Sternum||Manubrium,Body of sternum,Xiphoid process
+cage|Rib cage||@ribs,@sternum,Costal cartilages,@thoracic
+axial|Axial skeleton||@skullall,@spine,@ribs,@sternum,Costal cartilages,Hyoid bone
+appendicular|Appendicular skeleton||sys:skeletal,-@axial,-@larynxc,-@nose
+nose|Nasal cartilages||Septal nasal cartilage,Lateral nasal cartilage,Major alar cartilage
+larynxc|Laryngeal cartilages|g|Thyroid cartilage,Cricoid cartilage,Arytenoid cartilage,Corniculate cartilage,Cuneiform cartilage,Epiglottis | x: Hyoid bone,Trachea,Septal nasal cartilage
+larynxview|Larynx||@larynxc,Hyoid bone,Trachea,Vocal ligament,Thyrohyoid membrane,Median cricothyroid ligament,Conus elasticus,Thyroid gland,Parathyroid glands
+bigbones|Main bones|t|Frontal bone,Mandible,Clavicle,Scapula,Humerus,Radius,Ulna,Body of sternum,Rib 1,Rib 6,Atlas (C1),L3 vertebra,Sacrum,Hip bone,Femur,Patella,Tibia,Fibula,Calcaneus,Talus,Hyoid bone | v: s=sys:skeletal;az=14;el=4;z=1.04 | odd: skullcap,facebones,carpals,tarsals,armbones,legbones
+armbones|Bones of the arm and shoulder|g|Clavicle,Scapula,Humerus,Radius,Ulna | x: Femur,Tibia,Fibula,Patella,Hip bone
+legbones|Bones of the leg and hip|g|Hip bone,Femur,Patella,Tibia,Fibula | x: Humerus,Radius,Ulna,Clavicle,Scapula
+armL|Left arm bones||Clavicle:L,Scapula:L,Humerus:L,@handL
+legL|Left leg bones||Hip bone:L,Femur:L,Patella:L,Tibia:L,Fibula:L,@foot
+cuff|Rotator cuff|g|Supraspinatus,Infraspinatus,Teres minor,Subscapularis | x: Teres major,Deltoid,Latissimus dorsi,Pectoralis minor,Rhomboid major
+quads|Quadriceps|g|Rectus femoris,Vastus lateralis,Vastus medialis,Vastus intermedius | x: Sartorius,Biceps femoris,Gracilis,Tensor fasciae latae
+hams|Hamstrings|g|Biceps femoris,Semitendinosus,Semimembranosus | x: Gracilis,Adductor magnus,Gastrocnemius,Sartorius,Vastus lateralis
+adductors|Adductors of the thigh|g|Adductor longus,Adductor brevis,Adductor magnus,Gracilis,Pectineus | x: Sartorius,Semitendinosus,Vastus medialis,Iliacus
+glutes|Gluteal muscles|g|Gluteus maximus,Gluteus medius,Gluteus minimus | x: Piriformis,Psoas major,Biceps femoris,Quadratus femoris
+hiprot|Deep rotators of the hip|g|Piriformis,Obturator internus,Gemellus superior,Gemellus inferior,Quadratus femoris,Obturator externus | x: Gluteus medius,Pectineus,Iliacus
+calf|Calf muscles|g|Gastrocnemius,Soleus,Plantaris,Popliteus,Tibialis posterior,Flexor digitorum longus,Flexor hallucis longus | x: Tibialis anterior,Fibularis longus,Extensor digitorum longus
+shin|Front of the leg|g|Tibialis anterior,Extensor digitorum longus,Extensor hallucis longus,Fibularis tertius | x: Soleus,Tibialis posterior,Fibularis brevis,Popliteus
+chew|Muscles of chewing|g|Masseter,Temporalis,Medial pterygoid,Lateral pterygoid | x: Buccinator,Orbicularis oris,Zygomaticus major,Digastric
+faceexp|Muscles of facial expression|g|Orbicularis oculi,Orbicularis oris,Buccinator,Zygomaticus major,Zygomaticus minor,Occipitofrontalis,Platysma,Risorius,Mentalis,Depressor anguli oris,Levator labii superioris,Procerus,Nasalis,Corrugator supercilii | x: Masseter,Temporalis,Medial pterygoid,Superior rectus
+abwall|Muscles of the abdominal wall|g|External oblique,Internal oblique,Transversus abdominis,Rectus abdominis | x: Psoas major,Quadratus lumborum,Diaphragm,Serratus anterior,Iliacus
+erector|Erector spinae|g|Iliocostalis,Longissimus,Spinalis | x: Multifidus,Latissimus dorsi,Trapezius,Splenius capitis
+flexfore|Front of the forearm|g|Pronator teres,Flexor carpi radialis,Palmaris longus,Flexor carpi ulnaris,Flexor digitorum superficialis,Flexor digitorum profundus,Flexor pollicis longus,Pronator quadratus | x: Extensor digitorum,Supinator,Brachioradialis,Extensor carpi ulnaris
+extfore|Back of the forearm|g|Extensor carpi radialis longus,Extensor carpi radialis brevis,Extensor digitorum,Extensor digiti minimi,Extensor carpi ulnaris,Supinator,Abductor pollicis longus,Extensor pollicis brevis,Extensor pollicis longus,Extensor indicis | x: Pronator teres,Flexor carpi radialis,Palmaris longus,Flexor pollicis longus
+thenar|Muscles of the thumb pad|g|Abductor pollicis brevis,Flexor pollicis brevis,Opponens pollicis | x: Abductor digiti minimi of hand,Extensor pollicis longus,Lumbricals of hand
+eyemus|Muscles that move the eye|g|Superior rectus,Inferior rectus,Medial rectus,Lateral rectus,Superior oblique,Inferior oblique | x: Orbicularis oculi,Rectus capitis anterior,Longus capitis,Corrugator supercilii
+upmus|Shoulder and arm muscles|t|Deltoid,Pectoralis major,Pectoralis minor,Trapezius,Latissimus dorsi,Serratus anterior,Supraspinatus,Infraspinatus,Teres major,Teres minor,Subscapularis,Biceps brachii,Brachialis,Coracobrachialis,Triceps brachii,Levator scapulae,Rhomboid major | v: s=sys:muscular,sys:skeletal;f=@uplimbfit;az=20;el=6;z=1.1 | odd: cuff,flexfore,extfore,thenar
+uplimbfit|Upper body||Deltoid,Pectoralis major,Biceps brachii,Latissimus dorsi
+foremus|Forearm and hand muscles|t|@flexfore,@extfore,Brachioradialis,@thenar | v: s=sys:muscular,sys:skeletal;f=Flexor carpi radialis:L,Extensor digitorum:L,Abductor pollicis brevis:L;az=6;el=4;z=1.1 | odd: flexfore,extfore,thenar
+lowmus|Hip and thigh muscles|t|@quads,@hams,@adductors,@glutes,Sartorius,Tensor fasciae latae,Piriformis,Psoas major,Iliacus | v: s=sys:muscular,sys:skeletal;f=Rectus femoris,Biceps femoris,Gluteus maximus;az=16;el=2;z=1.06 | odd: quads,hams,adductors,glutes,hiprot
+legmus|Leg and foot muscles|t|@calf,@shin,Fibularis longus,Fibularis brevis,Achilles tendon,Extensor digitorum brevis,Abductor hallucis | v: s=sys:muscular,sys:skeletal;f=Gastrocnemius,Tibialis anterior,Calcaneus;az=30;el=4;z=1.06 | odd: calf,shin
+facemus|Face, jaw and neck muscles|t|@chew,@faceexp,Sternocleidomastoid,Digastric,Sternohyoid,Omohyoid,Mylohyoid | v: s=sys:muscular,sys:skeletal;f=Frontal bone,Mandible;az=34;el=4;z=1.15 | odd: chew,faceexp
+trunkmus|Back, chest and belly muscles|t|@abwall,@erector,Trapezius,Latissimus dorsi,Rhomboid major,Serratus anterior,External intercostals,Diaphragm,Quadratus lumborum,Multifidus,Psoas major,Splenius capitis | v: s=sys:muscular,sys:skeletal;f=Trapezius,Rectus abdominis;az=150;el=6;z=1.06 | odd: abwall,erector
+heartc|Heart chambers|g|Left atrium,Right atrium,Ventricles | x: Coronary sinus,Ascending aorta,Pulmonary trunk
+valves|Heart valves|g|Mitral valve,Tricuspid valve,Aortic valve,Pulmonary valve | x: Papillary muscles,Coronary sinus,Pulmonary veins
+cavities|Heart cavities||Left atrium cavity,Right atrium cavity,Left ventricle cavity,Right ventricle cavity
+heart|Heart||Left atrium,Right atrium,Ventricles,Left coronary artery,Right coronary artery,Cardiac veins,Coronary sinus,Ascending aorta,Arch of aorta,Pulmonary trunk,Superior vena cava
+heartin|Inside the heart||@valves,Papillary muscles,@cavities
+hearts|Heart|t|Left atrium,Right atrium,Ventricles,Left coronary artery,Right coronary artery,Coronary sinus,Ascending aorta,Arch of aorta,Pulmonary trunk,Superior vena cava,Mitral valve,Tricuspid valve,Aortic valve,Pulmonary valve,Papillary muscles | v: s=@heart;az=12;el=6 | odd: valves,archb,leftheart
+leftheart|Carry oxygen-rich blood|g|Left atrium,Pulmonary veins,Mitral valve,Aortic valve,Ascending aorta | x: Pulmonary trunk,Right atrium,Tricuspid valve,Superior vena cava,Pulmonary artery
+archb|Branches of the aortic arch|g|Brachiocephalic artery,Common carotid artery,Subclavian artery | x: Coeliac trunk,Vertebral artery,Internal thoracic artery,Axillary artery
+gutart|Arteries that feed the gut|g|Coeliac trunk,Superior mesenteric artery,Inferior mesenteric artery | x: Renal artery,Testicular artery,Common iliac artery,Lumbar arteries
+coeliac|Branches of the coeliac trunk|g|Splenic artery,Hepatic artery,Gastric artery | x: Superior mesenteric artery,Renal artery,Middle colic artery
+armart|Arteries of the arm|g|Subclavian artery,Axillary artery,Brachial artery,Radial artery,Ulnar artery | x: Femoral artery,Popliteal artery,Anterior tibial artery,Vertebral artery
+legart|Arteries of the leg|g|External iliac artery,Femoral artery,Deep femoral artery,Popliteal artery,Fibular artery,Anterior tibial artery,Posterior tibial artery,Dorsalis pedis artery | x: Brachial artery,Radial artery,Axillary artery
+legvein|Veins of the leg|g|Great saphenous vein,Small saphenous vein,Femoral vein,Popliteal vein,Posterior tibial vein | x: Cephalic vein,Basilic vein,Azygos vein
+armvein|Veins of the arm|g|Cephalic vein,Basilic vein,Median cubital vein,Brachiocephalic vein,Axillary vein | x: Great saphenous vein,Popliteal vein,Azygos vein
+brainart|Arteries of the brain|g|Internal carotid artery,Vertebral artery,Basilar artery,Anterior cerebral artery,Middle cerebral artery,Posterior cerebral artery,Posterior communicating artery | x: Internal thoracic artery,Ophthalmic artery,Subclavian artery
+extcar|Branches of the external carotid|g|Superior thyroid artery,Lingual artery,Facial artery,Occipital artery,Maxillary artery,Superficial temporal artery | x: Ophthalmic artery,Vertebral artery,Inferior thyroid artery,Internal thoracic artery
+sinusv|Channels that drain the brain|g|Superior sagittal sinus,Straight sinus,Transverse sinus,Sigmoid sinus | x: External jugular vein,Facial vein,Azygos vein
+neckves|Head and neck vessels|t|Common carotid artery,External carotid artery,Internal carotid artery,@extcar,Vertebral artery,Basilar artery,Internal jugular vein,External jugular vein,Facial vein,@sinusv | v: s=@neckves,Subclavian artery,Subclavian vein,Brachiocephalic artery,Brachiocephalic vein,Arch of aorta;g=sys:skeletal;f=@neckves;az=58;el=4;z=1.08 | odd: extcar,sinusv,brainart
+vesselset|Main arteries and veins|t|Arch of aorta,Descending aorta,Abdominal aorta,@archb,@gutart,Renal artery,Common iliac artery,@armart,@legart,Superior vena cava,Inferior vena cava,Internal jugular vein,Hepatic portal vein,Great saphenous vein,Cephalic vein,Femoral vein | v: s=pack:arteries,pack:veins,@heart;g=sys:skeletal;az=14;el=4;z=1.04 | odd: archb,gutart,coeliac,armart,legart,legvein,armvein
+lungview|Lungs||Upper lobe of lung,Middle lobe of lung,Lower lobe of lung,Trachea,Main bronchus
+airway|Airways|g|Trachea,Main bronchus,Upper lobe bronchi,Middle lobe bronchi,Lower lobe bronchi | x: Oesophagus,Pulmonary artery,Thyroid gland
+lungs|Lungs and airways|t|Upper lobe of lung,Middle lobe of lung,Lower lobe of lung,Trachea,Main bronchus,Epiglottis,Thyroid cartilage,Cricoid cartilage,Diaphragm | v: s=@lungview,@larynxc,Diaphragm;az=14;el=4 | odd: airway,larynxc
+frontal|Frontal lobe|g|Superior frontal gyrus,Middle frontal gyrus,Inferior frontal gyrus,Precentral gyrus,Orbital gyrus | x: Postcentral gyrus,Superior temporal gyrus,Angular gyrus,Occipital lobe
+parietal|Parietal lobe|g|Postcentral gyrus,Superior parietal lobule,Supramarginal gyrus,Angular gyrus | x: Precentral gyrus,Middle temporal gyrus,Occipital lobe
+temporal|Temporal lobe|g|Superior temporal gyrus,Middle temporal gyrus,Inferior temporal gyrus,Fusiform gyrus | x: Inferior frontal gyrus,Angular gyrus,Cingulate gyrus
+basal|Basal ganglia|g|Caudate nucleus,Putamen,Globus pallidus | x: Thalamus,Hippocampus,Amygdala,Corpus callosum
+stem|Brainstem|g|Midbrain,Pons,Medulla oblongata | x: Cerebellum,Thalamus,Hypothalamus
+limbic|Limbic system|g|Hippocampus,Amygdala,Cingulate gyrus,Fornix,Mammillary body | x: Putamen,Cerebellum,Pons,Precentral gyrus
+ventric|Ventricles of the brain||Lateral ventricle,Third ventricle,Fourth ventricle,Cerebral aqueduct,Interventricular foramen
+gyri|Brain surface||@frontal,@parietal,@temporal,Occipital lobe,Cerebellum,@stem
+brainview|Brain||@gyri,Insula,Cingulate gyrus,Parahippocampal gyrus
+brain|Brain|t|@frontal,@parietal,Superior temporal gyrus,Middle temporal gyrus,Inferior temporal gyrus,Occipital lobe,Cerebellum,Midbrain,Pons,Medulla oblongata | v: s=@brainview;az=66;el=12 | odd: frontal,parietal,temporal,stem
+deepb|Deep brain|t|Thalamus,Hypothalamus,@basal,Hippocampus,Amygdala,Corpus callosum,Fornix,Pineal gland,Pituitary gland,Lateral ventricle,Third ventricle,Fourth ventricle,Optic chiasm | v: s=Thalamus,Hypothalamus,@basal,Hippocampus,Amygdala,Corpus callosum,Fornix,Pineal gland,Pituitary gland,@ventric,Optic chiasm,@stem;g=@gyri;f=Corpus callosum,Pons;az=60;el=12 | odd: basal,limbic,stem
+armnerve|Nerves from the brachial plexus|g|Median nerve,Ulnar nerve,Radial nerve,Musculocutaneous nerve,Axillary nerve | x: Femoral nerve,Sciatic nerve,Vagus nerve,Phrenic nerve
+legnerve|Nerves of the leg|g|Femoral nerve,Obturator nerve,Sciatic nerve,Tibial nerve,Common fibular nerve | x: Ulnar nerve,Radial nerve,Phrenic nerve,Axillary nerve
+nerveset|Nerves|t|Spinal cord,Brachial plexus,@armnerve,@legnerve,Vagus nerve,Phrenic nerve,Facial nerve,Cauda equina,Optic nerve | v: s=pack:nerves;g=sys:skeletal;az=14;el=4;z=1.04 | odd: armnerve,legnerve
+giant|Digestive tube|g|Oesophagus,Stomach,Duodenum,Jejunum,Ileum,Ascending colon,Transverse colon,Descending colon,Rectum | x: Liver,Pancreas,Gallbladder,Spleen
+access|Organs that help digestion|g|Liver,Gallbladder,Pancreas,Parotid gland,Submandibular gland,Sublingual gland | x: Stomach,Spleen,Jejunum,Kidney
+small|Small intestine|g|Duodenum,Jejunum,Ileum | x: Stomach,Ascending colon,Rectum,Appendix
+foregut|Foregut organs|g|Oesophagus,Stomach,Liver,Gallbladder,Pancreas | x: Ileum,Ascending colon,Descending colon,Rectum
+gut|Digestive organs|t|Oesophagus,Stomach,Duodenum,Jejunum,Ileum,Appendix,Ascending colon,Transverse colon,Descending colon,Rectum,Liver,Gallbladder,Pancreas,Spleen,Tongue,Parotid gland,Submandibular gland | v: s=sys:digestive,Spleen,-Mesentery,-Transverse mesocolon;g=sys:skeletal;f=Liver,Rectum,Stomach;az=8;el=4;z=1.1 | odd: giant,access,small,foregut
+retro|Behind the peritoneum|g|Kidney,Adrenal gland,Pancreas,Ascending colon,Descending colon,Abdominal aorta,Inferior vena cava | x: Stomach,Jejunum,Transverse colon,Spleen,Liver
+trunkorg|Organs of the trunk|t|@giant,Liver,Gallbladder,Pancreas,Spleen,Kidney,Ureter,Urinary bladder,Adrenal gland,Thymus,Upper lobe of lung,Lower lobe of lung,Ventricles,Diaphragm,Trachea,Thyroid gland | v: s=sys:digestive,sys:urinary,Spleen,Adrenal gland,Thymus,@lungview,Ventricles,Left atrium,Right atrium,Thyroid gland,-Mesentery,-Transverse mesocolon;g=sys:skeletal;f=Thyroid gland,Rectum,Liver;az=8;el=4;z=1.05 | odd: giant,access,glands,retro
+glands|Hormone glands|g|Pituitary gland,Pineal gland,Thyroid gland,Parathyroid glands,Adrenal gland,Pancreas,Testis | x: Parotid gland,Submandibular gland,Spleen,Gallbladder,Prostate
+salivary|Salivary glands|g|Parotid gland,Submandibular gland,Sublingual gland | x: Thyroid gland,Pituitary gland,Lacrimal gland
+kidneyin|Inside the kidney|t|kidney|Renal cortex,kidney|Renal pyramid,kidney|Renal column,kidney|Minor calyx,kidney|Major calyx,kidney|Renal pelvis | v: s=space:kidney,-kidney|Renal capsule,-kidney|Ureter;c=z:-0.098;az=-14;el=6
+nephronp|Nephron|t|nephron|Glomerulus,nephron|Bowman's capsule,nephron|Proximal convoluted tubule,nephron|Loop of Henle,nephron|Distal convoluted tubule,nephron|Collecting duct,nephron|Afferent arteriole,nephron|Efferent arteriole | v: s=space:nephron;az=10;el=6
+eyeset|Eye|t|eye|Sclera,eye|Iris,eye|Lens,eye|Retina,eye|Optic nerve,eye|Choroid,eye|Ciliary body,eye|Macula,eye|Superior rectus,eye|Lateral rectus,eye|Superior oblique,eye|Inferior oblique | v: s=space:eye;az=-62;el=10 | odd: eyemus
+ossicles|Bones of the middle ear|g|Malleus,Incus,Stapes | x: Cochlea,Vestibule,Hyoid bone
+earview|Ear||Ear canal,Eardrum (tympanic membrane),Malleus,Incus,Stapes,Cochlea,Semicircular canals,Vestibule,Round window,Cochlear nerve,Vestibular nerve,Eustachian tube
+earset|Ear|t|Ear canal,Eardrum (tympanic membrane),Malleus,Incus,Stapes,Cochlea,Semicircular canals,Vestibule,Cochlear nerve,Eustachian tube | v: s=Ear canal:L,Eardrum (tympanic membrane):L,Malleus:L,Incus:L,Stapes:L,Cochlea:L,Semicircular canals:L,Vestibule:L,Cochlear nerve:L,Vestibular nerve:L,Eustachian tube:L;f=Cochlea:L,Eardrum (tympanic membrane):L,Semicircular canals:L,Ear canal:L;az=30;el=8;z=1.1 | odd: ossicles
+femrep|Female reproductive organs|t|female|Uterus,female|Ovary,female|Uterine (fallopian) tube,female|Cervix,female|Vagina,female|Round ligament of uterus,female|Broad ligament | v: s=@fempelvis;az=12;el=22;z=1.1
+fempelvis|Female pelvis||female|Uterus,female|Ovary,female|Uterine (fallopian) tube,female|Cervix,female|Vagina,female|Round ligament of uterus,female|Broad ligament,female|Ovarian ligament,female|Suspensory ligament of ovary,female|Uterosacral ligament,female|Cardinal ligament
+malerep|Male reproductive organs||Testis,Epididymis,Vas deferens,Seminal vesicle,Prostate,Urethra,Corpus cavernosum of penis,Corpus spongiosum of penis,Glans penis
+lymphoid|Lymphatic and immune organs|g|Spleen,Thymus,Cervical lymph nodes,Axillary lymph nodes,Inguinal lymph nodes,Thoracic duct | x: Pancreas,Thyroid gland,Adrenal gland,Liver
+layersw|Layers of a vessel wall|g|vessel|Tunica intima,vessel|Tunica media,vessel|Tunica externa | x: skinblock|Epidermis,skinblock|Dermis
+skinp|Skin|t|skinblock|Epidermis,skinblock|Dermis,skinblock|Hypodermis (fat),skinblock|Hair follicle,skinblock|Sebaceous gland,skinblock|Sweat gland,skinblock|Arrector pili muscle,skinblock|Sensory nerve | v: s=space:skinblock;az=18;el=12
+lungs2|Lungs and vessels||Pulmonary artery,Pulmonary veins,Main bronchus,Trachea,Pulmonary trunk,Upper lobe bronchi,Lower lobe bronchi | v: s=Pulmonary artery,Pulmonary veins,Main bronchus,Trachea,Pulmonary trunk;g=@lungview;az=14;el=6
+deepb2|Fluid spaces||@ventric,Corpus callosum,Thalamus | v: s=@ventric;g=@gyri,@stem;f=@ventric;az=60;el=10;z=1.3
+mixed|A bit of everything|t|Femur,Scaphoid,Clavicle,Mandible,Patella,Sternocleidomastoid,Deltoid,Biceps brachii,Rectus abdominis,Rectus femoris,Gastrocnemius,Trapezius,Latissimus dorsi,Gluteus maximus,Masseter,Frontal bone,Scapula,Humerus,Radius,Ulna,Tibia,Fibula,Calcaneus,Hip bone,Sacrum,Triceps brachii,Pectoralis major,External oblique,Sartorius,Tibialis anterior,Orbicularis oculi | v: s=sys:muscular,sys:skeletal;az=14;el=4;z=1.03 | odd: cuff,quads,hams,carpals,tarsals,valves,archb,frontal,stem,giant,access,armnerve,legnerve,chew,abwall,glands,ossicles,basal,armart,legart,facebones,lymphoid

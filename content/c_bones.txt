@@ -1,0 +1,117 @@
+@course The skeleton|206 bones, from the frame of the trunk to the tiny blocks of the wrist
+@lesson The frame|5
+V s=sys:skeletal; az=16; el=4; z=1.03
+- More than a coat hanger|A steel frame holds up a tower, protects its lifts and carries its pipes. Your **206 bones** do that and more. They support, protect, give muscles something to pull on, store calcium, and make about two million red blood cells every second in their marrow.
+V h=@axial; d=1; l=Frontal bone>Skull,Rib 6:L>Rib cage,L3 vertebra>Spine
+- The axial skeleton|The **axial skeleton** is the central pole: skull, spine and rib cage. It has **80 bones** and mainly protects. The brain, spinal cord, heart and lungs all live inside it.
+V h=@appendicular; l=Clavicle:L>Shoulder girdle,Humerus:L>Upper limb,Hip bone:L>Pelvic girdle,Femur:L>Lower limb
+- The appendicular skeleton|The **appendicular skeleton** is what hangs from the pole: limbs and the girdles that attach them. It has **126 bones** and mainly moves. More than half of all your bones are in your hands and feet.
+V h=Femur,Capitate,Scapula,L3 vertebra,Patella; l=Femur:L>Long,Capitate:L>Short,Scapula:L>Flat,L3 vertebra>Irregular,Patella:L>Sesamoid
+- Five shapes|**Long** bones are levers. **Short** bones are ball bearings. **Flat** bones are shields. **Irregular** bones do special jobs. **Sesamoid** bones, like the kneecap, grow inside tendons and work as pulleys.
+V h=-; l=-; d=0
+! Tap the longest bone in the body|Femur|The [[Femur]], about a quarter of your height.
+! Tap a flat bone that protects the lungs|@ribs+Body of sternum+Scapula|Ribs and sternum are flat bones that act as a shield.
+? Which of these belongs to the axial skeleton?|*Sacrum|Clavicle|Hip bone|Patella|!The [[Sacrum]] is part of the spine. The hip bone, though it touches the sacrum, belongs to the limb.
+? How many bones does a typical adult have?|*206|126|270|306|!Babies have about 270. Many fuse as they grow, leaving 206.
+" Counting|**80 + 126 = 206.** Eighty in the axis, one hundred and twenty-six in the appendages.
+
+@lesson Inside a bone|6
+V s=space:bonecut; az=10; el=6; z=1.08
+- Alive, and well plumbed|Dry bones in a museum look like stone. A living bone is wet, pink and busy. It bleeds when cut, heals when broken, and is rebuilt so steadily that much of your skeleton is replaced every ten years.
+V h=bonecut|Compact bone; l=bonecut|Compact bone
+- Compact bone: the tube|The outer wall is **compact bone**, dense and smooth. A bicycle frame is a hollow tube because a tube is almost as strong as a solid rod and far lighter. Your thigh bone uses the same trick.
+V h=bonecut|Spongy bone; l=bonecut|Spongy bone
+- Spongy bone: the scaffolding|At the ends is **spongy bone**. It looks like honeycomb toffee, but its struts, called **trabeculae**, are not random. They line up along the paths of stress, like the girders of a crane.
+V h=bonecut|Marrow cavity (yellow marrow); l=bonecut|Marrow cavity (yellow marrow)>Yellow marrow,bonecut|Spongy bone>Red marrow lives here
+- Marrow: factory and larder|**Red marrow** fills the gaps in spongy bone and makes blood cells. **Yellow marrow** in the central cavity is mostly fat, a larder for hard times. In adults, red marrow is left mainly in flat bones, vertebrae and the upper ends of the femur and humerus.
+V h=bonecut|Periosteum,bonecut|Articular cartilage,bonecut|Growth plate line,bonecut|Nutrient artery; l=bonecut|Periosteum,bonecut|Articular cartilage,bonecut|Growth plate line,bonecut|Nutrient artery
+- Skin, cap and scar|The **periosteum** is a tough skin full of nerves, which is why a kicked shin hurts so much. **Articular cartilage** caps the end like a non-stick coating. The **growth plate** is where a child's bone lengthens. In adults only a line remains.
+V h=-; l=-
+! Tap the part that makes blood cells in an adult's long bone|bonecut|Spongy bone|Red marrow sits between the struts of the **spongy bone**.
+? Why are long bones hollow?|*Nearly as strong as solid, but much lighter|To store air for breathing|So nerves can pass through|To make them bend more easily|!A tube resists bending almost as well as a rod, at a fraction of the weight.
++ Brittle with age|After about 35 we lose slightly more bone than we build. In **osteoporosis** the struts of spongy bone thin and snap, so the wrist, hip and spine break with small falls. Walking, weights, calcium and vitamin D all help bones stay strong.
+? A child breaks a bone through the growth plate. What is the special worry?|*The bone may stop growing or grow crooked|It will never heal|The marrow will leak out|The joint will turn to bone|!The growth plate is where length is added. Damage can leave one limb shorter or bent.
+
+@lesson The skull|6
+V s=@skullall; az=30; el=6
+- Twenty-two pieces|The skull looks like one bone. It is **22**: eight form the **vault** around the brain and fourteen form the **face**. In adults they lock along wavy joints called **sutures**, like jigsaw pieces. Only the jaw is free to move.
+V x=.55; l=Frontal bone,Parietal bone:L,Temporal bone:L,Occipital bone,Sphenoid bone; f=@skull; z=1.25
+- The vault|Pull it apart and the vault appears: one [[Frontal bone]], two **parietal** bones, two **temporal** bones, one [[Occipital bone]], with the **sphenoid** and **ethmoid** wedged in the middle like the keystone that touches all the rest.
+V x=.45; l=Maxilla:L,Mandible,Zygomatic bone:L,Nasal bone:L; az=24
+- The face|The [[Maxilla]] holds the upper teeth and the [[Mandible]] holds the lower. The [[Zygomatic bone]] is the cheek. The small **nasal bones** make only the bridge of the nose. The rest is cartilage, which is why a skeleton has no nose.
+V x=0; l=-
+~ A crash helmet|x-helmet|A good helmet has a hard shell, a tough lining and soft foam. So does your head. We will meet the inner layers again in the brain course.|Hard shell>Skull bones>@skullcap;Tough lining>Dura mater>Tentorium cerebelli;Foam>Fluid in and around the brain>Lateral ventricle;Head>Brain>@brainview
+V s=@skullall; az=66; el=4; h=Temporal bone,Parietal bone,Sphenoid bone,Frontal bone; l=Temporal bone:L>Pterion is near here
++ The thin spot|Four bones meet at the temple, at the **pterion**. The skull is thinnest there and an artery runs just beneath. A blow from a ball or a fist can tear it. The person may seem fine for an hour, then collapse as blood presses on the brain. This is an **extradural haemorrhage**, and it needs surgery fast.
+V h=-; l=-; az=30
+! Tap the only skull bone that moves freely|Mandible|The [[Mandible]] hinges at the temporomandibular joint, just in front of the ear.
+! Tap the bone the spinal cord passes through|Occipital bone|The **foramen magnum** is the large hole in the [[Occipital bone]].
+? What are the fixed joints between skull bones called?|*Sutures|Synovial joints|Discs|Fontanelles|!**Sutures**. In babies the gaps are still soft and are called **fontanelles**, so the head can squeeze through birth.
+" The eight of the vault|**PEST OF 6**: Parietal, Ethmoid, Sphenoid, Temporal, Occipital, Frontal. Six names, eight bones, because parietal and temporal come in pairs.
+
+@lesson The spine|7
+V s=@spine; az=80; el=4; z=1.05
+- A tower that bends|Your spine must do two opposite jobs: hold you up like a tower and bend like a whip. The answer is a stack of **33 vertebrae** with cushions between. The last nine are fused, so only 24 move.
+V h=@cervical,@lumbar; d=.6; l=C4 vertebra>7 cervical,T6 vertebra>12 thoracic,L3 vertebra>5 lumbar,Sacrum>5 fused sacral
+- Four regions, four curves|Seven **cervical** in the neck, twelve **thoracic** carrying ribs, five **lumbar** in the lower back, five fused in the [[Sacrum]], and about four in the coccyx. The S-shaped curves work like a spring when you jump.
+" Meal times|**Breakfast at 7, lunch at 12, dinner at 5.** Seven cervical, twelve thoracic, five lumbar.
+V h=-; d=0; s=@spine; f=L2 vertebra,L3 vertebra,L4 vertebra; l=L3 vertebra>Vertebral body,L3–L4 disc>Disc; z=1.15; az=60
+- One block|A vertebra has a drum-shaped **body** at the front that bears weight, and a ring of bone behind it that guards the spinal cord. The bumps you feel down your back are **spinous processes**, handles for muscles.
+~ Jam doughnuts|x-doughnut|Between the blocks sit the **intervertebral discs**. Each is a jam doughnut: a tough ring of dough around a soft jelly centre. Press unevenly for long enough and the jam squirts out at the back, right where the nerves leave.|Wooden blocks>Vertebral bodies>@lumbar;Dough>Annulus fibrosus, the tough ring>L4–L5 disc;Jam (>Nucleus pulposus, the jelly>L3–L4 disc;Spinal nerve>Spinal nerve root>Cauda equina
+V s=@lumbar,@discs,Sacrum,Hip bone,Cauda equina,Sciatic nerve; f=L3 vertebra,Sacrum; h=L4–L5 disc,L5–S1 disc; l=L4–L5 disc,L5–S1 disc; az=130; el=6
++ Slipped disc|Nearly all slipped discs happen at [[L4–L5 disc|L4 to L5]] or [[L5–S1 disc|L5 to S1]], where the load is greatest. The jelly presses a nerve root and pain shoots down the leg: **sciatica**. Most cases settle within weeks by staying gently active. Numbness around the groin or trouble passing urine is an emergency.
+V s=@spine; h=-; l=-; az=80; el=4; f=@spine
+! Tap the vertebra that lets you shake your head "no"|Axis (C2)+Atlas (C1)|The head and [[Atlas (C1)]] turn together around the peg of the [[Axis (C2)]].
+? How many lumbar vertebrae are there?|*5|7|12|4|!Dinner at five.
+? In a slipped disc, what presses on the nerve?|*The jelly-like nucleus|The vertebral body|The rib|The dura|!The **nucleus pulposus** escapes through a tear in the ring.
+> From top to bottom|Cervical>Thoracic>Lumbar>Sacral>Coccygeal|Neck, chest, loin, sacrum, tail.
+
+@lesson The rib cage|5
+V s=@cage; az=22; el=6; z=1.08
+- A cage that breathes|A safe that could not open would be useless for lungs. The rib cage is both **armour** and **bellows**: twelve pairs of ribs, the breastbone and the thoracic spine, joined by springy cartilage.
+V h=@trueribs; d=.7; l=Rib 1:L,Rib 7:L,Body of sternum,Manubrium,Xiphoid process
+- True, false and floating|Ribs 1 to 7 are **true ribs**: each has its own cartilage to the sternum. Ribs 8 to 10 are **false ribs** that share the cartilage above. Ribs 11 and 12 are **floating ribs**, ending in muscle.
+~ A bucket handle|x-bucket|Lay a bucket's handle down, then lift it. It swings **out and up**. Your lower ribs do the same each time you breathe in, making the chest wider. The breastbone swings forward like the arm of an old water pump.|Handle down>Rib, breathing out>Rib 7;Handle up>Rib, breathing in>Rib 7;Hinges>Joints with the spine>T7 vertebra;Bucket>Chest>@cage|fx=bucket;az=20;el=20
+V h=-; d=0; l=-; fx=breathe; s=@cage,Clavicle
+- Watch it move|Each breath lifts the ribs by only a few millimetres, about **20,000 times a day**. Put your hands on your lower ribs and breathe in slowly. Feel them push your hands apart.
+V fx=-; s=@cage; h=Body of sternum; l=Body of sternum>Press here; az=6
++ Hands on the sternum|In **CPR** you press the lower half of the [[Body of sternum]] 5 to 6 cm deep, 100 to 120 times a minute. Cartilage lets the sternum move. Ribs may crack, and that is acceptable: a broken rib heals, a stopped heart does not.
+V h=-; l=-; az=22
+! Tap a floating rib|Rib 11+Rib 12|Ribs 11 and 12 have no attachment at the front.
+? How many pairs of true ribs are there?|*7|5|10|12|!Ribs 1 to 7 reach the sternum through their own cartilage.
+? When you breathe in, the lower ribs swing|*outwards and upwards|inwards and downwards|straight backwards|they do not move|!The **bucket-handle** movement widens the chest.
+
+@lesson Shoulder to fingertip|7
+V s=@armL; az=10; el=4; z=1.05
+- Built for reach|The arm gives up strength for freedom. Its only bony link to the trunk is the slim [[Clavicle]], so the hand can reach almost any point around you.
+V l=Clavicle:L,Scapula:L,Humerus:L,Radius:L,Ulna:L
+- One, two, eight, five|One bone in the arm, the [[Humerus]]. Two in the forearm, [[Radius]] and [[Ulna]]. Eight in the wrist, five in the palm, fourteen in the fingers. The pattern goes from one strong lever to many small, precise ones.
+V s=@handL; f=@handfit; l=Scaphoid:L,Lunate:L,Triquetrum:L,Pisiform:L,Trapezium:L,Trapezoid:L,Capitate:L,Hamate:L; az=4; h=@carpals; d=.75; f=Capitate:L,Scaphoid:L,Hamate:L,1st metacarpal:L,5th metacarpal:L; z=1.2
+- Eight pebbles|The **carpal bones** sit in two rows of four, like pebbles in a bag. Each slides a little, and together they let the wrist roll in any direction.
+" So Long To Pinky, Here Comes The Thumb|Start at the thumb side of the row nearest the forearm: **S**caphoid, **L**unate, **T**riquetrum, **P**isiform. Then come back along the far row from the little finger: **H**amate, **C**apitate, **T**rapezoid, **T**rapezium.
+V h=Scaphoid:L; l=Scaphoid:L; d=.8
++ The fall on an outstretched hand|You trip and throw out a hand. The [[Scaphoid]] takes the shock and may crack across its waist. Its blood enters from the far end, so the near piece can die if missed. The clue is pain when you press the hollow at the base of the thumb, the **anatomical snuffbox**, even if the first X-ray looks normal.
+V h=-; l=-; d=0; f=@handfit; z=1.08
+! Tap the scaphoid|Scaphoid|Thumb side, row nearest the forearm.
+! Tap the carpal bone at the base of the thumb|Trapezium|The [[Trapezium]] forms the saddle joint of the thumb. _Trapezium_ goes with _thumb_.
+V s=@armL; f=@armL; az=10
+? In the anatomical position, which forearm bone is on the little-finger side?|*Ulna|Radius|Humerus|Hamate|!The [[Ulna]] is medial. Its olecranon is the point of the elbow.
+? Which bone is broken most often in the wrist?|*Scaphoid|Lunate|Hamate|Pisiform|!The [[Scaphoid]], usually after a fall on an outstretched hand.
+
+@lesson Pelvis, leg and foot|7
+V s=@legL,Hip bone:R,Sacrum; az=18; el=4; z=1.04
+- Built for load|Compare arm and leg. The plan is the same: one bone, two bones, many small bones. But the leg carries you, so everything is thicker, straighter and locked together by stronger ligaments.
+V s=Hip bone,Sacrum,L5 vertebra,L5–S1 disc,Femur; f=Hip bone,Sacrum; l=Hip bone:L,Sacrum,Femur:L; el=10; z=1.12
+- The basin|The two **hip bones** and the [[Sacrum]] form the **pelvis**, Latin for basin. Each hip bone began as three: **ilium**, **ischium** and **pubis**. They meet in the socket that holds the femur. You are probably sitting on your ischium now.
+V s=@legL; f=@legL; l=Femur:L,Patella:L,Tibia:L,Fibula:L; el=4
+- Three long levers|The [[Femur]] angles inwards so your knees sit under your body. The [[Tibia]] takes the weight. The [[Fibula]] is a slim splint on the outer side that steadies the ankle.
+~ A stone bridge|x-bridge|The foot is an arch bridge. Wedge-shaped stones press against each other, and the more you load them, the tighter they lock. A tie rod along the bottom stops the ends from spreading.|Keystone>Talus>Talus:L;Arch stones>Tarsals and metatarsals>@metatarsals+Navicular:L;Tie rod>Plantar ligaments and fascia>Long plantar ligament:L;Banks>Heel and ball of the foot>Calcaneus:L+1st metatarsal:L;Load>Body weight>Tibia:L
+V s=@foot,Tibia:L,Fibula:L; f=@foot; az=92; el=10; l=Talus:L,Calcaneus:L,Navicular:L,Cuboid:L,1st metatarsal:L; z=1.12
+- The bones of the arch|The [[Talus]] sits on top and passes your weight backwards to the [[Calcaneus]] and forwards through the [[Navicular]] to the toes. When the arch collapses, the foot goes flat and tires quickly.
+V l=-; az=66; el=24
+! Tap the heel bone|Calcaneus|The [[Calcaneus]], the largest bone of the foot.
+! Tap the keystone of the arch|Talus|The [[Talus]]. No muscle attaches to it.
++ Broken hip|When an older person "breaks a hip", it is usually the **neck of the femur**. The leg lies shorter and turned outwards. The vessels to the head of the bone run along that neck, so the head may die. That is why surgeons often replace it.
+V s=@legL; f=@legL; az=18; el=4
+? Which bone bears most of the body's weight between knee and ankle?|*Tibia|Fibula|Talus|Patella|!The [[Tibia]]. The fibula carries only a small share.
+? You sit on which part of the hip bone?|*Ischium|Ilium|Pubis|Sacrum|!The **ischial tuberosities** are your sitting bones.

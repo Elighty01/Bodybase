@@ -1,0 +1,72 @@
+@course Reading the body|The language, the slices and the rooms. Start here if anatomy is new to you.
+@lesson The pose everyone agrees on|5
+V s=sys:skeletal; az=0; el=4; z=1.03
+- One body, one pose|A nurse in Lagos writes "a cut on the front of the forearm". A surgeon in London must picture exactly the same spot. So everyone imagines the body in one pose, the **anatomical position**: standing, feet together, arms at the sides, **palms facing forward**, eyes ahead. Every direction word assumes this pose, even if the person is upside down.
+V l=Humerus:L>Their left,Humerus:R>Their right
+- Their left, not yours|Left and right always belong to the **person you are looking at**. When a patient faces you, their left hand is on your right, as in a photo. Mixing this up is one of the commonest beginner errors, and one of the most dangerous.
+V az=88; l=Body of sternum>Anterior,T8 vertebra>Posterior; h=Body of sternum,T8 vertebra
+- Front and back|**Anterior** means towards the front. **Posterior** means towards the back. The breastbone is anterior to the heart. The spine is posterior to it. You may also meet _ventral_ and _dorsal_, which mean the same thing in a standing human.
+V az=0; h=Frontal bone,Calcaneus; l=Frontal bone>Superior,Calcaneus:L>Inferior
+- Up and down|**Superior** means towards the head. **Inferior** means towards the feet. The lungs are superior to the liver. Think of floors in a building: the third floor is superior to the ground floor wherever you are standing.
+V h=Body of sternum,Humerus; l=Body of sternum>Medial,Humerus:L>Lateral
+- Middle and side|Draw a line down the middle of the body. **Medial** is towards that line, **lateral** is away from it. The nose is medial to the eyes. In the forearm the [[Ulna]] is medial and the [[Radius]] is lateral, because the palms face forward.
+V h=Humerus:L,Distal phalanx of middle finger:L; l=Humerus:L>Proximal,Distal phalanx of middle finger:L>Distal
+- Near and far|For arms and legs we use **proximal**, nearer to the trunk, and **distal**, further away. It works like a road out of the city: the first junction is proximal, the last town is distal. The elbow is proximal to the wrist.
+V h=-; l=-; az=8
+! Tap the forearm bone that is lateral in the anatomical position|Radius|The [[Radius]] is on the thumb side. With palms forward, the thumb points away from the body, so the radius is lateral.
+? The knee is ... to the ankle|*proximal|distal|lateral|posterior|!The knee is nearer to the trunk, so it is **proximal** to the ankle.
+= Match each word to its opposite|Anterior=Posterior;Superior=Inferior;Medial=Lateral;Proximal=Distal|These four pairs describe any place on the body.
+? A patient faces you. A rash is on the side nearest your left hand. You write:|*rash on the right side|rash on the left side|rash on the medial side|rash on the distal side|!Always name the **patient's** side. Your left is their right.
+
+@lesson Cutting it into slices|5
+V s=sys:skeletal,@lungview,Ventricles,Left atrium,Right atrium,sys:digestive,Kidney,-Mesentery,@brainview,Spinal cord; f=Frontal bone,Femur,Rib 6; az=24; el=8; z=1.05
+- Bread, sliced three ways|You can slice a loaf across, along, or into a top and bottom. The body has the same three choices, called **planes**. Scanners such as CT and MRI show the body as slices, so you must know which way the knife went.
+V c=x:0:1; az=-62; el=6
+- Sagittal: left from right|A **sagittal** plane divides left from right. Exactly down the middle it is called **midsagittal**. Think of a zip on a jacket: it runs along the midsagittal plane.
+V c=z:0.0; az=20
+- Coronal: front from back|A **coronal** or frontal plane divides front from back. Think of a crown or headband going from ear to ear, then cut straight down. _Corona_ is Latin for crown.
+V c=y:1.2; az=16; el=48
+- Transverse: top from bottom|A **transverse** or axial plane divides top from bottom, like a magician sawing someone in half. This is the slice a CT scanner makes, stacked like coins from head to toe.
++ Which side am I looking at?|A CT slice is viewed **from the feet**, looking up. So the patient's right side is on the left of the picture, and the liver, which lies on the right, appears on the left of the screen. New doctors get this wrong every year.
+? Which plane separates the body into left and right parts?|*Sagittal|Coronal|Transverse|Oblique|!A **sagittal** plane runs from front to back and separates left from right.
+V c=y:1.2; az=16; el=48
+? This is a cut across the trunk, dividing top from bottom. Name the plane.|*Transverse|Midsagittal|Coronal|Frontal|!A **transverse** slice, the view of a CT scan.
+V c=-; az=10; el=4
+? You nod "yes". Your head moves in which plane?|*Sagittal|Coronal|Transverse|None|!Nodding goes forwards and backwards, along the **sagittal** plane. Tilting your ear to your shoulder is coronal. Shaking your head is transverse.
+= Match the plane to the picture|Sagittal=A jacket zip;Coronal=A headband;Transverse=A stack of coins|Zip, headband, coins.
+
+@lesson The rooms of the body|6
+V g=sys:skeletal; s=@brainview,Spinal cord,@lungview,Ventricles,Left atrium,Right atrium,sys:digestive,sys:urinary,Spleen,Diaphragm,-Mesentery,-Transverse mesocolon; az=16; el=4; f=Frontal bone,Sacrum,Rib 6
+- A house with rooms|Organs are not packed in at random. The body has **cavities**, like rooms in a house, each with walls, a lining and its own tenants. If you know the room, you can guess what a stab wound, a swelling or an infection will reach.
+V s=@brainview,Spinal cord; l=Cerebellum>Cranial cavity,Spinal cord>Vertebral canal
+- The locked rooms at the back|The **cranial cavity** holds the brain. It opens into the **vertebral canal**, which holds the [[Spinal cord]]. These are the only rooms with bony walls all round, because their tenants cannot be repaired.
+V s=@lungview,Ventricles,Left atrium,Right atrium,Trachea; l=Upper lobe of lung:L>Pleural cavity,Ventricles>Mediastinum; f=Rib 5,Rib 8
+- Upstairs at the front|The **thoracic cavity** is inside the ribs. Each lung has its own sealed room, a **pleural cavity**. Between them is the **mediastinum**, a hallway holding the heart, the great vessels, the trachea and the oesophagus.
+V s=Diaphragm,@lungview,Liver,Stomach; x=0; l=Diaphragm; f=Rib 5,L3 vertebra; h=Diaphragm
+- The floor between floors|The [[Diaphragm]] is a sheet of muscle that is the floor of the chest and the ceiling of the abdomen. It is domed, so the liver and stomach actually tuck up **under the ribs**. A knife between the lower ribs can reach the abdomen, not only the chest.
+V s=sys:digestive,Spleen,Urinary bladder,Kidney,-Mesentery,-Transverse mesocolon,-Oesophagus,-Tongue,-Gums; h=-; l=Liver,Stomach,Urinary bladder,Transverse colon; f=Liver,Hip bone
+- The big room downstairs|The **abdominopelvic cavity** has no wall between its two parts. The abdomen holds the digestive organs. The bowl below, the **pelvic cavity**, holds the [[Urinary bladder]], the rectum and the internal reproductive organs.
+- Four quarters|Doctors divide the belly with a cross through the navel into four **quadrants**. Right upper: liver and gallbladder. Left upper: stomach and spleen. Right lower: appendix. Left lower: sigmoid colon. "Pain in the right lower quadrant" says appendix until proved otherwise.
+V l=-; f=Liver,Hip bone
+! Tap the organ that fills most of the right upper quadrant|Liver|The [[Liver]] sits under the right ribs. Remember: the patient's right is on your left.
+! Tap the organ in the left upper quadrant that filters blood|Spleen|The [[Spleen]] hides at the back, under ribs 9 to 11 on the left. You may have to turn the body.
+? Which structure separates the thoracic and abdominal cavities?|*Diaphragm|Mediastinum|Pelvis|Pleura|!The [[Diaphragm]].
+? Severe pain in the right lower quadrant makes you think first of|*the appendix|the spleen|the stomach|the gallbladder|!The [[Appendix]] hangs from the start of the colon in the right lower quadrant.
+
+@lesson Eleven teams, one body|6
+V s=sys:skeletal,sys:muscular; az=14; el=4; z=1.03
+- From cells to teams|A **cell** is one worker. Many similar cells make a **tissue**. Two or more tissues make an **organ**. Organs that share a job make a **system**. A football club works the same way: players, lines, a team, a league.
+V s=sys:muscular,sys:skeletal; f=Biceps brachii:L,Deltoid:L
+- Only four materials|Every organ is built from just four kinds of tissue. **Epithelium** covers and lines. **Connective tissue** supports and joins, and includes bone, fat and blood. **Muscle** pulls. **Nervous tissue** sends signals. Like a kitchen with four ingredients, the variety comes from how they are mixed.
+V s=sys:skeletal; f=sys:skeletal; l=-
+- The frame and the movers|The **skeletal** system holds you up, and the **muscular** system moves it. With joints between them they form one machine. The **integumentary** system, your skin, wraps the outside.
+V s=pack:heart,pack:arteries,pack:veins,-@heartin; g=sys:skeletal
+- The delivery network|The **cardiovascular** system is the road network: the heart pumps, arteries carry out, veins bring back. The **lymphatic** system is the drainage and security service that runs beside it.
+V s=pack:brain,pack:nerves; g=sys:skeletal; l=-
+- Two control rooms|The **nervous** system sends fast messages down private wires. The **endocrine** system sends slow messages by post: hormones drift through the blood and reach every house, but only those with the right letterbox answer.
+V s=sys:respiratory,sys:digestive,sys:urinary,-Mesentery,-Transverse mesocolon; g=sys:skeletal; l=Upper lobe of lung:L>Respiratory,Stomach>Digestive,Kidney:L>Urinary; f=Mandible,Hip bone
+- Supplies in, waste out|The **respiratory** system swaps gases. The **digestive** system takes in food and water. The **urinary** system filters the blood. You can live without a **reproductive** system. The species cannot.
+> Put these in order, smallest first|Cell>Tissue>Organ>System|Cells make tissues, tissues make organs, organs make systems.
+? Blood is which kind of tissue?|*Connective|Epithelial|Muscle|Nervous|!Blood is a **connective tissue** whose matrix happens to be liquid.
+= Match the system to its job|Respiratory=Swaps oxygen and carbon dioxide;Endocrine=Sends hormones;Lymphatic=Drains fluid and fights infection;Skeletal=Supports and protects|Each system does one main job, but none works alone.
+" The eleven systems|Try **MRS LIDCRUNE**: Muscular, Respiratory, Skeletal, Lymphatic, Integumentary, Digestive, Cardiovascular, Reproductive, Urinary, Nervous, Endocrine.

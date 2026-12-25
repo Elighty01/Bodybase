@@ -1,0 +1,180 @@
+# ---------- arteries: head and neck
+i|External carotid artery|Supplies the face, scalp, tongue and jaws. It has eight branches.|You can tell it from the internal carotid because only the external one branches in the neck.
+i|Superior thyroid artery|The first branch of the external carotid. It dips down to the top of the thyroid gland.
+i|Lingual artery|The artery of the tongue.|It is the reason a bitten tongue bleeds so much.
+i|Facial artery|Hooks under the lower jaw and winds up to the inner corner of the eye.|Feel its pulse on the edge of the jaw, just in front of the chewing muscle.
+i|Occipital artery|Runs to the back of the scalp.
+i|Maxillary artery|Runs deep to the jaw. It feeds the teeth, the chewing muscles and the nose.|Its middle meningeal branch can tear when the side of the skull is broken, and blood then presses on the brain.
+i|Superficial temporal artery|Climbs in front of the ear to the scalp. You can feel its pulse there.|In an older person, a new headache with a tender temple can mean that this artery is inflamed. Untreated, it can cost sight.
+i|Inferior thyroid artery|Reaches the lower part of the thyroid and the parathyroid glands.|It crosses the nerve to the voice box, so surgeons take great care when they tie it.
+i|Deep cervical artery|Climbs among the deep muscles at the back of the neck.
+i|Superficial cervical artery|A branch that crosses the base of the neck to trapezius.
+i|Transverse cervical artery|Crosses the base of the neck towards trapezius and the shoulder blade.
+i|Thyrocervical trunk|A short stump on the subclavian artery that soon divides for the thyroid, neck and shoulder.
+i|Costocervical trunk|A small branch of the subclavian artery for the back of the neck and the first two rib spaces.
+# brain
+i|Anterior communicating artery|A short bridge between the two anterior cerebral arteries, at the front of the circle of Willis.|It is the most common place for a bulge, an aneurysm, on a brain artery.
+i|Posterior communicating artery|Links the internal carotid to the posterior cerebral artery and completes the circle of Willis.|A bulge here can press on the oculomotor nerve: a drooping lid, a wide pupil and pain.
+i|Anterior choroidal artery|A slim branch of the internal carotid that dives to the internal capsule and the optic tract.
+i|Ophthalmic artery|The branch of the internal carotid that feeds the eye and the skin of the forehead.|A tiny clot passing through can darken one eye for a few minutes, like a curtain coming down. It is a warning of a stroke.
+i|Cortical arteries|Fine branches that spread over the surface of the brain and dip into the cortex.
+i|Deep cerebral arteries|Small branches that go straight into the thalamus and the parts around it.
+i|Pontine arteries|Short twigs from the basilar artery into the pons.|If the basilar artery is blocked, a person can be awake and unable to move anything but the eyes: locked-in syndrome.
+i|Superior cerebellar artery|The last branch of the basilar artery before it divides. It feeds the top of the cerebellum.|If it rubs against the trigeminal nerve, it can cause stabbing pain in the face.
+i|Anterior inferior cerebellar artery|A branch of the basilar artery to the front of the cerebellum.|It usually feeds the inner ear too, so blocking it can cause sudden deafness.
+i|Posterior inferior cerebellar artery|The largest branch of the vertebral artery. It feeds the back of the cerebellum and the side of the medulla.
+i|Anterior spinal artery|Runs down the front groove of the spinal cord and feeds its front two thirds.|If it is blocked, movement and pain sense are lost below that level, while fine touch and the sense of position are spared.
+# chest
+i|Pulmonary artery|Carries dark, oxygen-poor blood from the heart to the lungs. It is an artery because of its direction, whatever the colour of the blood.|A clot stuck here is a pulmonary embolism: sudden breathlessness and chest pain.
+i|Bronchial arteries|Bring oxygen-rich blood to the tissue of the lungs themselves.
+i|Oesophageal arteries|Small branches of the aorta that feed the oesophagus.
+i|Intercostal arteries|Run between the ribs, tucked into a groove under each one.|To miss them, doctors pass a needle just above a rib.
+i|Internal thoracic artery|Runs down behind the rib cartilages, close to the breastbone.|Surgeons often use the left one to bypass a blocked coronary artery.
+i|Superior epigastric artery|Carries on from the internal thoracic artery, behind rectus abdominis. It meets the inferior epigastric artery there.
+i|Musculophrenic artery|Follows the edge of the ribs and feeds the diaphragm.
+i|Subcostal artery|The last of the rib series. It runs below the twelfth rib.
+# arm
+i|Thoraco-acromial artery|A short trunk below the collarbone that fans out to the chest, the deltoid and the tip of the shoulder.
+i|Lateral thoracic artery|Runs down the side of the chest to serratus anterior and the breast.
+i|Subscapular artery|The largest branch of the axillary artery. It heads for the shoulder blade.
+i|Circumflex scapular artery|Curls round the outer edge of the shoulder blade and joins the network of arteries behind it.
+i|Thoracodorsal artery|The artery of latissimus dorsi.|It keeps the muscle alive when surgeons move it to rebuild a breast.
+i|Suprascapular artery|Passes over the ligament at the top of the shoulder blade to feed supraspinatus and infraspinatus.
+i|Dorsal scapular artery|Runs down the inner border of the shoulder blade to the rhomboids.
+i|Anterior circumflex humeral artery|A small artery that wraps round the front of the neck of the humerus.
+i|Posterior circumflex humeral artery|Wraps round the back of the neck of the humerus, together with the axillary nerve.
+i|Deep brachial artery|Winds behind the humerus with the radial nerve and feeds triceps.
+i|Elbow anastomosis arteries|A net of arteries round the elbow. Blood still gets past when the joint is fully bent.
+i|Common interosseous artery|A short branch of the ulnar artery. It splits to serve the front and back of the forearm.
+i|Anterior interosseous artery|Runs down the front of the membrane between radius and ulna.
+i|Superficial palmar arch|The arch in the palm that feeds the fingers. It is mainly the end of the ulnar artery.|It lies about level with your outstretched thumb.
+i|Deep palmar arch|A deeper arch that rests on the metacarpals. It is mainly the end of the radial artery.
+i|Metacarpal arteries|Run between the metacarpals and carry on into the fingers.
+i|Arteria princeps pollicis|The main artery of the thumb.|It has a pulse of its own, so never use your thumb to take someone's pulse.
+i|Arteria radialis indicis|Runs along the thumb side of the index finger.
+i|Digital arteries|Run along both sides of every finger and toe. This is why a cut fingertip bleeds so freely.
+# belly and pelvis
+i|Inferior phrenic artery|Among the first branches of the aorta in the belly. It feeds the underside of the diaphragm.
+i|Hepatic artery|Brings the liver about a quarter of its blood, rich in oxygen. The portal vein brings the rest.
+i|Hepatic artery proper|The last stretch of the artery to the liver. It climbs beside the bile duct and the portal vein.
+i|Gastric artery|The left and right gastric arteries run along the short curve of the stomach.
+i|Gastro-epiploic artery|The left and right ones run along the long curve of the stomach.
+i|Gastroduodenal artery|Runs behind the first part of the duodenum.|An ulcer in the back wall can eat into it and cause heavy bleeding.
+i|Pancreatic arteries|Small branches to the pancreas, most of them from the splenic artery.
+i|Pancreaticoduodenal arteries|Loops that feed the head of the pancreas and the duodenum. They join the arteries of the foregut and midgut.
+i|Jejunal and ileal arteries|Fan out through the mesentery and join in arches before they reach the small bowel.
+i|Ileocolic artery|Feeds the end of the small bowel, the caecum and the appendix.
+i|Middle colic artery|A branch of the superior mesenteric artery to the transverse colon.
+i|Colic artery|The right one feeds the ascending colon, and the left one the descending colon.
+i|Marginal artery of colon|A loop along the edge of the colon that links all its arteries.|It can keep the bowel alive when one of them is blocked.
+i|Sigmoid arteries|Branches of the inferior mesenteric artery to the sigmoid colon.
+i|Superior rectal artery|The end of the inferior mesenteric artery. It feeds the upper rectum.
+i|Suprarenal arteries|Three sets of small arteries that feed each adrenal gland. Hormones need a rich blood supply.
+i|Testicular artery|Leaves the aorta near the kidneys and travels all the way to the testis. The long route is a clue that the testis forms high up and moves down.
+i|Lumbar arteries|Four pairs of branches that feed the muscles and bones of the lower back.
+i|Common iliac artery|One of the two branches that the aorta splits into at L4.
+i|Internal iliac artery|Feeds the bladder, the rectum, the genitals and the buttock.
+i|External iliac artery|Carries blood to the leg. It becomes the femoral artery as it passes under the groin.
+i|Inferior epigastric artery|Climbs the inside of the belly wall behind rectus abdominis.|Surgeons use it to sort groin hernias: an indirect one comes out to the side of it, a direct one towards the midline.
+i|Superficial epigastric artery|Climbs from the groin under the skin of the lower belly.
+i|Dorsal artery of penis|Runs along the top of the penis to the glans.
+# leg
+i|Deep femoral artery|The main supplier of the thigh. It leaves the femoral artery just below the groin.
+i|Perforating arteries|Branches of the deep femoral artery that pierce adductor magnus to feed the hamstrings.
+i|Lateral circumflex femoral artery|Feeds the front and outer side of the thigh. A long branch runs down to the knee.
+i|Medial circumflex femoral artery|Winds behind the neck of the femur and feeds the head of the bone.|A broken hip can tear its branches. Without blood, the head of the femur dies.
+i|Genicular arteries|Branches of the popliteal artery that form a ring round the knee, so blood gets through when the knee is bent.
+i|Anterior tibial artery|Passes forward between tibia and fibula, then runs down the front of the leg to become the pulse on top of the foot.
+i|Anterior tibial recurrent artery|A small branch that turns back up to join the ring round the knee.
+i|Fibular artery|Runs down beside the fibula and feeds the outer side of the leg.|Surgeons can move a length of fibula together with this artery to rebuild a jaw.
+i|Dorsal foot arteries|Branches of the dorsalis pedis that cross the top of the foot.
+i|Medial plantar artery|The smaller of two arteries in the sole. It runs along the inner side.
+i|Lateral plantar artery|The larger artery of the sole. It crosses to the outer side and curves back as the plantar arch.
+i|Superficial medial plantar artery|A branch that runs along the inner edge of the sole towards the big toe.
+i|Plantar arch|An arch across the base of the metatarsals that sends branches to the toes.
+i|Metatarsal arteries|Run between the metatarsals to the toes, with short links from the sole to the top of the foot.
+# ---------- veins: head and neck
+i|Superior sagittal sinus|A channel in the tough covering of the brain, along the midline of the skull. It collects blood from the brain, and used cerebrospinal fluid too.
+i|Straight sinus|Drains the deep parts of the brain back to where the great channels meet.
+i|Transverse sinus|Carries blood round the inside of the back of the skull.|A clot in these channels gives a severe headache and can cause a stroke.
+i|Sigmoid sinus|The S-shaped end of the channel. It leaves the skull as the internal jugular vein.|It lies close to the middle ear, so a bad ear infection can spread to it.
+i|External jugular vein|The vein that stands out on the side of the neck when someone sings or strains.|If it stays full when a person sits up, pressure in the right side of the heart may be high.
+i|Retromandibular vein|Runs down behind the jaw, through the parotid gland.
+i|Facial vein|Runs from the inner corner of the eye down to the neck.|It connects with veins inside the skull. An infected spot near the nose can, rarely, spread there, so do not squeeze it.
+i|Subclavian vein|Runs under the collarbone, in front of the artery.|Doctors can place a long line here to give strong medicines.
+i|Brachiocephalic vein|Forms where the veins from the head and the arm meet. The two join to make the superior vena cava.
+# chest
+i|Pulmonary veins|Bring bright red, oxygen-rich blood from the lungs to the left atrium. There are usually four.
+i|Hemiazygos vein|Drains the lower rib spaces on the left and crosses to join the azygos vein.
+i|Accessory hemiazygos vein|Drains the middle rib spaces on the left.
+i|Intercostal veins|Lie highest in the groove under each rib. From the top down the order is vein, artery, nerve.
+i|Subcostal vein|Runs below the twelfth rib.
+i|Internal thoracic vein|Runs with its artery behind the rib cartilages.
+i|Phrenic veins|Drain the diaphragm.
+# arm
+i|Axillary vein|The main vein of the armpit. It carries on from the arm and becomes the subclavian vein at the first rib.|After hard work with the arms overhead, a clot can form here and the arm swells.
+i|Basilic vein|A surface vein along the inner side of the arm.|Doctors use it for long lines that end near the heart.
+i|Medial brachial vein|One of the deep veins that travel beside the brachial artery.
+i|Median antebrachial vein|Runs up the middle of the forearm, just under the skin.
+i|Radial vein|Runs up the thumb side of the forearm beside its artery. The pulse of the artery helps to push its blood along.
+i|Ulnar vein|Runs up the little-finger side of the forearm beside its artery.
+i|Venous arches of hand|Loops in the palm and on the back of the hand that collect blood from the fingers.
+i|Metacarpal veins|Run between the bones of the palm.
+i|Digital veins|Drain the fingers and toes.
+i|Subscapular vein|Drains the back of the armpit.
+i|Circumflex scapular vein|Drains the back of the shoulder blade.
+i|Suprascapular vein|Drains the muscles on top of the shoulder blade.
+i|Thoracodorsal vein|Drains latissimus dorsi.
+i|Lateral thoracic vein|Drains the side of the chest and part of the breast.
+i|Anterior circumflex humeral vein|Drains the front of the shoulder joint.
+# belly and pelvis
+i|Hepatic veins|Short, wide veins that empty the liver into the inferior vena cava, just below the diaphragm.
+i|Splenic vein|Runs behind the pancreas and joins the superior mesenteric vein to form the portal vein.
+i|Superior mesenteric vein|Drains the small bowel and the right half of the colon. It carries most of what you digest.
+i|Inferior mesenteric vein|Drains the left half of the colon and usually joins the splenic vein.
+i|Jejunal and ileal veins|Carry sugar and amino acids away from the small bowel.
+i|Colic veins|Drain the colon.
+i|Sigmoid veins|Drain the sigmoid colon.
+i|Superior rectal vein|Drains the upper rectum into the portal system. Lower down, blood goes back to the body veins instead.|In liver disease, blood takes this side road and the veins of the rectum swell.
+i|Gastric vein|Drains the short curve of the stomach into the portal vein.|It links with the veins of the oesophagus. In liver disease these swell and can burst.
+i|Gastro-epiploic vein|Drains the long curve of the stomach.
+i|Pancreaticoduodenal vein|Drains the head of the pancreas and the duodenum.
+i|Renal vein|Carries filtered blood away from the kidney. The left one is longer and crosses in front of the aorta.
+i|Suprarenal vein|Carries hormones from the adrenal gland. The right one opens straight into the vena cava, the left one into the renal vein.
+i|Testicular vein|The right one joins the vena cava. The left one joins the left renal vein.|Swollen veins round the testis, a varicocele, are more common on the left because of this route.
+i|Lumbar veins|Drain the muscles and bones of the lower back.
+i|Common iliac vein|The two join in front of L5 to form the inferior vena cava.|The right common iliac artery presses on the left vein, one reason why clots are more common in the left leg.
+i|External iliac vein|Carries blood up from the leg.
+i|Internal iliac vein|Drains the pelvic organs and the buttock.
+i|Superior gluteal vein|Drains the upper buttock.
+i|Inferior gluteal vein|Drains the lower buttock.
+i|Internal pudendal vein|Drains the perineum and the genitals.
+i|Obturator vein|Drains the inner thigh and leaves it through the obturator hole.
+i|Lateral sacral vein|Drains the back of the pelvis.
+i|Median sacral vein|A slim vein down the front of the sacrum.
+i|Dorsal vein of penis|Drains the penis. When it is squeezed shut, blood stays in and the penis stays erect.
+i|Inferior epigastric vein|Runs with its artery on the inside of the belly wall.
+i|Superficial epigastric vein|Drains the skin of the lower belly to the groin.|In liver disease, surface veins can spread out from the navel like the rays of the sun.
+# leg
+i|Femoral vein|The main deep vein of the thigh. At the groin it lies on the inner side of the artery.|A clot here can break off and travel to the lungs.
+i|Deep femoral vein|Drains the deep muscles of the thigh.
+i|Lateral circumflex femoral vein|Drains the outer hip.
+i|Medial circumflex femoral vein|Drains the back of the hip.
+i|Perforating veins|Run with the perforating arteries and drain the back of the thigh.
+i|Popliteal vein|The deep vein behind the knee, between the nerve and the artery.
+i|Genicular vein|Drains the knee joint.
+i|Anterior tibial vein|Drains the front of the leg.
+i|Posterior tibial vein|A deep vein of the calf. Each step squeezes it and pushes blood up to the heart.|Clots often start in the calf when the legs stay still for a long time.
+i|Fibular vein|Drains the outer side of the calf.
+i|Small saphenous vein|Runs from the outer ankle up the back of the calf to the popliteal vein.
+i|Venous arches of foot|Loops that collect blood from the toes. The great and small saphenous veins start from the ends of the upper one.
+i|Metatarsal veins|Run between the bones of the forefoot.
+# ---------- heart and airways
+i|Left ventricle cavity|The room that sends blood to the whole body. It holds about 120 ml when full, and about 70 ml leaves with each beat.
+i|Right ventricle cavity|The room that sends blood to the lungs. In cross-section it is a crescent wrapped round the left ventricle.
+i|Right atrium cavity|Collects used blood from the two venae cavae and from the heart itself.
+i|Left atrium cavity|Collects fresh blood from the lungs.|When the atria quiver instead of beating, blood can pool in a pocket here and clot. The clot may travel to the brain.
+i|Cardiac veins|Drain the heart muscle. Most of them empty into the coronary sinus.
+i|Upper lobe bronchi|The airways to the upper lobes. They climb, so inhaled things rarely fall into them when you are upright.
+i|Middle lobe bronchi|The airways to the middle lobe, which only the right lung has.
+i|Lower lobe bronchi|The airways to the lower lobes. They carry straight on down.|Inhaled food or fluid most often ends up here, on the right.

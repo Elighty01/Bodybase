@@ -1,0 +1,100 @@
+m|Trapezius|Skull base, ligamentum nuchae, spines of C7 to T12|Lateral clavicle, acromion, spine of scapula|Accessory nerve (XI)|Lifts, retracts and rotates the scapula|A kite-shaped sheet across the back of the neck and shoulders. Its three parts pull the shoulder blade up, back and down.|Test it by shrugging the shoulders against resistance.
+m|Latissimus dorsi|Spines of T7 to L5, iliac crest, lower ribs|Floor of the intertubercular groove of the humerus|Thoracodorsal nerve (C6 to C8)|Extends, adducts and medially rotates the arm|The widest muscle of the back: the climber's and swimmer's muscle.|Often borrowed as a flap for breast reconstruction.
+m|Deltoid|Lateral clavicle, acromion, spine of scapula|Deltoid tuberosity of the humerus|Axillary nerve (C5, C6)|Abducts the arm; front fibres flex, back fibres extend|The rounded cap of the shoulder.|A common injection site. A fracture of the surgical neck of the humerus can injure its nerve.
+m|Pectoralis major|Medial clavicle, sternum, upper costal cartilages|Lateral lip of the intertubercular groove|Medial and lateral pectoral nerves|Adducts and medially rotates the arm|The big fan of the chest that hugs the arm across the body.
+m|Pectoralis minor|Ribs 3 to 5|Coracoid process|Medial pectoral nerve|Pulls the scapula forward and down|A small triangle hidden under pectoralis major.|It is the landmark that divides the axillary artery into three parts.
+m|Serratus anterior|Outer surfaces of ribs 1 to 8|Medial border of the scapula|Long thoracic nerve (C5 to C7)|Holds the scapula to the chest wall and protracts it|The boxer's muscle, with a saw-tooth edge along the ribs.|If its nerve is damaged the scapula sticks out: a winged scapula.
+m|Supraspinatus|Supraspinous fossa of the scapula|Greater tubercle of the humerus|Suprascapular nerve (C5, C6)|Starts abduction of the arm|Part of the rotator cuff, passing under the acromion.|The most commonly torn rotator cuff tendon.
+m|Infraspinatus|Infraspinous fossa of the scapula|Greater tubercle of the humerus|Suprascapular nerve (C5, C6)|Laterally rotates the arm|Part of the rotator cuff, on the back of the shoulder blade.
+m|Teres minor|Lateral border of the scapula|Greater tubercle of the humerus|Axillary nerve (C5, C6)|Laterally rotates the arm|The smallest cuff muscle.
+m|Subscapularis|Subscapular fossa, front of the scapula|Lesser tubercle of the humerus|Upper and lower subscapular nerves|Medially rotates the arm|The only rotator cuff muscle on the front of the scapula.
+m|Teres major|Inferior angle of the scapula|Medial lip of the intertubercular groove|Lower subscapular nerve|Extends, adducts and medially rotates the arm|Works as the little helper of latissimus dorsi.|Not part of the rotator cuff, whatever its name suggests.
+m|Rhomboid major|Spines of T2 to T5|Medial border of the scapula|Dorsal scapular nerve (C5)|Retracts the scapula|Squeezes the shoulder blades together.
+m|Levator scapulae|Transverse processes of C1 to C4|Superior angle of the scapula|Dorsal scapular nerve and C3, C4|Lifts the scapula|A strap in the side of the neck that shrugs the shoulder.
+m|Biceps brachii|Long head: supraglenoid tubercle. Short head: coracoid process|Radial tuberosity and bicipital aponeurosis|Musculocutaneous nerve (C5, C6)|Supinates the forearm and flexes the elbow|The corkscrew muscle: its strongest job is turning the palm up.|The biceps reflex tests C5 and C6.
+m|Brachialis|Lower front of the humerus|Coronoid process and tuberosity of the ulna|Musculocutaneous nerve (C5, C6)|Flexes the elbow in every position|The real workhorse of elbow flexion, hidden beneath biceps.
+m|Coracobrachialis|Coracoid process|Middle of the medial humerus|Musculocutaneous nerve|Flexes and adducts the arm|A slim muscle that the musculocutaneous nerve pierces.
+m|Triceps brachii|Long head: infraglenoid tubercle. Lateral and medial heads: back of the humerus|Olecranon of the ulna|Radial nerve (C6 to C8)|Extends the elbow|The three-headed muscle on the back of the arm.|The triceps reflex tests C7.
+m|Anconeus|Lateral epicondyle|Olecranon of the ulna|Radial nerve|Helps extend the elbow|A tiny triangle behind the elbow.
+m|Brachioradialis|Lateral supracondylar ridge of the humerus|Styloid process of the radius|Radial nerve|Flexes the elbow, best with the thumb up|The hammer muscle along the thumb side of the forearm.
+m|Pronator teres|Medial epicondyle and coronoid process|Middle of the lateral radius|Median nerve|Pronates the forearm|Turns the palm down.
+m|Pronator quadratus|Lower front of the ulna|Lower front of the radius|Anterior interosseous nerve (from median)|Pronates the forearm|A square muscle just above the wrist and the main pronator.
+m|Supinator|Lateral epicondyle and ulna|Upper lateral radius|Deep branch of the radial nerve|Supinates the forearm|Wraps round the top of the radius to turn the palm up.
+m|Flexor carpi radialis|Medial epicondyle|Base of the 2nd metacarpal|Median nerve|Flexes and abducts the wrist|Its tendon is the guide to the radial pulse, which lies just lateral to it.
+m|Flexor carpi ulnaris|Medial epicondyle and ulna|Pisiform, hamate, 5th metacarpal|Ulnar nerve|Flexes and adducts the wrist|The only flexor on the front of the forearm supplied fully by the ulnar nerve.
+m|Palmaris longus|Medial epicondyle|Palmar aponeurosis|Median nerve|Weakly flexes the wrist|A slender muscle that is missing in roughly one person in seven.|Its tendon is often used as a graft, since the hand works well without it.
+m|Flexor digitorum superficialis|Medial epicondyle, ulna and radius|Middle phalanges of the four fingers|Median nerve|Flexes the middle joints of the fingers|Each tendon splits to let the deeper tendon pass through.
+m|Flexor digitorum profundus|Upper front of the ulna|Distal phalanges of the four fingers|Median nerve (index, middle) and ulnar nerve (ring, little)|Flexes the fingertips|The only muscle that can bend the last joint of the fingers.
+m|Flexor pollicis longus|Front of the radius|Distal phalanx of the thumb|Anterior interosseous nerve (from median)|Flexes the tip of the thumb|Passes through the carpal tunnel.
+m|Extensor digitorum|Lateral epicondyle|Extensor expansions of the four fingers|Posterior interosseous nerve (from radial)|Extends the fingers and wrist|Its tendons are the ridges on the back of your hand.
+m|Extensor carpi radialis longus|Lateral supracondylar ridge|Base of the 2nd metacarpal|Radial nerve|Extends and abducts the wrist|Steadies the wrist when you grip.
+m|Extensor carpi radialis brevis|Lateral epicondyle|Base of the 3rd metacarpal|Deep branch of the radial nerve|Extends the wrist|The tendon most often sore in tennis elbow.
+m|Extensor carpi ulnaris|Lateral epicondyle and ulna|Base of the 5th metacarpal|Posterior interosseous nerve|Extends and adducts the wrist|Runs down the little-finger side of the back of the forearm.
+m|Extensor pollicis longus|Back of the ulna|Distal phalanx of the thumb|Posterior interosseous nerve|Extends the tip of the thumb|One border of the anatomical snuffbox.
+m|Abductor pollicis longus|Back of the radius and ulna|Base of the 1st metacarpal|Posterior interosseous nerve|Abducts the thumb|With extensor pollicis brevis it forms the front border of the anatomical snuffbox.
+m|Abductor pollicis brevis|Scaphoid, trapezium, flexor retinaculum|Proximal phalanx of the thumb|Recurrent branch of the median nerve|Abducts the thumb|The most superficial muscle of the thumb pad.|The best muscle for testing the median nerve in the hand.
+m|Opponens pollicis|Trapezium and flexor retinaculum|1st metacarpal|Recurrent branch of the median nerve|Opposes the thumb|Swings the thumb across to meet the fingertips.
+m|Adductor pollicis|Capitate, 2nd and 3rd metacarpals|Proximal phalanx of the thumb|Ulnar nerve|Adducts the thumb|Pinches a card between thumb and hand.|Weak in ulnar nerve injury: Froment's sign.
+m|Diaphragm|Xiphoid process, lower six ribs, lumbar vertebrae|Central tendon|Phrenic nerve (C3 to C5)|Main muscle of breathing in|A muscular dome that separates chest from abdomen.|C3, 4, 5 keep the diaphragm alive.
+m|External intercostals|Lower border of the rib above|Upper border of the rib below|Intercostal nerves|Lift the ribs in breathing in|Fibres slope like hands in front pockets.
+m|Internal intercostals|Upper border of the rib below|Lower border of the rib above|Intercostal nerves|Lower the ribs in forced breathing out|Fibres run at right angles to the external layer.
+m|External oblique|Outer surfaces of ribs 5 to 12|Linea alba, pubic tubercle, iliac crest|Lower thoracic nerves (T7 to T12)|Bends and twists the trunk|The outermost flat muscle of the belly. Its lower edge forms the inguinal ligament.
+m|Internal oblique|Thoracolumbar fascia, iliac crest|Lower ribs, linea alba|T7 to T12 and L1|Bends and twists the trunk|The middle layer, with fibres running at right angles to the external oblique.
+m|Transversus abdominis|Lower costal cartilages, thoracolumbar fascia, iliac crest|Linea alba, pubic crest|T7 to T12 and L1|Compresses the abdomen|The body's own corset: the deepest flat muscle.
+m|Rectus abdominis|Pubic crest and symphysis|Costal cartilages 5 to 7, xiphoid process|T7 to T12|Flexes the trunk|The six-pack: tendinous bands divide each strap into blocks.
+m|Quadratus lumborum|Iliac crest|Rib 12, lumbar transverse processes|T12 and L1 to L4|Bends the trunk sideways, steadies rib 12|A deep square in the back wall of the abdomen.
+m|Psoas major|Bodies and discs of T12 to L5|Lesser trochanter of the femur|Front rami of L1 to L3|Flexes the hip|Joins iliacus to form iliopsoas, the strongest hip flexor.
+m|Iliacus|Iliac fossa|Lesser trochanter of the femur|Femoral nerve|Flexes the hip|Lines the inside of the hip bone.
+m|Iliocostalis|Sacrum, iliac crest, ribs|Ribs and neck vertebrae|Back branches of spinal nerves|Extends the spine and bends it sideways|The outermost column of erector spinae.
+m|Longissimus|Sacrum, vertebrae|Ribs, transverse processes, mastoid process|Back branches of spinal nerves|Extends the spine|The middle and longest column of erector spinae.
+m|Spinalis|Spinous processes|Spinous processes higher up|Back branches of spinal nerves|Extends the spine|The innermost column of erector spinae.
+m|Multifidus|Sacrum and transverse processes|Spinous processes two to four levels above|Back branches of spinal nerves|Steadies each vertebra on the next|Short, deep stabilisers of the lower back.
+m|Sternocleidomastoid|Manubrium and medial clavicle|Mastoid process|Accessory nerve (XI)|Turns the head to the opposite side; both together flex the neck|The rope that stands out when you turn your head.|It divides the neck into anterior and posterior triangles.
+m|Scalenus anterior|Transverse processes of C3 to C6|Rib 1|C4 to C6|Lifts rib 1, bends the neck|The brachial plexus and subclavian artery pass just behind it, the subclavian vein in front.
+m|Digastric|Mastoid notch (posterior belly), mandible (anterior belly)|Hyoid bone, through a sling|Facial nerve (posterior), mandibular nerve (anterior)|Opens the mouth, lifts the hyoid|Two bellies joined by a tendon, each with its own nerve.
+m|Masseter|Zygomatic arch|Angle and ramus of the mandible|Mandibular nerve (V3)|Closes the jaw|Clench your teeth and feel it bulge at the angle of the jaw.
+m|Temporalis|Temporal fossa|Coronoid process of the mandible|Mandibular nerve (V3)|Closes and pulls back the jaw|A fan on the side of the head.
+m|Medial pterygoid|Lateral pterygoid plate (inner face), maxilla|Inner angle of the mandible|Mandibular nerve (V3)|Closes the jaw|Forms a sling round the jaw with masseter.
+m|Lateral pterygoid|Sphenoid and lateral pterygoid plate|Neck of the mandible and jaw joint|Mandibular nerve (V3)|Opens the jaw by pulling it forward|The only main chewing muscle that opens the mouth.
+m|Orbicularis oculi|Medial orbit|Skin around the eye|Facial nerve (VII)|Closes the eye|A ring of muscle that blinks and winks.|If the facial nerve fails, the eye cannot close and the cornea dries.
+m|Orbicularis oris|Maxilla, mandible, nearby muscles|Lips|Facial nerve (VII)|Closes and purses the lips|The kissing muscle.
+m|Buccinator|Maxilla and mandible|Corner of the mouth|Facial nerve (VII)|Presses the cheek against the teeth|Keeps food between the teeth and lets a trumpeter blow.
+m|Zygomaticus major|Zygomatic bone|Corner of the mouth|Facial nerve (VII)|Lifts the corner of the mouth|The smiling muscle.
+m|Occipitofrontalis|Occipital bone and scalp aponeurosis|Skin of the forehead|Facial nerve (VII)|Raises the eyebrows|Two bellies joined over the skull by a flat tendon.
+m|Platysma|Fascia over the upper chest|Mandible and lower face|Facial nerve (VII)|Tenses the skin of the neck|A paper-thin sheet just under the skin of the neck.
+m|Superior oblique|Sphenoid, through the trochlea pulley|Top of the eyeball, behind the equator|Trochlear nerve (IV)|Turns the eye down when it looks in, and rolls it in|The only eye muscle that works through a pulley.|SO4: supplied by the fourth cranial nerve.
+m|Lateral rectus|Common tendinous ring|Lateral sclera|Abducent nerve (VI)|Abducts the eye|Turns the eye outwards.|LR6: supplied by the sixth cranial nerve.
+m|Medial rectus|Common tendinous ring|Medial sclera|Oculomotor nerve (III)|Adducts the eye|Turns the eye towards the nose.
+m|Superior rectus|Common tendinous ring|Upper sclera|Oculomotor nerve (III)|Raises the eye|Turns the eye up.
+m|Inferior rectus|Common tendinous ring|Lower sclera|Oculomotor nerve (III)|Lowers the eye|Turns the eye down.
+m|Inferior oblique|Floor of the orbit|Lateral sclera|Oculomotor nerve (III)|Turns the eye up when it looks in, and rolls it out|The only eye muscle that starts at the front of the orbit.
+m|Gluteus maximus|Back of the ilium, sacrum, coccyx|Iliotibial tract and gluteal tuberosity|Inferior gluteal nerve (L5 to S2)|Extends and laterally rotates the hip|The largest muscle in the body: it stands you up and climbs stairs.|Injections go in the upper outer quadrant, away from the sciatic nerve.
+m|Gluteus medius|Outer ilium|Greater trochanter|Superior gluteal nerve (L4 to S1)|Abducts the hip and holds the pelvis level|Keeps the pelvis from tipping each time you lift a foot.|If it fails, the pelvis drops on the other side: Trendelenburg sign.
+m|Gluteus minimus|Outer ilium, below medius|Greater trochanter|Superior gluteal nerve|Abducts and medially rotates the hip|The deepest of the three gluteal muscles.
+m|Piriformis|Front of the sacrum|Greater trochanter|S1, S2|Laterally rotates the hip|The key to the buttock: vessels and nerves are named by whether they pass above or below it.|The sciatic nerve usually leaves the pelvis below it.
+m|Tensor fasciae latae|Front of the iliac crest|Iliotibial tract|Superior gluteal nerve|Flexes and abducts the hip, tightens the tract|The small muscle at the front of the hip that tensions the iliotibial tract.
+m|Sartorius|Anterior superior iliac spine|Upper medial tibia|Femoral nerve|Flexes, abducts and laterally rotates the hip; flexes the knee|The longest muscle in the body, used to sit cross-legged.
+m|Rectus femoris|Anterior inferior iliac spine|Patella, then tibial tuberosity|Femoral nerve (L2 to L4)|Extends the knee and flexes the hip|The only quadriceps muscle that crosses the hip.
+m|Vastus lateralis|Lateral femur|Patella, then tibial tuberosity|Femoral nerve|Extends the knee|The largest part of quadriceps and a common injection site.
+m|Vastus medialis|Medial femur|Patella, then tibial tuberosity|Femoral nerve|Extends the knee and steadies the patella|The teardrop above the inner knee.
+m|Vastus intermedius|Front of the femur|Patella, then tibial tuberosity|Femoral nerve|Extends the knee|Hidden under rectus femoris.
+m|Biceps femoris|Long head: ischial tuberosity. Short head: femur|Head of the fibula|Tibial nerve (long head), common fibular nerve (short head)|Flexes the knee and extends the hip|The outer hamstring.
+m|Semitendinosus|Ischial tuberosity|Upper medial tibia|Tibial part of the sciatic nerve|Flexes the knee and extends the hip|An inner hamstring with a long cord-like tendon.
+m|Semimembranosus|Ischial tuberosity|Back of the medial tibial condyle|Tibial part of the sciatic nerve|Flexes the knee and extends the hip|The deeper inner hamstring, with a flat upper tendon.
+m|Adductor longus|Pubis|Middle of the linea aspera|Obturator nerve|Adducts the thigh|The muscle most often strained in a groin pull.
+m|Adductor magnus|Pubis and ischial tuberosity|Linea aspera and adductor tubercle|Obturator nerve and tibial part of sciatic|Adducts the thigh; back part extends the hip|The biggest adductor. A gap in its tendon lets the femoral vessels reach the knee.
+m|Gracilis|Pubis|Upper medial tibia|Obturator nerve|Adducts the thigh, flexes the knee|A long thin strap on the inner thigh.
+m|Pectineus|Pubis|Upper back of the femur|Femoral nerve, sometimes obturator|Adducts and flexes the hip|Forms part of the floor of the femoral triangle.
+m|Gastrocnemius|Back of the femoral condyles|Calcaneus, through the Achilles tendon|Tibial nerve (S1, S2)|Plantarflexes the ankle, flexes the knee|The two-headed calf muscle for sprinting and jumping.
+m|Soleus|Back of the tibia and fibula|Calcaneus, through the Achilles tendon|Tibial nerve|Plantarflexes the ankle|Built for standing: it works for hours without tiring.|Its squeeze pumps blood up the leg, so it is called the second heart.
+m|Plantaris|Lateral supracondylar line of the femur|Calcaneus|Tibial nerve|Barely assists the calf|A tiny belly with the longest tendon in the body.
+m|Popliteus|Lateral femoral condyle|Back of the upper tibia|Tibial nerve|Unlocks the knee|Turns the key that unlocks a straight knee.
+m|Tibialis anterior|Lateral tibia|Medial cuneiform and 1st metatarsal|Deep fibular nerve (L4, L5)|Dorsiflexes and inverts the foot|Lifts the toes clear of the ground at each step.|Paralysis causes foot drop.
+m|Tibialis posterior|Back of the tibia and fibula|Navicular and most tarsal bones|Tibial nerve|Plantarflexes and inverts, holds up the arch|The deepest calf muscle and main support of the medial arch.
+m|Extensor digitorum longus|Lateral tibia and fibula|Toes 2 to 5|Deep fibular nerve|Extends the toes, dorsiflexes the foot|Its tendons fan across the top of the foot.
+m|Extensor hallucis longus|Middle of the fibula|Distal phalanx of the big toe|Deep fibular nerve (L5)|Extends the big toe|Lifting the big toe against resistance tests L5.
+m|Fibularis longus|Upper lateral fibula|1st metatarsal and medial cuneiform, under the foot|Superficial fibular nerve|Everts and plantarflexes the foot|Its tendon crosses the whole sole like a stirrup.
+m|Fibularis brevis|Lower lateral fibula|Base of the 5th metatarsal|Superficial fibular nerve|Everts the foot|A twisted ankle can make it pull off a chip of the 5th metatarsal.
+m|Flexor hallucis longus|Back of the fibula|Distal phalanx of the big toe|Tibial nerve|Flexes the big toe for push-off|The dancer's muscle.
+m|Flexor digitorum longus|Back of the tibia|Distal phalanges of toes 2 to 5|Tibial nerve|Flexes the toes|Passes behind the medial malleolus with the tibial nerve.
+m|Levator ani|Pubis, ischial spine and pelvic wall|Perineal body, anal canal, coccyx|Nerve to levator ani (S4) and pudendal nerve|Supports the pelvic organs|The pelvic floor: a hammock beneath the bladder and bowel.|Pelvic floor exercises train this muscle.

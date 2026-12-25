@@ -1,0 +1,160 @@
+"""Compile content/*.txt into app/data/*.json and check every reference against the 3D model."""
+import json,re,glob,os,sys,collections
+W=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; AT=json.load(open(W+'public/models/atlas.json')); OUT=W+'public/data/'; os.makedirs(OUT,exist_ok=True)
+ST=[(s[0],s[1],s[2] if len(s)>2 else 'body') for s in AT['structs']]; NM=collections.defaultdict(set)
+for n,sy,sp in ST: NM[n.lower()].add(sp)
+SUB=collections.defaultdict(set); MATS=set(AT['mats'])
+for k,p in AT['packs'].items():
+    for r in p['parts']: SUB[ST[r[0]][0].lower()].add(AT['subs'][r[2]].lower())
+sets={}; err=[]; where=''
+def bad(m): err.append(f'{where}: {m}')
+def ok(sel):
+    s=sel.strip().lstrip('-')
+    if not s: return False
+    if s[0]=='@': return s[1:] in sets
+    m=re.match(r'(sys|pack|mat|space):(.+)$',s)
+    if m: return {'sys':any(x[1]==m[2] for x in ST),'pack':m[2] in AT['packs'],'mat':m[2] in MATS,'space':m[2] in AT['packs']}[m[1]]
+    sp=None
+    if '|' in s: sp,s=s.split('|',1)
+    s=re.sub(r':[LR]$','',s); sub=None
+    if '/' in s: s,sub=s.rsplit('/',1)
+    k=s.lower(); return k in NM and (sp is None or sp in NM[k]) and (sub is None or any(sub.lower() in x for x in SUB[k]))
+def chk(L):
+    for x in L:
+        if not ok(x): bad('unknown structure "'+x+'"')
+    return L
+lst=lambda s:[x.strip() for x in s.split(',') if x.strip()]
+def view(line,cur):
+    line=un(line)
+    if line.startswith('V!'): cur={}; line=line[2:]
+    else: cur=dict(cur); line=line[1:]
+    for kv in filter(None,(x.strip() for x in line.split(';'))):
+        k,_,v=kv.partition('='); k=k.strip(); v=v.strip()
+        if v in('','-'): cur.pop({'z':'z'}.get(k,k),None); continue
+        if k in('s','g','h','f'): cur[k]=chk(lst(v))
+        elif k=='l': cur['l']=lst(v); chk([x.split('>')[0] for x in cur['l']])
+        elif k in('az','el','x','d','z','up'): cur[k]=float(v); cur[k]=int(cur[k]) if cur[k]==int(cur[k]) else cur[k]
+        elif k=='c': a,b,*r=v.split(':'); cur['c']=[a,float(b)]+([True] if r else [])
+        elif k=='fx': cur['fx']=lst(v)
+        elif k=='half': cur['half']=1
+        else: bad('view key '+k)
+    return cur
+names=lambda txt:[un(m).split('|')[-1] for m in re.findall(r'\[\[([^\]|]+)(?:\|[^\]]*)?\]\]',txt)]
+def links(txt):
+    for m in re.findall(r'\[\[([^\]]+)\]\]',txt):
+        if not ok(un(m.split('|')[0])): bad('link "'+m+'"')
+SP=set(x[2] for x in ST)
+INS=collections.defaultdict(set)
+for n,_,q in ST: INS[q].add(n.lower())
+PR=re.compile(r'(?<![\w-])('+'|'.join(sorted(map(re.escape,SP-{'body'}),key=len,reverse=True))+r')\|([^|,;+>\]=/]+)')
+prot=lambda t:PR.sub(lambda m:m[1]+('¦' if re.sub(r':[LR]$','',m[2].strip()).lower() in INS[m[1]] else '|')+m[2],t)
+un=lambda t:t.replace('¦','|')
+def base(sel):
+    s=re.sub(r':[LR]$','',sel.split('|')[-1]); s=s.split('/')[0]; return s
+# ---- topic sets
+for f in sorted(glob.glob(W+'content/sets*.txt')):
+    for ln in open(f,encoding='utf-8'):
+        if ln.strip() and ln[0]!='#': sets.setdefault(ln.split('|')[0].strip(),{})
+for f in sorted(glob.glob(W+'content/sets*.txt')):
+    for ln in open(f,encoding='utf-8'):
+        ln=ln.strip()
+        if not ln or ln[0]=='#': continue
+        p=[x.strip() for x in ln.split('|')]; 
+        where=os.path.basename(f)+' '+p[0]; k,t,fl=p[:3]; rest=ln.split('|',3)[3]; seg=re.split(r'\s\|\s',' '+rest); m=lst(seg[0]); s={'n':t,'m':m}
+        for x in m:
+            if x[0]!='@' and not ok(x): bad('unknown "'+x+'"')
+        sets[k]=s
+        if 't' in fl: s['t']=1
+        if 'g' in fl: s['g']=1
+        for q in seg[1:]:
+            q=q.strip()
+            if q.startswith('v:'): s['v']=view('V'+q[2:],{})
+            elif q.startswith('x:'): s['x']=chk(lst(q[2:]))
+            elif q.startswith('odd:'): s['odd']=lst(q[4:])
+def flat(k,d=0):
+    o=[]
+    for x in sets[k]['m']:
+        if x.startswith('-@'): r=set(flat(x[2:],d+1)); o=[y for y in o if y not in r]
+        elif x[0]=='-': o=[y for y in o if y!=x[1:]]
+        elif x[0]=='@': o+=[y for y in flat(x[1:],d+1) if y not in o]
+        elif x not in o: o.append(x)
+    return o
+for k in sets:
+    if not any(re.match(r'(sys|pack|mat|space):',x) for x in sets[k]['m']) and sets[k].get('t') or sets[k].get('g'): sets[k]['m']=flat(k)
+# ---- notes
+info={}
+for f in sorted(glob.glob(W+'content/info*.txt')):
+    for ln in open(f,encoding='utf-8'):
+        ln=ln.rstrip('\n')
+        if not ln.strip() or ln[0]=='#': continue
+        p=[x.strip() for x in ln.split('|')]; where=os.path.basename(f)+' '+p[1][:30]
+        if '/' in p[1]:                                                 # space/Name: a note for one close-up model
+            sp,n=p[1].split('/',1); p[1]=sp+'|'+n
+            if sp not in NM.get(n.lower(),()): bad('note for unknown "'+p[1]+'"')
+        elif p[1].lower() not in NM: bad('note for unknown "'+p[1]+'"')
+        if p[1] in info: bad('two notes for '+p[1])
+        info[p[1]]={'d':p[6],'o':p[2],'i':p[3],'n':p[4],'a':p[5]} if p[0]=='m' else {'d':p[2]}
+        x=p[7] if p[0]=='m' and len(p)>7 else p[3] if p[0]=='i' and len(p)>3 else ''
+        if x: info[p[1]]['x']=x
+        for v in(info[p[1]]['d'],x): links(v)
+# ---- cases and routes
+cases=[]
+for f in glob.glob(W+'content/cases.txt'):
+    for ln in open(f,encoding='utf-8'):
+        if not ln.strip() or ln[0]=='#': continue
+        p=[un(x.strip()) for x in prot(ln).split('|')]; where='case '+p[0][:30]; chk(p[3].split('+')); cases.append(dict(c=p[:3],t=p[3],y=p[4],v=p[5] if len(p)>5 else ''))
+        if cases[-1]['v'] and not(cases[-1]['v'] in sets or cases[-1]['v'] in SP): bad('case view '+cases[-1]['v'])
+routes=[]
+for f in glob.glob(W+'content/routes.txt'):
+    for ln in open(f,encoding='utf-8'):
+        if not ln.strip() or ln[0]=='#': continue
+        p=[x.strip() for x in re.split(r'\s\|\s',ln)]; where='route '+p[0]; o=[x.strip() for x in p[2].split('>')]; chk([y for x in o for y in x.split('=')[0].split('+')]); routes.append(dict(t=p[0],s=p[1],o=[dict(a=x.split('=')[0].strip(),n=(x.split('=')[1] if '=' in x else base(x.split('+')[0])).strip()) for x in o],v=view('V'+p[3],{})))
+# ---- courses
+idx=[]; tot=collections.Counter()
+order=open(W+'content/order.txt').read().split() if os.path.exists(W+'content/order.txt') else []
+for cid in order:
+    f=W+f'content/c_{cid}.txt'
+    if not os.path.exists(f): continue
+    C=None;L=None;cur={}
+    for no,ln in enumerate(open(f,encoding='utf-8'),1):
+        ln=ln.rstrip('\n'); where=f'{cid}:{no}'
+        if not ln.strip() or ln[0]=='#': continue
+        ln=prot(ln) if ln[0] in 'V!~' else re.sub(r'\[\[[^\]]+\]\]',lambda m:prot(m[0]),ln); t,b=ln[0],ln[1:].strip()
+        if ln.startswith('@course'): p=ln[7:].strip().split('|'); C=dict(id=cid,t=p[0],s=p[1],lessons=[])
+        elif ln.startswith('@lesson'): p=ln[7:].strip().split('|'); L=dict(t=p[0],m=int(p[1]),s=[],k=[]); C['lessons'].append(L); cur={}
+        elif t=='V': cur=view(ln,cur)
+        elif t in '-+"': p=b.split('|',1); links(p[1]); L['s'].append(dict(k={'-':'say','+':'clinic','"':'memo'}[t],t=p[0].strip(),x=p[1].strip(),v=cur)); L['k']+= [x for x in names(p[1])]
+        elif t=='.': p=b.split('|',1); L['s'].append(dict(k='say',t=p[0].strip(),x='',r=[[y.strip() for y in x.split('=',1)] for x in p[1].split(';')],v=cur))
+        elif t=='~':
+            p=b.split('|'); sp=p[1].strip(); w=view('V'+(p[4] if len(p)>4 else ''),{}); w.setdefault('s',['space:'+sp]); w.setdefault('az',22); w.setdefault('el',14); w.setdefault('z',1.1)
+            if sp not in SP: bad('space '+sp)
+            links(p[2]); pr=[]
+            for x in p[3].split(';'):
+                q=[un(y.strip()) for y in x.split('>')]; a=[n for n,_,s in ST if s==sp and n.lower().startswith(q[0].lower())]
+                if not a: bad(f'no part "{q[0]}" in {sp}'); continue
+                sel=(q[2] if len(q)>2 else q[1]); chk(sel.split('+')); pr.append([a[0],q[1],sel])
+            L['s'].append(dict(k='like',t=p[0].strip(),m=sp,x=p[2].strip(),p=pr,w=w,v=cur))
+        elif t=='?':
+            p=[x.strip() for x in b.split('|')]; y=p.pop()[1:].strip() if p[-1].startswith('!') else bad('no reason') or ''; o=p[1:]; r=[i for i,x in enumerate(o) if x.startswith('*')]
+            if len(r)!=1: bad('needs one right answer')
+            links(y); L['s'].append(dict(k='pick',q=p[0],o=[x.lstrip('*').strip() for x in o],a=r[0] if r else 0,y=y,v=cur)); tot['q']+=1
+        elif t=='!' and len(b.split('|'))<3: bad('short line: '+b)
+        elif t=='!': p=[x.strip() for x in b.split('|')]; p[1]=un(p[1]); chk(p[1].split('+')); links(p[2]); L['s'].append(dict(k='tap',q=p[0],a=[x.strip() for x in p[1].split('+')],y=p[2],n=[base(x) for x in p[1].split('+') if x.strip()[0] not in '@s' or ok(x) and base(x).lower() in NM][:3],v=cur)); tot['q']+=1
+        elif t=='>': p=b.rsplit('|',1); q,o=p[0].split('|',1); L['s'].append(dict(k='order',q=q.strip(),o=[x.strip() for x in o.split('>')],y=p[1].strip(),v=cur)); links(p[1]); tot['q']+=1
+        elif t=='=': p=b.split('|'); L['s'].append(dict(k='match',q=p[0].strip(),p=[[y.strip() for y in x.split('=',1)] for x in p[1].split(';')],y=p[2].strip(),v=cur)); links(p[2]); tot['q']+=1
+        else: bad('cannot read '+ln[:40])
+    if not C: continue
+    for L in C['lessons']:
+        k=[]
+        for s in L['s']:
+            for x in s['v'].get('l',[])+(s['a'] if s['k']=='tap' else []): k.append(base(x.split('>')[0]))
+        k=[x for x in L['k']+k if x and x[0]!='@' and ':' not in x and x.lower() in NM]; canon={n.lower():n for n,_,_ in ST}; L['k']=list(dict.fromkeys(canon[x.lower()] for x in k)); tot['steps']+=len(L['s']); tot['lessons']+=1
+        for s in L['s']:
+            if s['k']=='tap': s['n']=[canon[x.lower()] for x in s['n'] if x.lower() in canon]
+            if not s['v'].get('s') and not s['v'].get('g'): bad(f"{L['t']}: step without a picture")
+    json.dump(C,open(OUT+f'course-{cid}.json','w'),ensure_ascii=False,separators=(',',':'))
+    idx.append(dict(id=cid,t=C['t'],s=C['s'],lessons=[dict(t=l['t'],m=l['m'],q=sum(x['k'] in('pick','tap','order','match') for x in l['s']),k=l['k']) for l in C['lessons']]))
+paths=json.load(open(W+'tools/paths.json'))
+seen=json.load(open(W+'tools/hide.json')); hide,peel=seen['hide'],seen['peel']                       # structures nobody could tap from outside: asked by name instead (made by a render check)
+json.dump(dict(sets=sets,courses=idx,cases=cases,routes=routes,paths=paths,hide=hide,peel=peel),open(OUT+'core.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(info,open(OUT+'info.json','w'),ensure_ascii=False,separators=(',',':'))
+print(len(idx),'courses',dict(tot),'|',len(sets),'sets',len(info),'notes',len(cases),'cases',len(routes),'routes'); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')

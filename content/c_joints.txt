@@ -1,0 +1,68 @@
+@course Joints and movement|Hinges, pivots and sockets, and what happens when they slip
+@lesson Six ways to move|6
+V s=sys:skeletal; az=16; el=4; z=1.03
+- Where bones meet|A **joint** is anywhere two bones meet. Some are glued, like skull sutures. Some are padded, like the spine. The ones you think of as joints are **synovial**: two bones capped with slippery cartilage inside a sealed bag of fluid.
+V s=space:knee; f=knee|Menisci,knee|Patella,knee|Quadriceps tendon; az=34; el=10; l=knee|Articular cartilage>Cartilage cap,knee|Menisci>Cushion,knee|Patellar ligament>Ligament; z=1.3
+- Better than any bearing|**Articular cartilage** on wet cartilage is slipperier than ice on ice. The **synovial fluid** is as thick as egg white and feeds the cartilage, which has no blood supply of its own. **Ligaments** are the straps that stop it going too far.
+~ A door hinge|x-hinge|A hinge opens and closes in one plane. It cannot twist. That limit is what makes it strong. Your elbow is a hinge, and so are the two end joints of each finger.|Fixed plate>Humerus>Humerus:L;Moving plate>Ulna>Ulna:L;Pin>Axis through the elbow>Humerus:L|fx=hinge;az=8;el=10
+V! s=@armL; f=Humerus:L,Radius:L; fx=bend:elbow; az=70; el=4; l=-; z=1.45
+- Hinge|The elbow in action. It bends one way through about 145 degrees, then the bones lock.
+V fx=bend:turn; az=12; f=Radius:L,Ulna:L,Distal phalanx of middle finger:L; h=Radius:L,Ulna:L; l=Radius:L,Ulna:L
+- Pivot|Turn your palm up, then down. The [[Radius]] rolls around the [[Ulna]] like a key in a lock. The other famous pivot is between the first two neck bones, for shaking your head.
+V! s=@armL; fx=bend:shoulder; f=@armL; az=8; el=4; z=2.45
+- Ball and socket|The shoulder and hip have a ball in a cup. They swing in every direction and rotate too. More freedom always costs some stability.
+V! s=@handL; f=@handfit; h=1st metacarpal:L,Trapezium:L; d=.7; l=1st metacarpal:L>Saddle,Scaphoid:L>Condyloid at the wrist,Hamate:L>Plane between carpals; az=6; el=4
+- Saddle, condyloid and plane|The thumb sits on the [[Trapezium]] like a rider on a **saddle**. The wrist is **condyloid**: an egg in a spoon. Between small carpal bones are **plane** joints that simply slide.
+V h=-; l=-; d=0
+= Match the joint to its type|Elbow=Hinge;Hip=Ball and socket;Base of the thumb=Saddle;C1 on C2=Pivot|Form tells you function.
+? Which feature is found in every synovial joint?|*A capsule containing fluid|A meniscus|A disc of jelly|A bony lock|!Capsule, fluid and cartilage are always there. Discs and menisci are optional extras.
+? What feeds articular cartilage?|*Synovial fluid|Its own capillaries|Bone marrow|Lymph|!It has no blood vessels, which is why it heals so poorly.
+
+@lesson The shoulder|6
+V s=Scapula:L,Clavicle:L,Humerus:L,Rib 1,Rib 2,Rib 3,Rib 4,Rib 5; f=Scapula:L,Clavicle:L; az=14; el=6; l=Scapula:L,Clavicle:L,Humerus:L; z=1.2
+- The most mobile joint you own|You can scratch your back, throw a ball and hug a friend with the same joint. No other joint moves as far. No other large joint dislocates as often.
+~ A golf ball on a tee|x-tee|The head of the humerus is a golf ball. The socket of the scapula, the **glenoid**, is the tee: small, shallow and covering only about a quarter of the ball. Balance alone cannot hold it.|Golf ball>Head of the humerus>Humerus:L;Tee>Glenoid socket>Scapula:L;Grass>Shoulder blade>Scapula:L|fx=ball
+V s=Scapula:L,Clavicle:L,Humerus:L,Supraspinatus:L,Infraspinatus:L,Teres minor:L,Subscapularis:L; f=Scapula:L; h=-; l=Supraspinatus:L,Infraspinatus:L,Teres minor:L; az=158; el=10; z=1.15
+- Four hands on the ball|So four muscles wrap the joint like four fingers holding the ball on the tee: the **rotator cuff**. They pull the ball **into** the socket whatever the arm is doing.
+V az=-8; el=6; h=Subscapularis:L; l=Subscapularis:L; d=.5
+- The one at the front|[[Subscapularis]] is the only cuff muscle on the front of the scapula. The other three pass behind and above.
+" SITS|**S**upraspinatus, **I**nfraspinatus, **T**eres minor, **S**ubscapularis. The first three attach to the greater tubercle, the last to the lesser.
+V s=Scapula:L,Clavicle:L,Humerus:L,Axillary nerve:L; h=Axillary nerve:L; l=Axillary nerve:L; az=168; el=0; f=Scapula:L,Axillary nerve:L; d=.5
++ Out of joint|The cuff leaves a gap **below**, so the ball usually slips down and forward. The [[Axillary nerve]] curls right there. Before and after putting a shoulder back, always test feeling over the lower deltoid, the "regimental badge" patch.
+V s=Scapula:L,Clavicle:L,Humerus:L,@cuff,Deltoid:L; h=-; l=-; d=0; az=160; el=12; s=Scapula:L,Clavicle:L,Humerus:L,Supraspinatus:L,Infraspinatus:L,Teres minor:L,Teres major:L,Subscapularis:L; f=Scapula:L
+! Tap the cuff muscle that starts lifting the arm sideways|Supraspinatus|[[Supraspinatus]] starts abduction, then the deltoid takes over. It is also the tendon that tears most often.
+? Which muscle is NOT part of the rotator cuff?|*Teres major|Teres minor|Subscapularis|Infraspinatus|!Teres **minor** is in. Teres **major** is not.
+? Why does the shoulder dislocate more than the hip?|*Its socket is shallow|Its muscles are weaker|It has no ligaments|It bears more weight|!The glenoid is a tee. The hip socket is a deep cup.
+
+@lesson Elbow and forearm|5
+V s=Humerus:L,Radius:L,Ulna:L; f=Radius:L,Ulna:L; az=14; el=4; l=Humerus:L,Radius:L,Ulna:L; z=1.2
+- Two joints in one bag|The elbow does two jobs. The humerus and [[Ulna]] form the **hinge** that bends. The head of the [[Radius]] spins against both, forming the **pivot** that turns the palm.
+V s=@armL; l=-; fx=bend:turn; f=Radius:L,Ulna:L,Distal phalanx of middle finger:L; h=Radius:L
+- Soup and prone|**Supination** turns the palm up, as if you are holding a bowl of **soup**. **Pronation** turns it down, as if you **pour** it away. In pronation the radius crosses over the ulna to make an X.
+V! s=Humerus:L,Radius:L,Ulna:L,Biceps brachii:L,Supinator:L,Pronator teres:L,Pronator quadratus:L,Scapula:L; f=Humerus:L,Radius:L; l=Biceps brachii:L,Supinator:L,Pronator teres:L,Pronator quadratus:L; az=16; el=4
+- The corkscrew|To open a wine bottle you twist, then pull. That is exactly what [[Biceps brachii]] does: it is the strongest **supinator** as well as a flexor. A right-handed person drives in a screw with exactly this twist.
+V s=@handL,Humerus:L; f=Radius:L,Ulna:L,Capitate:L; h=Radius:L; l=Radius:L>Breaks here; d=.6; az=30
++ Colles fracture|Fall on an outstretched hand and the lower end of the [[Radius]] may snap and tilt backwards. From the side the wrist looks like an upturned dinner fork. It is the classic break of thin, older bones.
+V! s=Humerus:L,Radius:L,Ulna:L; f=Radius:L,Ulna:L; az=14; el=4
+! Tap the bone that spins when you turn your palm|Radius|The [[Radius]] turns. The ulna stays almost still.
+? Turning the palm to face forward is called|*supination|pronation|abduction|extension|!Holding **soup** needs **sup**ination.
+? Which bone forms the point of the elbow?|*Ulna|Radius|Humerus|Scaphoid|!The **olecranon** of the ulna.
+
+@lesson Hip and knee|7
+V s=Hip bone,Sacrum,Femur; f=Hip bone,Femur; az=20; el=6; l=Hip bone:L,Femur:L; z=1.05
+- A ball in a deep cup|Compare the shoulder's golf tee with this. The hip socket, the **acetabulum**, grips more than half of the ball. A suction seal and the strongest ligament in the body hold it. It trades reach for trust.
+V s=@legL; fx=bend:hip; f=@legL; az=74; el=4; l=-; z=2.05
+- Swing|The hip flexes, extends, spreads and rotates, all while carrying up to several times your weight when you run.
+V! s=space:knee; f=knee|Menisci,knee|Patella,knee|Quadriceps tendon,knee|Fibular (lateral) collateral ligament; az=30; el=8; l=knee|Femur,knee|Tibia,knee|Patella,knee|Fibula; z=1.25
+- Two tyres on a tray|The knee is the largest joint and one of the least safe by shape. The rounded ends of the [[knee|Femur|femur]] are two tyres resting on the flat tray of the tibia. Ligaments and cushions do all the holding.
+V s=space:knee,-knee|Patella,-knee|Quadriceps tendon,-knee|Patellar ligament; h=knee|Menisci; l=knee|Menisci; el=24; d=.6; f=knee|Menisci,knee|Articular cartilage
+- Two rubber washers|The **menisci** are C-shaped wedges that turn the flat tray into two shallow bowls and spread the load. A twist on a bent knee can tear them, and a loose flap can jam the joint.
+V h=knee|Anterior cruciate ligament,knee|Posterior cruciate ligament; l=knee|Anterior cruciate ligament,knee|Posterior cruciate ligament; el=6; az=14
+- The crossed ropes|Inside, two ligaments cross like an X. The **anterior cruciate** stops the tibia sliding forward. The **posterior cruciate** stops it sliding back. They are named for where they attach on the **tibia**.
+V h=knee|Tibial (medial) collateral ligament,knee|Fibular (lateral) collateral ligament; l=knee|Tibial (medial) collateral ligament>Medial collateral,knee|Fibular (lateral) collateral ligament>Lateral collateral
+- The side straps|The **collateral** ligaments stop the knee opening sideways. The medial one is broad and stuck to the medial meniscus, so they are often injured together.
++ The footballer's knee|A studded boot sticks in the turf, the body twists, and there is a pop. The knee swells within hours. That story means a torn **anterior cruciate** until proved otherwise. The classic triad adds the medial collateral ligament and a meniscus.
+V h=-; l=-; d=0; s=space:knee,-knee|Patella,-knee|Quadriceps tendon,-knee|Patellar ligament; el=8; az=20
+! Tap the ligament that stops the tibia sliding forward|knee|Anterior cruciate ligament|The **anterior cruciate ligament**, or ACL.
+? What deepens the flat surface of the tibia?|*The menisci|The patella|The cruciate ligaments|The fibula|!The **menisci** act as shock absorbers and wedges.
+? Which joint is more stable, and why?|*Hip, because the socket is deep|Shoulder, because the cuff is strong|Hip, because it moves more|Knee, because its bones lock|!A deep cup gives the hip stability.

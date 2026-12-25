@@ -1,0 +1,79 @@
+@course Nerves|The body's wiring, and how to find a fault from the symptoms
+@lesson The cable|6
+V s=space:neuron; az=14; el=4; z=1.04; l=neuron|Cell body (soma),neuron|Dendrites,neuron|Axon,neuron|Axon terminals
+- One cell, one metre long|A **neuron** is a cell built to send a message. Its body is microscopic, but its wire, the **axon**, can run from your lower back to your big toe. If the cell body were a football, that axon would be a hosepipe about two kilometres long.
+V h=neuron|Dendrites; l=neuron|Dendrites; d=.4
+- Ears|**Dendrites** are branches that listen. One neuron may collect messages from ten thousand others, add them up, and decide whether to fire.
+V h=neuron|Myelin sheath,neuron|Node of Ranvier; l=neuron|Myelin sheath,neuron|Node of Ranvier; fx=flow:neuron
+- Insulation|The axon is wrapped in **myelin**, a fatty white coat. The signal cannot leak out, so it **jumps** from gap to gap. A bare nerve carries at walking pace. A wrapped one can reach 120 metres a second.
+~ An electrical cable|x-cable|Copper inside, plastic outside, a switch at one end and a plug at the other. Strip the plastic and the current leaks, the light flickers and the cable fails.|Copper wire>Axon>neuron|Axon;Plastic insulation>Myelin sheath>neuron|Myelin sheath;Switch box>Cell body, which decides>neuron|Cell body (soma);Plug>Axon terminals>neuron|Axon terminals|az=20;el=6
+V h=-; l=-; d=0; fx=flow:neuron
+- All or nothing|A neuron never whispers or shouts. It fires or it does not, like a light switch. A stronger touch does not make a bigger signal. It makes **more signals per second**.
++ Stripped wires|In **multiple sclerosis** the immune system attacks myelin in the brain and cord. Signals slow or stop, so vision blurs, legs tingle, words slip. Symptoms come and go as patches are damaged and partly repaired.
+V fx=-
+! Tap the insulation that speeds the signal|neuron|Myelin sheath|**Myelin** is made by Schwann cells in nerves and by oligodendrocytes in the brain.
+? How does a nerve signal a stronger stimulus?|*It fires more often|It fires a bigger impulse|It fires more slowly|It swells|!Impulses are **all or nothing**. Strength is coded by frequency.
+> Follow the message through a neuron|Dendrites>Cell body>Axon hillock>Axon>Axon terminals|Listen, decide, fire, carry, release.
+
+@lesson The gap|5
+V s=space:synapse; az=10; el=12; z=1.06; l=synapse|Presynaptic terminal,synapse|Postsynaptic membrane
+- They never touch|Where one neuron meets the next there is a gap, the **synapse**, about 20 millionths of a millimetre wide. Electricity cannot cross it. So the message changes form: from spark to chemical.
+V h=synapse|Synaptic vesicles; l=synapse|Synaptic vesicles; d=.4
+- Parcels by the door|The end of the axon is packed with tiny bags, **vesicles**, full of a chemical messenger, the **neurotransmitter**. When the spark arrives, calcium rushes in and the bags burst open at the edge.
+V h=synapse|Neurotransmitter,synapse|Receptors; l=synapse|Neurotransmitter,synapse|Receptors; fx=flow:synapse
+- Key and lock|The messengers drift across and fit into **receptors**, like keys in locks. Some keys excite the next cell. Others calm it. Then they are cleared away, so the lock is ready for the next message.
+- Where medicines work|Most drugs that change how we feel or move work **here**. Some copy the key, some jam the lock, some stop the cleaning crew so the message lasts longer. Many antidepressants do that with serotonin.
++ Nerve gas and pesticides|At the junction with muscle the key is **acetylcholine**. Some farm pesticides block the enzyme that clears it, so muscles twitch, eyes water, and breathing fails. It is a real danger wherever sprays are handled without protection. The antidote, atropine, jams the locks.
+V fx=-; h=-; l=-; d=0
+> Put the steps in order|Spark arrives>Calcium enters>Vesicles release messenger>Messenger crosses the gap>Receptor opens|Electrical, chemical, electrical again.
+! Tap the locks that the messenger fits into|synapse|Receptors|**Receptors** sit on the receiving side.
+? What carries the message across a synapse?|*A chemical|An electric spark|A small muscle|Blood|!A **neurotransmitter**.
+
+@lesson The spinal cord|6
+V s=Spinal cord,Cauda equina,@brainview; g=@spine,@skullall; az=74; el=4; f=Cerebellum,Sacrum; l=Spinal cord,Cauda equina; z=1.05
+- A motorway as thick as a finger|The [[Spinal cord]] runs in the tunnel of the spine from the brain to about **L1 to L2**. Commands leave at the front and sensation comes in at the back. Thirty-one pairs of nerves leave it like exits.
+V s=space:cord,-cord|Cervical vertebrae,-cord|Thoracic vertebrae,-cord|Lumbar vertebrae; g=cord|Cervical vertebrae,cord|Thoracic vertebrae,cord|Lumbar vertebrae; f=space:cord; l=cord|Cervical cord,cord|Thoracic cord,cord|Lumbar cord,cord|Sacral cord; az=66
+- Four stretches|**Cervical** for the arms, **thoracic** for the trunk, **lumbar** for the legs, **sacral** for bladder, bowel and sex. The higher the injury, the more is lost.
+" Landmarks on the skin|Each nerve root feels one stripe of skin, a **dermatome**. C6 is the thumb, T4 the nipple, T10 the navel, L1 the groin, S1 the little toe. Test the stripes and you find the level.
+V! s=Spinal cord,Cauda equina; g=@spine,Hip bone; f=L1 vertebra,Sacrum; az=40; el=4; h=Cauda equina; l=Cauda equina,Spinal cord; d=.3
+- The horse's tail|The cord stops growing before the spine does. So the lower roots must hang down inside the tunnel to reach their exits. They look like a horse's tail: [[Cauda equina]].
+- Reflex: no need to ask|Touch a hot pan and your hand is back before you feel pain. The signal goes into the cord and straight out again to the muscle. The brain is only told afterwards. That short circuit is a **reflex arc**.
++ Never miss this|Back pain with numbness where you would sit on a saddle, plus trouble passing urine, means pressure on the [[Cauda equina]]. It needs surgery within a day or two, or the loss is permanent.
+V h=-; l=-; d=0; f=@brainview,Sacrum; az=74
+? In an adult the spinal cord ends at about|*L1 to L2|T4|S2|the coccyx|!Below that is only the cauda equina.
+? Numbness at the level of the navel suggests which root?|*T10|T4|L1|C6|!**T10** for belly but-**ten**.
+> The path of a reflex|Sensor>Sensory nerve>Spinal cord>Motor nerve>Muscle|In, across, out.
+
+@lesson The nerves of the arm|8
+V s=Spinal cord,Brachial plexus:L,Median nerve:L,Ulnar nerve:L,Radial nerve:L,Musculocutaneous nerve:L,Axillary nerve:L; g=sys:skeletal; f=Brachial plexus:L,Radius:L,Capitate:L; az=14; el=4; l=Brachial plexus:L; z=1.04
+- A junction in the neck|Five roots, **C5 to T1**, leave the neck, mix behind the collarbone in the [[Brachial plexus]], and come out as five named nerves. Mixing is a safety feature: each muscle gets wires from more than one level.
+V h=Radial nerve:L; l=Radial nerve:L; d=.4; az=160
+- Radial: the straightener|The [[Radial nerve]] spirals round the back of the humerus and supplies every muscle that **extends** elbow, wrist and fingers. Break the shaft of the humerus, or sleep with your arm over a chair, and you get **wrist drop**.
+V h=Median nerve:L; l=Median nerve:L; az=10
+- Median: the grip|The [[Median nerve]] runs down the middle, through the carpal tunnel, to the thumb pad. Lose it at the elbow and the index finger will not bend when you try to make a fist: the **hand of benediction**.
+V h=Ulnar nerve:L; l=Ulnar nerve:L; az=-24
+- Ulnar: the fine finger work|The [[Ulnar nerve]] slips behind the inner elbow. Knock it and you have hit your **funny bone**. It drives most of the small muscles of the hand. Lose it and the ring and little fingers curl: the **claw hand**.
+V h=Axillary nerve:L,Musculocutaneous nerve:L; l=Axillary nerve:L,Musculocutaneous nerve:L; az=14; f=Brachial plexus:L,Humerus:L
+- The two short ones|The [[Axillary nerve]] curls round the neck of the humerus to deltoid. The [[Musculocutaneous nerve]] supplies the front of the arm.
+" DR CUMA|**D**rop: **R**adial. **C**law: **U**lnar. **M**edian: **A**pe hand, with a flat thumb that cannot oppose.
+V h=-; l=-; d=0; f=Brachial plexus:L,Radius:L,Capitate:L
+! Tap the nerve you hit when you knock your funny bone|Ulnar nerve|The [[Ulnar nerve]], behind the medial epicondyle.
+= Match the nerve to the sign|Radial=Wrist drop;Ulnar=Claw hand;Median=Cannot oppose the thumb;Axillary=Cannot lift the arm sideways|The hand tells you which wire is cut.
+? A patient wakes after heavy drinking, having slept with an arm over a chair. He cannot lift his wrist. Which nerve?|*Radial|Median|Ulnar|Musculocutaneous|!It is called **Saturday night palsy** and usually recovers.
+? Which roots form the brachial plexus?|*C5 to T1|C1 to C4|T1 to T5|L2 to S3|!Five roots.
+
+@lesson The nerves of the leg|6
+V s=Spinal cord,Cauda equina,Femoral nerve:L,Obturator nerve:L,Sciatic nerve:L,Tibial nerve:L,Common fibular nerve:L; g=sys:skeletal; f=L3 vertebra,Calcaneus:L; az=16; el=4; l=Femoral nerve:L,Sciatic nerve:L; z=1.03
+- Front door and back door|Nerves reach the leg by two routes. The **front door**, under the groin, is for the [[Femoral nerve]]. The **back door**, through the buttock, is for the [[Sciatic nerve]].
+V h=Femoral nerve:L,Obturator nerve:L; l=Femoral nerve:L,Obturator nerve:L; d=.4; f=L3 vertebra,Patella:L
+- The front door|The [[Femoral nerve]], from L2 to L4, straightens the knee. The [[Obturator nerve]] squeezes the thighs together.
+V h=Sciatic nerve:L; l=Sciatic nerve:L; az=170; f=Sacrum,Patella:L
+- The thickest nerve|The [[Sciatic nerve]] is as thick as your thumb. It leaves the pelvis below [[Piriformis]] and runs down the back of the thigh. Draw a cross on the buttock and inject only in the **upper outer** quarter to miss it.
+V h=Tibial nerve:L,Common fibular nerve:L; l=Tibial nerve:L,Common fibular nerve:L; f=Patella:L,Calcaneus:L; az=140
+- It splits|Above the knee it divides. The [[Tibial nerve]] goes straight down to the calf and sole. The [[Common fibular nerve]] swings round the neck of the fibula, right under the skin.
++ Foot drop|A tight cast, long squatting or a blow to the outer knee crushes the [[Common fibular nerve]]. The foot hangs and the person lifts the knee high to clear the toes, like a horse on parade. Always check that a patient in a plaster can lift the big toe.
+V h=-; l=-; d=0; az=16; f=L3 vertebra,Calcaneus:L
+" TIP and PED|**T**ibial **I**nverts and **P**lantarflexes: you can stand on **TIP**toe. **P**eroneal (fibular) **E**verts and **D**orsiflexes: on the gas **PED**al, lift off.
+! Tap the nerve at risk at the neck of the fibula|Common fibular nerve|The [[Common fibular nerve]].
+? The knee reflex tests mainly which nerve?|*Femoral|Sciatic|Obturator|Tibial|!L3 and L4, through the femoral nerve.
+? Pain shooting from the back down to the foot is called|*sciatica|neuralgia of the face|foot drop|cramp|!Usually a disc pressing on L5 or S1.

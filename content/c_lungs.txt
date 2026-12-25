@@ -1,0 +1,58 @@
+@course Breathing|From nostril to blood in under a second
+@lesson The upside-down tree|6
+V s=Trachea,Main bronchus,Upper lobe bronchi,Middle lobe bronchi,Lower lobe bronchi,@larynxc; g=sys:skeletal; az=14; el=4; f=Thyroid cartilage,Lower lobe bronchi; z=1.08; fx=flow:air
+- Where the air goes|Air enters through the nose, where it is warmed, wetted and filtered. It passes the throat and voice box, then runs down a pipe that divides about **23 times** before it reaches the blood.
+~ A tree, turned upside down|x-tree|Turn a tree on its head. The trunk is the windpipe, the big branches are the bronchi, the twigs are bronchioles, and the leaves are the tiny sacs where the work is done.|Trunk>Trachea;Big branches>Main bronchi>Main bronchus;Twigs>Smaller bronchi and bronchioles>Upper lobe bronchi+Lower lobe bronchi;Leaves>Alveoli>Upper lobe of lung+Lower lobe of lung|az=10;el=4
+V fx=-; h=Trachea; l=Trachea,Main bronchus:L,Main bronchus:R; d=.5; f=Trachea,Main bronchus
+- The vacuum-cleaner hose|The [[Trachea]] is held open by C-shaped rings of cartilage, like the coils in a vacuum hose. The gap in the C faces backwards, so the food pipe behind can bulge when you swallow.
+V h=Main bronchus:R; l=Main bronchus:R>Wider and steeper
++ The peanut|A toddler laughs with a peanut in his mouth, coughs, then wheezes on one side. It is usually the **right** lung. The right [[Main bronchus]] is wider, shorter and steeper, so things fall straight in. If someone cannot cough or speak, give back blows, then abdominal thrusts. For a baby under one, use chest thrusts instead.
+V! s=@larynxview; az=30; el=6; l=Epiglottis,Thyroid cartilage,Cricoid cartilage,Trachea,Hyoid bone
+- The traffic police|Food and air share the throat. As you swallow, the larynx rises and the [[Epiglottis]] folds down like a lid on the airway. Talk with your mouth full and the lid is late: you choke.
+V! s=Trachea,Main bronchus,Upper lobe bronchi,Middle lobe bronchi,Lower lobe bronchi,@larynxc; g=sys:skeletal; az=14; el=4; f=Thyroid cartilage,Lower lobe bronchi
+! Tap the windpipe|Trachea|About 11 cm long and as wide as your finger.
+> Follow a breath inwards|Nose>Pharynx>Larynx>Trachea>Bronchus>Bronchiole>Alveolus|From the trunk to the leaves.
+? An inhaled coin is most likely to lodge in the|*right main bronchus|left main bronchus|trachea wall|epiglottis|!Wider, shorter, steeper.
+
+@lesson Lobes and lungs|5
+V s=@lungview; g=sys:skeletal; az=14; el=4; f=Upper lobe of lung,Lower lobe of lung; l=Upper lobe of lung:L,Lower lobe of lung:L,Upper lobe of lung:R,Middle lobe of lung,Lower lobe of lung:R
+- Three on the right, two on the left|The right lung has **three** lobes, the left has **two**. The left gives up space for the heart. Deep cuts called **fissures** separate the lobes, so a surgeon can remove one and leave the rest.
+V az=180; l=Lower lobe of lung:L,Lower lobe of lung:R
+- Turn it round|From behind, almost everything you see is **lower lobe**. From the front, almost everything is upper and middle. That is why a doctor who listens only to your front has missed half your lungs.
+V az=14; s=@lungview,Ventricles,Left atrium,Right atrium; l=-; f=Upper lobe of lung,Lower lobe of lung
+- Cling film|Each lung is wrapped in two layers of **pleura**, thin as cling film, with a smear of fluid between. Two wet sheets of glass slide easily but are hard to pull apart. In the same way the lung slides on the chest wall yet follows it as it moves.
++ Collapsed lung|If air gets between the layers, the seal breaks and the lung springs shut like a balloon: a **pneumothorax**. If air keeps entering and cannot leave, it crushes the heart. The rescue is a needle in the chest **before** the X-ray.
+V l=-; s=@lungview
+! Tap the lobe found only in the right lung|Middle lobe of lung|The [[Middle lobe of lung]]. The left has a small tongue called the **lingula** instead.
+? To hear the lower lobes best, listen to the|*back|front|neck|breastbone|!They lie behind.
+? What holds the lung against the chest wall?|*Fluid between two layers of pleura|Ligaments|Bronchi|Muscle in the lung|!Surface tension between the wet layers.
+
+@lesson The bellows|6
+V s=@lungview,Diaphragm; g=sys:skeletal; fx=breathe; az=18; el=4; f=Upper lobe of lung,Diaphragm; l=Diaphragm
+- Lungs have no muscle|A lung cannot breathe by itself. It is a sponge that follows the walls around it. The [[Diaphragm]] and the muscles between the ribs do all the work.
+~ Balloons in a bottle|x-bottle|Cut the bottom off a bottle, stretch a rubber sheet across, and hang two balloons inside. Pull the sheet down and the balloons fill, though nobody is blowing. You made the space bigger, so air rushed in.|Bottle>Rib cage>@ribs;Y-shaped straw>Trachea and bronchi>Trachea+Main bronchus;Balloons>Lungs>Upper lobe of lung+Lower lobe of lung;Rubber sheet>Diaphragm|fx=bottle;az=10;el=4
+V fx=breathe; l=Diaphragm; h=Diaphragm; d=.3
+- In is work, out is rest|Breathing **in**: the diaphragm flattens, the ribs lift, pressure drops, air enters. Breathing **out** at rest needs no effort: the stretched lungs spring back like a released elastic band.
+V! s=Phrenic nerve,Diaphragm,Spinal cord; g=sys:skeletal,@lungview; h=Phrenic nerve; l=Phrenic nerve:L,Diaphragm; az=16; el=4; f=C4 vertebra,Diaphragm; d=.3
+" C3, 4, 5 keep the diaphragm alive|The [[Phrenic nerve]] starts high in the neck at C3, C4 and C5, because the diaphragm forms there in the embryo and moves down. Break your neck **below** C5 and you can still breathe. **Above** C3, you cannot without a machine.
++ Working too hard|In an asthma attack or pneumonia the neck and belly muscles join in, and the skin sucks in between the ribs. In a child, fast breathing with the chest pulling in is a danger sign: get to a clinic now.
+V! s=@lungview,Diaphragm; g=sys:skeletal; fx=breathe; az=18; el=4; f=Upper lobe of lung,Diaphragm
+? What happens to the diaphragm when you breathe in?|*It contracts and flattens|It relaxes and domes|It moves up|It does not move|!Flattening makes the chest taller.
+? Quiet breathing out is|*passive|driven by the diaphragm|driven by the abdominals|driven by the external intercostals|!Elastic recoil does it for free.
+! Tap the main muscle of breathing|Diaphragm|It does about 70 per cent of the work at rest.
+
+@lesson The grape bunch|6
+V s=space:alveoli; az=14; el=6; z=1.06
+- The end of the line|At the tip of each twig is a cluster of tiny sacs, the **alveoli**. You have about **480 million**. Spread flat they would cover roughly half a tennis court, all folded inside your chest.
+~ Grapes in a net bag|x-grapes|Each bunch of grapes hangs from a stalk and is wrapped in a net. The grapes are air sacs, the stalk is a bronchiole, and the net is a mesh of capillaries so fine that every sac is almost bathed in blood.|Grapes>Alveoli>alveoli|Alveolar wall;Stem>Bronchiole>alveoli|Terminal bronchiole;Net bag>Capillary net>alveoli|Capillary net|az=14;el=6
+V l=alveoli|Alveolar wall,alveoli|Capillary net,alveoli|Pulmonary arteriole,alveoli|Pulmonary venule,alveoli|Terminal bronchiole
+- Blue in, red out|Blood arrives dark through the **pulmonary arteriole** and leaves bright through the **venule**. Between them it spends less than a second in the net, and that is enough.
+V l=-; fx=flow:gas
+- The swap|Two walls, together about **a hundred times thinner than a sheet of paper**, separate air from blood. Oxygen drifts from where there is a lot to where there is little. Carbon dioxide drifts the other way. Nothing pumps them: it is **diffusion**.
+- Washing-up liquid|Tiny wet bubbles want to collapse. Alveoli make their own detergent, **surfactant**, to stop them. Babies born very early do not have enough, so each breath is as hard as the first puff into a new balloon. Doctors can now give it to them.
++ When walls break|Cigarette smoke eats the walls between sacs. Many small grapes become a few big, floppy bags: **emphysema**. Less surface, less oxygen, breathless at rest. The lost walls never grow back, but stopping smoking slows the damage at any age.
+V fx=-
+? Oxygen moves into the blood by|*diffusion|active pumping|filtration|osmosis|!From high to low concentration, across a very thin wall.
+? What does surfactant do?|*Stops alveoli collapsing|Kills bacteria|Carries oxygen|Opens the bronchi|!It lowers surface tension, like washing-up liquid.
+! Tap the vessel that brings oxygen-poor blood|alveoli|Pulmonary arteriole|Arterioles bring blood from the heart. Here it is blue.
+? In emphysema, gas exchange falls because|*surface area is lost|there are too many alveoli|the trachea narrows|blood stops flowing|!Fewer walls means less surface.

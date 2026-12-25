@@ -1,0 +1,66 @@
+@course Eye, ear and skin|How light, sound and touch become signals
+@lesson The camera|7
+V s=space:eye; az=-62; el=10; z=1.04; l=eye|Cornea,eye|Sclera,eye|Optic nerve
+- A ball of jelly that sees|Your eye is a globe about 24 mm across, filled with clear jelly. It bends light to a point and turns it into electricity. Around a third of the cortex helps to process what it sends.
+~ A camera, cut open|x-camera|Glass at the front, an opening that widens in the dark, a lens to focus, a sensor at the back, and a cable out. Whoever designed the camera had seen an eye.|Front glass>Cornea>eye|Cornea;Aperture>Iris>eye|Iris;Focusing lens>Lens>eye|Lens;Image sensor>Retina>eye|Retina;Data cable>Optic nerve>eye|Optic nerve;Camera body>Sclera>eye|Sclera|az=14;el=12
+V s=eye|Iris,eye|Lens,eye|Cornea,eye|Ciliary body,eye|Zonular fibres,eye|Retina,eye|Optic nerve,eye|Macula,eye|Optic disc; g=eye|Sclera; f=eye|Sclera; az=-70; l=eye|Cornea,eye|Iris,eye|Lens,eye|Retina; s=eye|Iris,eye|Lens,eye|Cornea,eye|Ciliary body,eye|Optic nerve; z=1.2
+- The front does most of the work|The **cornea** does about two thirds of the focusing. The **iris** is the coloured ring that sets the size of the pupil. The **lens** behind it does the fine focus.
+V fx=focus; h=eye|Lens,eye|Ciliary muscle; l=eye|Lens,eye|Ciliary body; d=.3
+- Round for reading|To look at a book, a ring of muscle squeezes, the lens goes slack, and it springs into a **rounder** shape. After about 45 the lens stiffens, and arms are suddenly too short to read with.
+V fx=-; s=eye|Retina,eye|Macula,eye|Fovea,eye|Optic disc,eye|Optic nerve,eye|Central retinal artery,eye|Central retinal vein; g=eye|Sclera; h=eye|Macula,eye|Optic disc; l=eye|Macula,eye|Optic disc>Blind spot; az=6; el=4; f=eye|Retina; z=1.25
+- Rods, cones and a blind spot|The **retina** has about 120 million **rods** for dim light and 6 million **cones** for colour. Cones crowd in the **macula**, which you are using to read this. Where the nerve leaves there are no cells at all: a **blind spot** your brain quietly fills in.
++ The thief of sight|Clear fluid drains from the front of the eye. If the drain clogs, pressure crushes the optic nerve from the edges inward: **glaucoma**. There is no pain, and the brain hides the loss until late. It is commoner and starts earlier in people of African descent, so an eye check from about 40, or earlier if it runs in your family, can save your sight.
+V! s=space:eye; az=-62; el=10
+! Tap the coloured ring|eye|Iris|The **iris**, named after the Greek goddess of the rainbow.
+> Follow the light|Cornea>Pupil>Lens>Vitreous jelly>Retina>Optic nerve|Bend, admit, focus, cross, sense, send.
+? Which cells give you colour vision?|*Cones|Rods|Muscle cells|Pigment cells|!**C**ones for **c**olour.
+? Which structure does most of the focusing?|*Cornea|Lens|Iris|Vitreous|!The cornea, because light meets it straight from air.
+
+@lesson Six ropes on a ball|5
+V s=@eyemus,eye|Sclera,eye|Optic nerve,eye|Iris; s=eye|Superior rectus,eye|Inferior rectus,eye|Medial rectus,eye|Lateral rectus,eye|Superior oblique,eye|Inferior oblique,eye|Sclera,eye|Optic nerve,eye|Iris,eye|Cornea; az=-50; el=26; f=eye|Sclera,eye|Lateral rectus; l=eye|Superior rectus,eye|Lateral rectus,eye|Superior oblique,eye|Inferior oblique
+- A puppet with six strings|Six thin muscles steer each eye. Four **recti** pull it up, down, in and out. Two **obliques** wrap round and tilt it. Both eyes must land on the same spot, or you see double.
+V h=eye|Lateral rectus; l=eye|Lateral rectus; d=.4
+- Look out|**Lateral rectus** turns the eye outwards. Its nerve is number **six**, the abducent.
+V h=eye|Superior oblique; l=eye|Superior oblique; az=20; el=50
+- Through a pulley|**Superior oblique** runs through a tiny loop at the inner corner, then turns back like a rope over a pulley. Its nerve is number **four**, the trochlear. _Trochlea_ is Latin for pulley.
+" LR6 SO4, all the rest 3|**L**ateral **R**ectus by nerve **6**. **S**uperior **O**blique by nerve **4**. All the others by nerve **3**. It looks like a chemical formula, and you will never forget it.
++ A blown pupil|If nerve three fails, the eye turns **down and out**, the lid droops, and the pupil may be wide. After a head injury, one wide pupil that does not react means the brain is being squeezed. Minutes count.
+V h=-; l=-; d=0; az=-50; el=26
+! Tap the muscle supplied by the sixth cranial nerve|eye|Lateral rectus|LR6.
+? An eye cannot look outwards. Which nerve?|*Abducent (VI)|Trochlear (IV)|Oculomotor (III)|Optic (II)|!It **abducts** the eye.
+= Match nerve to muscle|VI=Lateral rectus;IV=Superior oblique;III=Medial rectus;VII=Closes the eyelids|Seven shuts the shop.
+
+@lesson The ear|7
+V s=@earview; g=@skull; az=32; el=8; f=Ear canal:L,Cochlea:L,Semicircular canals:L; l=Ear canal:L,Eardrum (tympanic membrane):L,Cochlea:L; z=1.2
+- Three rooms|The **outer** ear collects sound. The **middle** ear makes it stronger. The **inner** ear turns it into signals. The two inner rooms would fit on a coin, and they are buried in the densest bone in the body.
+V h=Eardrum (tympanic membrane):L,Malleus:L,Incus:L,Stapes:L; l=Malleus:L,Incus:L,Stapes:L,Eardrum (tympanic membrane):L; f=Malleus:L,Stapes:L,Eardrum (tympanic membrane):L; d=.4; g=-; z=1.4
+- Hammer, anvil, stirrup|Sound shakes the **eardrum**. Three tiny bones pass it on: [[Malleus]], [[Incus]], [[Stapes]]. They work as levers and squeeze the force of a large drum onto a tiny window, making it about **twenty times** stronger. Without them most sound would bounce off the fluid inside.
+V h=Cochlea:L; l=Cochlea:L,Cochlear nerve:L; f=Cochlea:L,Vestibule:L; az=16
+- A piano rolled into a snail|The [[Cochlea]] is a coiled tube of fluid with a ribbon running through it. High notes shake the ribbon near the base, low notes near the tip, like the keys of a piano rolled up. Hair cells on the ribbon turn the shake into nerve signals.
+V h=Semicircular canals:L; l=Semicircular canals:L; f=Semicircular canals:L,Vestibule:L; az=40
+- Three spirit levels|The [[Semicircular canals]] sit at right angles, one for each direction you can turn. Fluid lags behind like tea in a cup that you spin. Stop suddenly and the fluid goes on moving, so the room spins.
+V h=Eustachian tube:L; l=Eustachian tube:L; f=Eustachian tube:L,Eardrum (tympanic membrane):L; az=30; g=@skull
+- Pop|The [[Eustachian tube]] links the middle ear to the throat and keeps pressure even. Swallow on a plane and it opens with a pop. In children it is short and flat, so throat germs climb in: hence all those ear infections.
++ Noise takes hair cells for good|Hair cells do not grow back. If you must shout to be heard at arm's length, the noise is harming you. Ringing after a concert is an injury, not a souvenir. Turn it down, take breaks, wear plugs.
+V! s=@earview; g=@skull; az=32; el=8; f=Ear canal:L,Cochlea:L,Semicircular canals:L; z=1.2
+! Tap the snail-shaped organ of hearing|Cochlea|_Cochlea_ is Latin for snail.
+> Follow the sound|Eardrum>Malleus>Incus>Stapes>Cochlea>Cochlear nerve|Drum, hammer, anvil, stirrup, snail, wire.
+? Which is the smallest bone in the body?|*Stapes|Malleus|Incus|Pisiform|!About 3 mm, the size of a grain of rice.
+? The semicircular canals detect|*turning of the head|sound|light|air pressure|!Three loops for three directions.
+
+@lesson The skin|6
+V s=space:skinblock; az=18; el=12; z=1.04; l=skinblock|Epidermis,skinblock|Dermis,skinblock|Hypodermis (fat)
+- Your largest organ|Skin weighs about four kilograms and covers nearly two square metres. It keeps water in and germs out, controls temperature, feels, and makes vitamin D. It repairs itself while you sleep.
+V h=skinblock|Epidermis; l=skinblock|Epidermis; d=.4
+- Roof tiles|The **epidermis** has no blood vessels. Cells are born at the bottom, pushed up, fill with tough **keratin**, die, and flake off after about a month. You shed millions of them every day. Cells at the base make **melanin**, the pigment that shields you from the sun.
+V h=skinblock|Dermis,skinblock|Capillary loops,skinblock|Meissner's corpuscle (light touch),skinblock|Pacinian corpuscle (deep pressure); l=skinblock|Dermis,skinblock|Meissner's corpuscle (light touch),skinblock|Pacinian corpuscle (deep pressure)
+- The working floor|The **dermis** is a mat of collagen holding vessels, nerves, glands and hair. **Meissner's corpuscles** near the top feel a feather. **Pacinian corpuscles** deep down feel vibration.
+V h=skinblock|Sweat gland,skinblock|Sebaceous gland,skinblock|Arrector pili muscle; l=skinblock|Sweat gland,skinblock|Sebaceous gland,skinblock|Arrector pili muscle
+- Cooler, oil and goosebumps|**Sweat glands** cool you as water evaporates. **Sebaceous glands** oil the hair, and block to form spots. A tiny muscle pulls each hair upright when you are cold: a **goosebump**, left over from furry ancestors.
+V h=skinblock|Hypodermis (fat); l=skinblock|Hypodermis (fat)
+- The padded floor|Below is the **hypodermis**, a layer of fat that insulates and cushions. Insulin is injected here. Vaccines usually go deeper, into muscle.
++ How deep is the burn?|**Superficial**: red and sore, like sunburn. **Partial**: into the dermis, blistered and very painful. **Full thickness**: white or charred and **painless**, because the nerves are gone. No pain is a bad sign. Cool any burn under running water for 20 minutes. No butter, no toothpaste, no ice.
+V h=-; l=-; d=0
+! Tap the layer with no blood vessels|skinblock|Epidermis|The **epidermis** is fed from below. A shallow scrape that does not bleed has stayed inside it.
+? A burn is white and does not hurt. How deep is it?|*Full thickness|Superficial|Superficial partial|It is not a burn|!Nerve endings are destroyed.
+? What makes goosebumps?|*Arrector pili muscles|Sweat glands|Blood vessels|Sebaceous glands|!They pull each hair upright.

@@ -1,0 +1,99 @@
+@course Blood vessels|Motorways, side streets and one-way valves: how blood gets anywhere in a minute
+@lesson Hose, drainpipe, leaky pipe|6
+V s=space:vessel; az=6; el=14; z=1.06; l=vessel|Capillary
+- One road network, three kinds of road|Your vessels, laid end to end, would stretch many thousands of kilometres. **Arteries** are motorways, fast and high-pressure. **Capillaries** are footpaths to every front door. **Veins** are the slow, wide roads home.
+V h=vessel|Tunica intima,vessel|Tunica media,vessel|Tunica externa; l=vessel|Tunica intima,vessel|Tunica media,vessel|Tunica externa
+- Three coats|Larger vessels wear three coats. **Tunica intima** is the smooth lining. **Tunica media** is muscle and elastic. **Tunica externa** is the tough outer sleeve.
+V h=vessel|Tunica media; l=vessel|Tunica media; d=.6
+- Look at the muscle|The artery's **media** is thick, because it must take the hammer of every heartbeat and spring back. The vein's is thin. Cut both and the artery stays round while the vein collapses flat.
+V h=vessel|Vein valve; l=vessel|Vein valve
+- Doors in the slow road|Blood in leg veins must climb against gravity at low pressure. **Valves** stop it falling back, like the pawl on a ratchet. When they fail, the vein bulges and twists: a **varicose vein**.
+V h=vessel|Capillary,vessel|Red blood cells; l=vessel|Capillary,vessel|Red blood cells
+- One cell thick|A **capillary** wall is a single layer of cells, and red cells squeeze through in single file. This is the only place where the blood actually trades with your tissues. Everything else is transport.
+V h=-; l=-; d=0
+? Why is the wall of an artery thicker than that of a vein?|*It carries blood at high pressure|It stores more blood|It has valves|It exchanges gases|!More pressure needs more muscle and elastic.
+? Where does exchange with the tissues happen?|*Capillaries|Arteries|Veins|Lymph nodes|!Only a wall one cell thick is thin enough.
+! Tap the muscular middle coat|vessel|Tunica media|**Media** means middle.
+= Match the vessel to its feature|Artery=Thick elastic wall;Vein=Valves;Capillary=One cell thick|Motorway, slow road, footpath.
+
+@lesson The aorta and its branches|7
+V s=Ascending aorta,Arch of aorta,Descending aorta,Abdominal aorta,Common iliac artery,Ventricles; g=sys:skeletal; az=16; el=4; f=Arch of aorta,Common iliac artery; z=1.08
+- The trunk of the tree|Every drop of oxygen-rich blood starts in the **aorta**, a hose as wide as your thumb. It climbs out of the heart, arches backwards like a walking stick, and runs down in front of the spine.
+V s=Ascending aorta,Arch of aorta,Descending aorta,@archb,Ventricles; f=Arch of aorta,Common carotid artery; l=Brachiocephalic artery,Common carotid artery:L,Subclavian artery:L; h=@archb; d=.4; z=1.2
+" ABC'S|From the **A**orta: **B**rachiocephalic trunk, left **C**ommon carotid, left **S**ubclavian. The brachiocephalic is on the right only, and splits into the right carotid and right subclavian.
+V s=Descending aorta,Abdominal aorta,@gutart,Renal artery,Common iliac artery; h=@gutart; l=Coeliac trunk,Superior mesenteric artery,Inferior mesenteric artery; f=Coeliac trunk,Common iliac artery,Renal artery; az=30; d=.4
+- Three single branches at the front|The gut is fed by three unpaired arteries. The [[Coeliac trunk]] at T12 feeds stomach, liver and spleen. The [[Superior mesenteric artery]] at L1 feeds the small intestine and half the colon. The [[Inferior mesenteric artery]] at L3 feeds the rest.
+V h=Renal artery; l=Renal artery:L,Renal artery:R; s=Abdominal aorta,Renal artery,Kidney,Common iliac artery,@gutart
+- Pairs at the sides|Paired organs get paired arteries. The two **renal arteries** leave at L1 to L2 and carry a fifth of the heart's whole output to a pair of organs that weigh about 300 grams.
+V h=Common iliac artery; l=Common iliac artery:L; s=Abdominal aorta,Common iliac artery,External iliac artery,Internal iliac artery,Femoral artery; f=Abdominal aorta,Femoral artery; az=8
+- The fork at L4|At the level of the fourth lumbar vertebra, just below the navel, the aorta divides into two **common iliac** arteries, one for each leg and side of the pelvis.
++ The silent balloon|A weak aorta can bulge like a worn tyre: an **aneurysm**. Most are silent until they burst, and most people do not survive that. An ultrasound scan takes minutes and finds them. Older men who have smoked are most at risk.
+V! s=Ascending aorta,Arch of aorta,Descending aorta,Abdominal aorta,@archb,@gutart,Renal artery,Common iliac artery,Ventricles; g=sys:skeletal; az=16; el=4; f=Arch of aorta,Common iliac artery
+! Tap the first branch of the abdominal aorta that feeds the stomach, liver and spleen|Coeliac trunk|The [[Coeliac trunk]] feeds the **foregut**.
+? How many brachiocephalic trunks do you have?|*One, on the right|Two|One, on the left|None|!On the left, the carotid and subclavian leave the arch separately.
+? At which level does the aorta divide?|*L4|T4|T12|S1|!L4, level with the tops of the hip bones.
+> From top to bottom|Subclavian artery>Coeliac trunk>Superior mesenteric artery>Inferior mesenteric artery>Common iliac artery|T12, L1, L3, L4.
+
+@lesson Arm arteries and pulse points|6
+V s=@armart; g=sys:skeletal; az=12; el=4; f=Subclavian artery:L,Ulnar artery:L; z=1.06; s=Subclavian artery:L,Axillary artery:L,Brachial artery:L,Radial artery:L,Ulnar artery:L,Superficial palmar arch:L,Deep palmar arch:L,Digital arteries:L
+- One road, three names|The main artery of the arm is one tube that changes its name like a street crossing districts. [[Subclavian artery]] until rib 1, [[Axillary artery]] through the armpit, [[Brachial artery]] down the arm.
+V l=Subclavian artery:L,Axillary artery:L,Brachial artery:L,Radial artery:L,Ulnar artery:L
+- The fork at the elbow|Just below the elbow it splits: [[Radial artery]] on the thumb side, [[Ulnar artery]] on the little-finger side. They join again in the palm as two **arches**, so if one is blocked, the hand still lives.
+V h=Radial artery:L; l=Radial artery:L>Pulse here; f=Radial artery:L,Scaphoid:L; d=.5
+- Find your pulse|Turn your palm up. Slide two fingers from the base of the thumb onto the wrist. The [[Radial artery]] lies just lateral to a cord-like tendon. Count the beats in 30 seconds and double it. Never use your thumb, which has its own pulse.
+V h=Brachial artery:L; l=Brachial artery:L>Blood pressure here; f=Brachial artery:L
+- Listening at the elbow|A blood pressure cuff squeezes the [[Brachial artery]] shut. As it loosens, blood spurts through and you hear taps. First tap: **systolic**. Silence: **diastolic**. 120 over 80 is a healthy reading.
+V! s=Radial artery:L,Ulnar artery:L,Superficial palmar arch:L,Deep palmar arch:L,Digital arteries:L; g=@handL,Radius:L,Ulna:L; h=Radial artery:L,Ulnar artery:L; l=Radial artery:L,Ulnar artery:L,Superficial palmar arch:L>Palmar arch; f=@handL; az=6; el=4; z=1.15
++ The Allen test|Before putting a needle in the radial artery, press both wrist arteries until the palm turns pale, then release only the ulnar. If the palm flushes pink within seconds, the arch works and it is usually safe to go ahead.
+V! s=Subclavian artery:L,Axillary artery:L,Brachial artery:L,Radial artery:L,Ulnar artery:L,Superficial palmar arch:L,Deep palmar arch:L,Digital arteries:L; g=sys:skeletal; az=12; el=4; f=Subclavian artery:L,Ulnar artery:L; z=1.06
+! Tap the artery used to take blood pressure|Brachial artery|The [[Brachial artery]], at the inner side of the elbow.
+> Follow the blood to the wrist|Subclavian artery>Axillary artery>Brachial artery>Radial artery|Under the collarbone, armpit, arm, thumb side.
+? Where does the subclavian artery become the axillary artery?|*At the outer border of rib 1|At the elbow|At the clavicle's inner end|At the armpit's lower edge|!Rib 1 is the boundary. Teres major is where axillary becomes brachial.
+
+@lesson Down the leg and back up|7
+V s=@legart,Common iliac artery; g=sys:skeletal; az=14; el=4; f=External iliac artery:L,Posterior tibial artery:L; z=1.06
+- Another street with changing names|External iliac, femoral, popliteal. The main artery of the leg changes its name at the groin and again behind the knee.
+V l=Femoral artery:L,Popliteal artery:L,Posterior tibial artery:L,Dorsalis pedis artery:L; h=Femoral artery:L,Popliteal artery:L,Posterior tibial artery:L,Dorsalis pedis artery:L
+- Four pulses|Feel the [[Femoral artery]] in the groin, the [[Popliteal artery]] deep behind a bent knee, the [[Posterior tibial artery]] behind the inner ankle, and the [[Dorsalis pedis artery]] on top of the foot. A cold, pale foot without a pulse is an emergency.
+V! s=@legvein,External iliac vein; g=sys:skeletal; l=Great saphenous vein:L,Small saphenous vein:L,Femoral vein:L; az=14; el=4; f=External iliac vein:L,Posterior tibial vein:L
+- Two sets of veins|**Deep** veins run beside the arteries. **Superficial** veins run under the skin. The [[Great saphenous vein]] climbs from the inner ankle to the groin. Surgeons borrow it to bypass blocked heart arteries.
+V s=@legvein,Soleus:L,Gastrocnemius:L; h=Soleus:L,Gastrocnemius:L; l=Soleus:L>Calf pump; d=.5; az=160
+- The calf pump|How does blood climb from foot to heart? Each step squeezes the deep veins like a hand on a tube of toothpaste. Valves make sure it moves only up. Sit still too long and the pump stops.
++ A clot on a long flight|Still legs let blood pool and clot in a deep vein: **deep vein thrombosis**. One calf is swollen, warm and sore. If a piece breaks off, it travels through the right heart and lodges in the lung: a **pulmonary embolism**, which can kill. Move your ankles, walk, drink water.
+V! s=@legart,@legvein; g=sys:skeletal; az=14; el=4; f=External iliac artery:L,Posterior tibial artery:L
+! Tap the longest vein in the body|Great saphenous vein|The [[Great saphenous vein]] passes just in front of the inner ankle bone.
+" NAVEL|Under the inguinal ligament, from the outside in: **N**erve, **A**rtery, **V**ein, **E**mpty space, **L**ymph. Find the pulse and the vein is just medial, the nerve just lateral.
+? A clot that breaks off from a leg vein lodges first in the|*lungs|brain|kidney|heart muscle|!Leg vein, vena cava, right heart, pulmonary artery. The lung is the next set of small vessels.
+? Which pulse is felt behind the medial malleolus?|*Posterior tibial|Dorsalis pedis|Popliteal|Femoral|!Behind the inner ankle.
+
+@lesson Up to the head|7
+V s=Arch of aorta,Common carotid artery:L,Internal carotid artery:L,External carotid artery:L,Facial artery:L,Superficial temporal artery:L,Maxillary artery:L,Occipital artery:L,Superior thyroid artery:L,Lingual artery:L; g=sys:skeletal; az=62; el=4; f=Common carotid artery:L,Superficial temporal artery:L; z=1.06; l=Common carotid artery:L,Internal carotid artery:L,External carotid artery:L; h=Common carotid artery:L,Internal carotid artery:L,External carotid artery:L; d=.4
+- A fork in the neck|The [[Common carotid artery]] climbs beside the windpipe with no side streets. Level with the top of the Adam's apple it forks. The **internal** road drives on into the skull to feed the brain. The **external** one turns off to serve the face and scalp.
+V l=Superior thyroid artery:L,Lingual artery:L,Facial artery:L,Maxillary artery:L,Occipital artery:L,Superficial temporal artery:L; h=External carotid artery:L,Facial artery:L,Superficial temporal artery:L,Maxillary artery:L,Occipital artery:L,Superior thyroid artery:L,Lingual artery:L
+" Some Angry Lions Find Our Picnic Most Satisfying|The external carotid has eight branches: **S**uperior thyroid, **A**scending pharyngeal, **L**ingual, **F**acial, **O**ccipital, **P**osterior auricular, **M**axillary, **S**uperficial temporal. So many supply lines are the reason a cut scalp bleeds hard and heals fast.
+V h=Common carotid artery:L,Facial artery:L,Superficial temporal artery:L; l=Common carotid artery:L>Neck pulse,Facial artery:L>Jaw pulse,Superficial temporal artery:L>Temple pulse
+- Three pulses above the collar|Press two fingers into the groove beside the Adam's apple: the **carotid**. Feel the edge of the jaw, just in front of the chewing muscle: the **facial**. Rest a finger in front of the ear: the **temporal**. Press gently, and never on both carotids at once.
+V h=Internal carotid artery/Carotid sinus:L; l=Internal carotid artery/Carotid sinus:L>Carotid sinus; f=Internal carotid artery/Carotid sinus:L,External carotid artery:L; z=1.2
+- The pressure gauge|A small bulge at the fork, the **carotid sinus**, feels the pressure of each beat. Stand up quickly and the pressure drops. The gauge tells the brain, and within a beat or two the heart speeds up. Without it you would faint every morning.
++ Rust at the fork|Blood swirls where the road divides, so fat settles there. A crumb can break off and ride straight up to the brain: a **stroke**. The narrow place can make a whoosh that a stethoscope picks up. Pills, a stent or surgery can stop the next one.
+V! s=@sinusv,Internal jugular vein,External jugular vein,Facial vein,Brachiocephalic vein,Subclavian vein,Superior vena cava; g=sys:skeletal; az=128; el=8; f=@sinusv,Internal jugular vein; z=1.06; h=@sinusv,Internal jugular vein:L; l=Superior sagittal sinus,Straight sinus,Transverse sinus:L,Sigmoid sinus:L,Internal jugular vein:L; d=.4
+- Gutters under the roof|Used blood leaves the brain through **sinuses**: channels between two layers of its tough cover, like gutters under a roof. They run along the midline, round the back and down an S-bend, then leave the skull as the [[Internal jugular vein]].
+V! s=Facial vein,External jugular vein,Internal jugular vein,Retromandibular vein,Subclavian vein,Facial artery; g=sys:skeletal; az=40; el=4; f=Facial vein,External jugular vein; z=1.1; h=Facial vein; l=Facial vein:L,External jugular vein:L; d=.4
++ Do not squeeze it|The [[Facial vein]] links with veins behind the eye. Germs from a squeezed spot near the nose can, rarely, travel inwards and clot a sinus at the base of the brain. Doctors call the patch from the bridge of the nose to the corners of the mouth the **danger triangle**.
+V! s=Arch of aorta,Common carotid artery:L,Internal carotid artery:L,External carotid artery:L,Facial artery:L,Superficial temporal artery:L,Maxillary artery:L,Occipital artery:L,Superior thyroid artery:L,Lingual artery:L; g=sys:skeletal; az=70; el=4; f=Common carotid artery:L,Superficial temporal artery:L; z=1.06
+! Tap the artery whose pulse you can feel in front of the ear|Superficial temporal artery|The [[Superficial temporal artery]] climbs over the temple to the scalp.
+? Which artery feeds the brain?|*Internal carotid|External carotid|Facial|Superior thyroid|!**Internal** goes inside the skull. Two vertebral arteries help from behind.
+> Follow the blood out of the brain|Superior sagittal sinus>Transverse sinus>Sigmoid sinus>Internal jugular vein|Along the top, round the back, down the S-bend and out.
+= Match the pulse to the place|Carotid=Beside the Adam's apple;Facial=Edge of the jaw;Temporal=In front of the ear;Radial=Thumb side of the wrist|Four pulses you can find in a minute.
+
+@lesson The portal detour|5
+V s=Hepatic portal vein,Splenic vein,Superior mesenteric vein,Inferior mesenteric vein,Liver,Stomach,Jejunum,Ileum,Spleen; g=sys:skeletal; h=Hepatic portal vein,Splenic vein,Superior mesenteric vein,Inferior mesenteric vein; f=Liver,Ileum; az=10; el=4; d=.4
+- Customs control|Blood from most organs goes straight home. Blood from the **gut** takes a detour. It is full of whatever you just ate, so it must first pass through customs: the [[Liver]].
+V s=Hepatic portal vein,Splenic vein,Superior mesenteric vein,Inferior mesenteric vein,Pancreas; g=sys:skeletal,Liver; l=Hepatic portal vein,Splenic vein,Superior mesenteric vein; f=Splenic vein,Hepatic portal vein,Superior mesenteric vein; h=-; d=0
+- Two rivers meet|Behind the neck of the [[Pancreas]], the [[Splenic vein]] meets the [[Superior mesenteric vein]]. Together they form the [[Hepatic portal vein]].
+- Capillaries twice|Normally blood goes artery, capillary, vein. Portal blood passes **two** capillary beds: one in the gut to pick up food, one in the liver to be checked. The liver stores sugar, breaks down alcohol and drugs, and then lets the blood go to the heart.
++ When customs is blocked|A scarred liver, **cirrhosis**, dams the flow. Pressure rises and blood finds side roads: veins at the lower oesophagus, navel and rectum swell. If the oesophageal ones burst, the person vomits blood. Viral hepatitis and alcohol are the main causes, and there is a vaccine for hepatitis B.
+? Which two veins join to form the portal vein?|*Splenic and superior mesenteric|Renal and splenic|Hepatic and azygos|Inferior vena cava and hepatic|!They meet behind the neck of the pancreas.
+? Many tablets are weaker when swallowed than injected because|*the liver breaks down some of the drug first|stomach acid burns all of it|they never reach the blood|the kidney removes it|!This is **first-pass metabolism**. It is why some heart tablets go under the tongue.
+V s=Hepatic portal vein,Splenic vein,Superior mesenteric vein,Inferior mesenteric vein,Liver,Stomach,Jejunum,Ileum,Spleen; g=sys:skeletal; h=-; f=Liver,Ileum; az=10; el=4
+! Tap the organ that inspects blood from the gut|Liver|Every meal passes through the [[Liver]] first.

@@ -1,0 +1,192 @@
+i|Frontal bone|Forms the forehead and the roof of the eye sockets.|Its air-filled frontal sinuses sit just above the eyebrows.
+i|Parietal bone|One of a pair that forms the sides and roof of the skull.|The two meet at the sagittal suture.
+i|Temporal bone|Houses the ear and forms part of the jaw joint.|The middle meningeal artery runs beneath the thin pterion nearby. A blow there can cause an extradural haemorrhage.
+i|Occipital bone|The back and base of the skull. The spinal cord leaves through its large hole, the foramen magnum.
+i|Sphenoid bone|A butterfly-shaped bone that touches every other bone of the skull vault.|The pituitary gland sits in its saddle, the sella turcica.
+i|Ethmoid|A light, honeycombed bone between the eyes. Smell nerves pass through its sieve-like plate.|A fracture here can leak cerebrospinal fluid from the nose.
+i|Maxilla|The upper jaw. It holds the upper teeth and contains the largest sinus.
+i|Mandible|The lower jaw, and the only skull bone that moves freely.|It often breaks in two places at once, because it is shaped like a ring.
+i|Zygomatic bone|The cheekbone.
+i|Nasal bone|One of two small bones that form the bridge of the nose.|The most commonly broken bone of the face.
+i|Hyoid bone|A small horseshoe in the neck that anchors the tongue. It touches no other bone.|A fractured hyoid can be a sign of strangulation.
+i|Atlas (C1)|The first neck vertebra. It has no body and holds the skull like Atlas held the sky.|Nodding happens between atlas and skull: the yes joint.
+i|Axis (C2)|The second neck vertebra. Its peg, the dens, is the pivot the head turns on.|Turning happens between atlas and axis: the no joint.
+i|C7 vertebra|The vertebra prominens: the bump you feel at the base of your neck.
+i|L5 vertebra|The largest vertebra, which passes the weight of the trunk to the sacrum.
+i|L4–L5 disc|The cushion between the last two lumbar vertebrae.|With L5–S1, the usual site of a slipped disc. It tends to press on the L5 root.
+i|L5–S1 disc|The lowest disc, between the last lumbar vertebra and the sacrum.|A slip here tends to press on the S1 root and weakens the ankle reflex.
+i|Sacrum|Five vertebrae fused into a wedge between the hip bones.
+i|Rib 1|The broadest and most curved rib, and the shortest of the true ribs.|The subclavian vessels and the lowest part of the brachial plexus cross it.
+i|Body of sternum|The long middle part of the breastbone.|Bone marrow can be sampled here, and chest compressions are given on its lower half.
+i|Manubrium|The handle at the top of the breastbone. It meets the clavicles.
+i|Xiphoid process|The small tip at the bottom of the breastbone.
+i|Clavicle|The collarbone: a strut that holds the arm away from the chest.|It usually breaks at the junction of its middle and outer thirds.
+i|Scapula|The shoulder blade. It floats in muscle and joins the skeleton only through the clavicle.
+i|Humerus|The arm bone, from shoulder to elbow.|Three nerves touch it: axillary at the surgical neck, radial in the spiral groove, ulnar behind the medial epicondyle.
+i|Radius|The forearm bone on the thumb side. It turns around the ulna.|A fall on an outstretched hand can snap its lower end: a Colles fracture.
+i|Ulna|The forearm bone on the little-finger side. Its olecranon is the point of the elbow.
+i|Scaphoid|A boat-shaped carpal bone at the base of the thumb.|The most commonly fractured carpal. Tenderness in the anatomical snuffbox is the clue, and its proximal part can lose its blood supply.
+i|Lunate|A moon-shaped carpal bone in the middle of the wrist.|The carpal bone most often dislocated.
+i|Triquetrum|A three-cornered carpal bone beneath the pisiform.
+i|Pisiform|A pea-shaped bone inside the tendon of flexor carpi ulnaris.
+i|Trapezium|The carpal bone at the base of the thumb. Its saddle joint gives the thumb its freedom.
+i|Trapezoid|A small wedge between trapezium and capitate.
+i|Capitate|The largest carpal bone, at the centre of the wrist.
+i|Hamate|A carpal bone with a hook you can feel in the palm.|The ulnar nerve passes beside the hook.
+i|Hip bone|Three bones fused into one: ilium, ischium and pubis.|You sit on the ischial tuberosities.
+i|Femur|The thigh bone: the longest and strongest bone in the body.|A fractured neck can cut off the blood supply to its head, so older people often need a new hip.
+i|Patella|The kneecap: the largest sesamoid bone, set in the quadriceps tendon.
+i|Tibia|The shin bone, which carries the weight of the leg.
+i|Fibula|The slim bone on the outside of the leg. It steadies the ankle but carries little weight.|The common fibular nerve wraps around its neck, where a blow or tight cast can cause foot drop.
+i|Talus|The ankle bone. It passes the body's weight to the foot and has no muscle attached to it.
+i|Calcaneus|The heel bone, the largest bone of the foot.
+i|Navicular|A boat-shaped bone on the inner side of the foot, at the top of the medial arch.
+i|Achilles tendon|The thickest tendon in the body, joining the calf muscles to the heel.|A rupture feels like a kick to the back of the leg.
+i|Iliotibial tract|A tough band down the outside of the thigh that steadies the hip and knee.
+i|Inguinal ligament|The lower edge of external oblique, from the hip bone to the pubis.|Femoral vessels pass beneath it. Inguinal hernias come out above it, femoral hernias below.
+i|Flexor retinaculum|A tight strap across the front of the wrist: the roof of the carpal tunnel.|Cutting it relieves carpal tunnel syndrome.
+i|Ventricles|The two pumping chambers. The left wall is about three times as thick as the right.
+i|Left atrium|Receives oxygen-rich blood from the four pulmonary veins.|In atrial fibrillation, clots can form in its ear-like appendage.
+i|Right atrium|Receives blood returning from the body.|The sinoatrial node, the natural pacemaker, sits near the opening of the superior vena cava.
+i|Mitral valve|The two-leaflet valve between left atrium and left ventricle.|Heard best at the apex. Damage from rheumatic fever often affects it.
+i|Tricuspid valve|The three-leaflet valve between right atrium and right ventricle.
+i|Aortic valve|Three pocket-like cusps at the exit of the left ventricle.|The coronary arteries open just above two of its cusps.
+i|Pulmonary valve|Three pocket-like cusps at the exit of the right ventricle.
+i|Papillary muscles|Finger-like muscles that hold the valve leaflets through fine cords.|If one ruptures after a heart attack, the valve suddenly leaks.
+i|Left coronary artery|Feeds most of the left ventricle through its anterior interventricular and circumflex branches.|The anterior interventricular branch (LAD) is nicknamed the widow-maker.
+i|Right coronary artery|Feeds the right ventricle, and in most people the two nodes.|Blockage can slow the heart by starving the AV node.
+i|Coronary sinus|The large vein on the back of the heart that empties into the right atrium.
+i|Ascending aorta|The first part of the aorta. The coronary arteries are its only branches.
+i|Arch of aorta|Curves over the left main bronchus and gives off three great branches.
+i|Descending aorta|Runs down the back of the chest to the diaphragm, which it passes at T12.
+i|Abdominal aorta|Continues below the diaphragm and divides at L4.|A bulge here, an aneurysm, is felt as a pulsing mass above the navel.
+i|Pulmonary trunk|Carries oxygen-poor blood from the right ventricle to the lungs.|One of the few arteries that carries blue blood.
+i|Superior vena cava|Returns blood from the head, neck, arms and chest.
+i|Inferior vena cava|Returns blood from everything below the diaphragm. The widest vein in the body.
+i|Brachiocephalic artery|The first branch of the arch. It splits into the right subclavian and right common carotid.|There is only one, on the right.
+i|Common carotid artery|Runs up the neck and divides into internal and external carotids at about C4.|Feel its pulse beside the thyroid cartilage, one side at a time.
+i|Internal carotid artery|Enters the skull to feed the brain and eye. It has no branches in the neck.
+i|Vertebral artery|Climbs through holes in the neck vertebrae to feed the back of the brain.
+i|Basilar artery|Formed where the two vertebral arteries join, on the front of the pons.
+i|Middle cerebral artery|Feeds the side of the brain: the face and arm areas, and speech on the left.|The artery most often blocked in a stroke.
+i|Anterior cerebral artery|Feeds the inner surface of the brain, including the leg area.
+i|Posterior cerebral artery|Feeds the occipital lobe, where vision is processed.
+i|Subclavian artery|Passes under the clavicle to the arm and becomes the axillary artery at rib 1.
+i|Axillary artery|The artery of the armpit, wrapped by the cords of the brachial plexus.
+i|Brachial artery|The main artery of the arm.|Used to measure blood pressure, at the inner side of the elbow.
+i|Radial artery|Runs down the thumb side of the forearm.|The pulse most people check, just lateral to flexor carpi radialis.
+i|Ulnar artery|Runs down the little-finger side and forms the superficial palmar arch.
+i|Coeliac trunk|The first big branch of the abdominal aorta, at T12. It feeds the foregut.|Its three branches: left gastric, splenic, common hepatic.
+i|Superior mesenteric artery|Leaves the aorta at L1 and feeds the midgut.
+i|Inferior mesenteric artery|Leaves the aorta at L3 and feeds the hindgut.
+i|Splenic artery|A corkscrew-shaped artery along the top of the pancreas.
+i|Renal artery|Carries blood to the kidney. Together the two take about a fifth of the heart's output.
+i|Femoral artery|The main artery of the thigh.|Felt midway between the hip spine and the pubic symphysis, just below the inguinal ligament.
+i|Popliteal artery|Lies deep behind the knee.
+i|Posterior tibial artery|Feeds the back of the leg and the sole.|Its pulse is behind the medial malleolus.
+i|Dorsalis pedis artery|Runs over the top of the foot.|Its pulse is just lateral to the tendon of the big toe.
+i|Great saphenous vein|The longest vein in the body, from the inner ankle to the groin.|Often used as a graft in heart bypass surgery.
+i|Cephalic vein|Runs up the thumb side of the arm just under the skin.
+i|Median cubital vein|Crosses the front of the elbow.|The usual vein for taking blood.
+i|Internal jugular vein|Drains the brain, running beside the carotid artery.
+i|Hepatic portal vein|Carries nutrient-rich blood from the gut to the liver.|Formed by the splenic and superior mesenteric veins, behind the neck of the pancreas.
+i|Azygos vein|Runs up the right side of the spine and arches into the superior vena cava.
+i|Trachea|The windpipe, held open by C-shaped cartilages. It divides at about T4 to T5.
+i|Main bronchus|One of two branches of the trachea.|The right is wider, shorter and steeper, so inhaled objects usually go there.
+i|Epiglottis|A leaf-shaped flap that covers the airway when you swallow.
+i|Thyroid cartilage|The largest cartilage of the larynx. Its front ridge is the Adam's apple.
+i|Cricoid cartilage|A complete ring below the thyroid cartilage, at C6.|In an airway emergency, the membrane just above it can be opened.
+i|Vocal ligament|The core of the vocal cord.
+i|Upper lobe of lung|The top lobe. On the left it includes the lingula, a tongue-like strip.
+i|Middle lobe of lung|Found only in the right lung.
+i|Lower lobe of lung|The bottom lobe, most of which faces the back.|Listen to the back of the chest to hear it.
+i|Oesophagus|A muscular tube about 25 cm long that carries food to the stomach.|It passes through the diaphragm at T10.
+i|Stomach|A J-shaped bag that churns food with acid.
+i|Duodenum|The first 25 cm of the small intestine, curved round the head of the pancreas.|Most peptic ulcers form in its first part.
+i|Jejunum|The middle part of the small intestine, where most nutrients are absorbed.
+i|Ileum|The last and longest part of the small intestine.|Vitamin B12 and bile salts are absorbed near its end.
+i|Appendix|A narrow blind tube hanging from the caecum.|Inflammation starts as pain around the navel, then moves to the lower right.
+i|Ascending colon|Climbs the right side of the abdomen, absorbing water.
+i|Transverse colon|Hangs across the abdomen below the stomach.
+i|Descending colon|Runs down the left side of the abdomen.
+i|Rectum|The last 12 to 15 cm of the large intestine, in front of the sacrum.
+i|Liver|The largest internal organ. It processes nutrients, makes bile and clears toxins.
+i|Gallbladder|A small bag that stores and concentrates bile.|Stones here cause pain in the upper right belly after fatty food.
+i|Pancreas|Makes digestive enzymes, insulin and glucagon.|The head hugs the duodenum and the tail touches the spleen.
+i|Spleen|Filters blood and removes old red cells, under ribs 9 to 11 on the left.|The organ most often injured by a blow to the abdomen.
+i|Parotid gland|The largest salivary gland, in front of the ear.|The facial nerve passes through it. Mumps makes it swell.
+i|Submandibular gland|A salivary gland under the jaw. It makes most of your resting saliva.
+i|Tongue|A muscular organ for taste, speech and swallowing.
+i|Kidney|Filters the blood and makes urine. The right sits slightly lower, under the liver.
+i|Ureter|A muscular tube that squeezes urine to the bladder.|Stones stick at three narrow points: where it leaves the kidney, at the pelvic brim, and at the bladder wall.
+i|Urinary bladder|A stretchy bag that holds about 400 to 600 ml.
+i|Adrenal gland|Sits on top of the kidney and makes adrenaline, cortisol and aldosterone.
+i|Thyroid gland|A butterfly-shaped gland that sets the body's metabolic rate.|It moves up when you swallow. The recurrent laryngeal nerve runs just behind it.
+i|Parathyroid glands|Four glands the size of rice grains, behind the thyroid, that control calcium.
+i|Pituitary gland|A pea-sized gland under the brain that controls other glands.|A growth can press on the optic chiasm and take away the outer half of vision on both sides.
+i|Pineal gland|A tiny gland deep in the brain that makes melatonin for sleep.
+i|Thymus|Where T cells mature. Large in children, it shrinks after puberty.
+i|Thoracic duct|The body's main lymph vessel. It empties into the veins at the left side of the neck.
+i|Cervical lymph nodes|Filter lymph from the head and neck. They swell with a sore throat.
+i|Axillary lymph nodes|Drain the arm and most of the breast.|Checked in every examination for breast cancer.
+i|Inguinal lymph nodes|Drain the leg, the lower abdominal wall and the outer genitals.
+i|Precentral gyrus|The primary motor cortex: it sends movement commands to the opposite side of the body.
+i|Postcentral gyrus|The primary sensory cortex: it feels touch from the opposite side of the body.
+i|Superior frontal gyrus|Part of the frontal lobe used for planning and attention.
+i|Middle frontal gyrus|Part of the frontal lobe used for working memory and eye movement.
+i|Inferior frontal gyrus|On the left it contains Broca's area for producing speech.|Damage gives slow, effortful speech with understanding kept.
+i|Superior temporal gyrus|Contains the hearing cortex. On the left, its back part is Wernicke's area for understanding speech.
+i|Occipital lobe|Processes vision.
+i|Cerebellum|Coordinates movement, balance and timing.|Damage causes clumsiness on the same side of the body.
+i|Corpus callosum|About 200 million fibres that join the two halves of the brain.
+i|Thalamus|The relay station: nearly all senses pass through it on the way to the cortex.
+i|Hypothalamus|Controls hunger, thirst, temperature and the pituitary gland.
+i|Hippocampus|Turns today's events into lasting memories.|Among the first areas damaged in Alzheimer's disease.
+i|Amygdala|An almond-shaped cluster that handles fear and emotion.
+i|Caudate nucleus|A C-shaped part of the basal ganglia that helps select movements.
+i|Putamen|The outer part of the basal ganglia, important in learned movement.
+i|Midbrain|The top of the brainstem. It controls eye movement and contains the substantia nigra.|Loss of cells there causes Parkinson's disease.
+i|Pons|The bridge between the brain and the cerebellum.
+i|Medulla oblongata|The lowest part of the brainstem. It controls breathing and heart rate.
+i|Lateral ventricle|A C-shaped chamber filled with cerebrospinal fluid, one in each half of the brain.
+i|Optic chiasm|Where fibres from the inner half of each retina cross.
+i|Spinal cord|Carries messages between brain and body. In adults it ends at about L1 to L2.|Lumbar punctures are done at L3 to L4 or lower, below the end of the cord.
+i|Cauda equina|The bundle of nerve roots below the end of the cord, named after a horse's tail.|Sudden pressure on it is an emergency: numbness of the saddle area with loss of bladder control.
+i|Brachial plexus|A network of nerves from C5 to T1 that supplies the arm.
+i|Median nerve|Supplies most of the front of the forearm and the thumb pad.|Squeezed in the carpal tunnel, it causes tingling in the thumb, index and middle fingers.
+i|Ulnar nerve|Runs behind the medial epicondyle: the funny bone.|Injury gives a claw hand and a numb little finger.
+i|Radial nerve|Spirals around the back of the humerus and supplies all the extensors.|A fracture of the shaft of the humerus can cause wrist drop.
+i|Musculocutaneous nerve|Supplies the muscles on the front of the arm.
+i|Axillary nerve|Winds round the surgical neck of the humerus to deltoid.|At risk when the shoulder dislocates.
+i|Femoral nerve|Supplies the front of the thigh (L2 to L4).|The knee reflex tests it.
+i|Obturator nerve|Supplies the adductors of the thigh.
+i|Sciatic nerve|The thickest nerve in the body (L4 to S3). It runs down the back of the thigh and divides above the knee.
+i|Tibial nerve|Supplies the calf and the sole of the foot.
+i|Common fibular nerve|Wraps around the neck of the fibula.|Damage there causes foot drop.
+i|Vagus nerve|The tenth cranial nerve. It wanders from the brainstem to the gut, slowing the heart and driving digestion.
+i|Phrenic nerve|Formed by C3 to C5, it supplies the diaphragm.|Irritation can be felt as pain at the shoulder tip.
+i|Facial nerve|The seventh cranial nerve. Its five branches move the face.|When it fails, half the face droops: Bell's palsy.
+i|Optic nerve|Carries vision from the eye.
+i|Malleus|The hammer: the first and largest of the three ear bones, attached to the eardrum.
+i|Incus|The anvil: the middle of the three ear bones.
+i|Stapes|The stirrup: the smallest bone in the body, only about 3 mm tall. Its footplate fits the oval window.
+i|Cochlea|A snail-shaped tube of about two and a half turns that turns vibration into nerve signals.
+i|Semicircular canals|Three loops at right angles that sense turning of the head.
+i|Eardrum (tympanic membrane)|A thin membrane that vibrates with sound.
+i|Eustachian tube|Links the middle ear to the throat and evens out the pressure. It opens when you swallow.
+i|Skin|The largest organ of the body: a waterproof, self-repairing cover.
+i|Prostate|A walnut-sized gland around the urethra, below the bladder.|When it enlarges in later life it can block the flow of urine.
+i|Testis|Makes sperm and testosterone.
+i|Epididymis|A coiled tube behind the testis where sperm mature.
+i|Vas deferens|Carries sperm from the epididymis up into the pelvis.|Cut in a vasectomy.
+i|Seminal vesicle|Makes most of the fluid in semen.
+i|Uterus|A pear-shaped muscular organ where a pregnancy grows.
+i|Ovary|Releases eggs and makes oestrogen and progesterone.
+i|Uterine (fallopian) tube|Carries the egg to the uterus. Fertilisation usually happens in its widest part, the ampulla.|A pregnancy that implants here is ectopic, and can rupture.
+i|Cervix|The narrow neck of the uterus.|Screening tests sample cells from here.
+i|Menisci|Two C-shaped cushions of cartilage in the knee.
+i|Anterior cruciate ligament|Stops the tibia sliding forwards.|Often torn in football by a sudden twist or landing.
+i|Posterior cruciate ligament|Stops the tibia sliding backwards.
+i|Glomerulus|A knot of capillaries where blood is filtered.
+i|Loop of Henle|A hairpin loop that builds up salt deep in the kidney, so water can be saved.
+i|Myelin sheath|Fatty insulation that speeds up nerve signals.|Lost in patches in multiple sclerosis.

@@ -1,0 +1,253 @@
+# ---------- nerves of the eye socket
+i|Ophthalmic nerve|The top branch of the trigeminal nerve. It carries feeling from the forehead, the eye and the front of the nose.|Shingles in this nerve can harm the eye.
+i|Frontal nerve|The largest branch of the ophthalmic nerve. It runs along the roof of the eye socket to the forehead.
+i|Supra-orbital nerve|Carries feeling from the forehead. It leaves the skull through a notch that you can feel in the bone above the eye.
+i|Supratrochlear nerve|Carries feeling from the middle of the forehead, just above the nose.
+i|Infratrochlear nerve|Carries feeling from the inner corner of the eye and the side of the nose.
+i|Lacrimal nerve|Carries feeling from the outer upper eyelid and the tear gland.
+i|Nasociliary nerve|The branch that carries feeling from the eyeball itself.|If the cornea is touched, this nerve sends the signal that makes you blink.
+i|Anterior ethmoidal nerve|Runs through the roof of the nose and comes out on its tip.
+i|Posterior ethmoidal nerve|A tiny nerve to the air cells between the eyes.
+i|Long ciliary nerve|Carries feeling from the cornea, and the signals that widen the pupil.
+i|Short ciliary nerve|Carries the signals that narrow the pupil and focus the lens.
+i|Ciliary ganglion|A tiny relay station behind the eye. The signals that narrow the pupil change nerve cells here.
+i|Communicating branch of nasociliary nerve with ciliary ganglion|A fine link that carries feeling from the eye through the relay station.
+i|Superior branch of oculomotor nerve|Moves superior rectus and lifts the upper eyelid.
+i|Inferior branch of oculomotor nerve|Moves medial rectus, inferior rectus and inferior oblique. It also carries the signals that narrow the pupil.
+i|Trochlear nerve|Cranial nerve four. It moves one muscle, superior oblique, and is the thinnest of the cranial nerves.|When it fails, people see double as they walk downstairs, and they tilt the head to cope.
+i|Optic tract|Carries sight from the optic chiasm to the thalamus. Each tract holds one half of the view from both eyes.
+# ---------- brain
+i|Third ventricle|A narrow slit of fluid in the midline, between the two halves of the thalamus.
+i|Fourth ventricle|A tent-shaped space between the brainstem and the cerebellum. Fluid leaves the brain through openings here.
+i|Interventricular foramen|The small opening that leads from each lateral ventricle into the third.
+i|Cerebral aqueduct|A narrow canal through the midbrain, between the third and fourth ventricles.|It is the tightest point in the system. If it blocks, fluid builds up behind it: hydrocephalus.
+i|Central canal of spinal cord|A hair-thin canal down the middle of the cord. In adults much of it closes.
+i|Choroid plexus|Frilly tissue inside the ventricles that makes about half a litre of cerebrospinal fluid a day.
+i|Cerebral white matter|The wiring of the brain: millions of fibres wrapped in pale, fatty myelin.
+i|Internal capsule|A tight bundle that holds almost all the fibres between the cortex and the body.|A small stroke here can paralyse the whole of the opposite side.
+i|Anterior commissure|A small cable that links the two temporal lobes.
+i|Posterior commissure|A small cable at the top of the midbrain. It makes both pupils shrink when light enters one eye.
+i|Fornix|An arch of fibres that carries signals out of the hippocampus.|Damage to both sides harms new memories.
+i|Commissure of fornix|A thin sheet where fibres of the fornix cross between the two sides.
+i|Septum pellucidum|A thin wall between the two lateral ventricles.
+i|Cingulate gyrus|A long fold just above the corpus callosum. It joins feeling to attention, and it is active when you are in pain.
+i|Insula|A hidden island of cortex deep in the groove at the side of the brain. It senses the state of the body, and it helps with taste.
+i|Orbital gyrus|Cortex just above the eye sockets. It helps you weigh rewards and hold back.|Damage here can change a person's manners and judgement.
+i|Superior parietal lobule|Keeps track of where your body is in space and guides your reach.
+i|Supramarginal gyrus|Helps you link sounds to words. It also helps with the use of tools.
+i|Angular gyrus|Helps with reading, writing and sums.
+i|Middle temporal gyrus|Helps you understand words. Its back end sees movement.
+i|Inferior temporal gyrus|Helps you recognise objects by sight.
+i|Fusiform gyrus|Helps you recognise faces.|If it is damaged, a person can see a face clearly and still not know whose it is.
+i|Parahippocampal gyrus|The gateway to the hippocampus. It helps you recognise places.
+i|Globus pallidus|The brake of the basal ganglia. It holds back movements that you do not want.|Surgeons can place an electrode here to ease Parkinson's disease.
+i|Habenula|A tiny cluster behind the thalamus that is active when things go worse than you hoped.
+i|Stria medullaris of thalamus|A thin band of fibres that runs to the habenula.
+i|Stria terminalis|A thin band of fibres that carries signals out of the amygdala.
+i|Lamina terminalis|A thin sheet that forms the front wall of the third ventricle.
+i|Mammillary body|One of two small bumps under the brain that work in the memory circuit.|A severe lack of vitamin B1, often with heavy drinking, damages them and with them new memories.
+i|Tuber cinereum|The floor of the hypothalamus. The stalk of the pituitary gland hangs from it.
+i|Interpeduncular fossa|The hollow between the two stalks of the midbrain. The oculomotor nerves come out here.
+i|Cerebral peduncle|One of two thick stalks that carry the orders for movement from the brain to the body.
+i|Superior colliculus|Turns your eyes and head towards something that moves or flashes.
+i|Inferior colliculus|A relay for hearing. It helps you turn towards a sound.
+i|Brachium of superior colliculus|A band of fibres that brings signals from the eyes to the superior colliculus.
+i|Brachium of inferior colliculus|A band of fibres that carries hearing from the inferior colliculus to the thalamus.
+i|Lateral geniculate body|The relay for sight. Remember L for light.
+i|Medial geniculate body|The relay for hearing. Remember M for music.
+i|Tentorium cerebelli|A tent of tough membrane between the cerebellum and the back of the brain.|If pressure rises, the brain can be pushed past its edge and squash the oculomotor nerve. The pupil on that side goes wide.
+# ---------- ear and eye
+i|Ear canal|A tube about 2.5 cm long that leads sound to the eardrum. Its skin makes wax.|Wax clears itself. Cotton buds push it in deeper.
+i|Vestibule|The central chamber of the inner ear. It senses gravity and straight-line movement, as in a lift.
+i|Round window|A thin membrane that bulges out as the stapes pushes in, so the fluid in the cochlea can move.
+i|Cochlear nerve|Carries sound from the cochlea to the brain.
+i|Vestibular nerve|Carries the sense of balance to the brain.|When it is inflamed, the room spins for days.
+i|External ear|A folded funnel of cartilage that catches sound and helps you tell where it comes from.
+i|Cornea|The clear front window of the eye. It does about two thirds of the focusing.|It has no blood vessels, which is why grafts are seldom rejected.
+i|Sclera|The white of the eye: a tough coat that keeps the eyeball in shape.
+i|Iris|The coloured ring that opens and closes the pupil.
+i|Lens|A clear, flexible disc that fine-tunes the focus.|When it turns cloudy, the result is a cataract. A plastic lens can replace it.
+i|Ciliary body|A ring of muscle that changes the shape of the lens. It also makes the clear fluid at the front of the eye.
+i|Suspensory ligament of lens|Fine threads that hang the lens inside its ring of muscle.
+i|Choroid|A layer full of blood vessels between the retina and the sclera. It feeds the outer retina.
+i|Retina|A thin sheet of nerve tissue that turns light into signals.|If it comes loose, a person sees flashes, then a shadow. It is an emergency.
+i|Vitreous body|Clear jelly that fills most of the eyeball. The specks that drift across your view, floaters, are clumps inside it.
+i|Anterior chamber of eyeball|The space between the cornea and the iris, filled with clear, watery fluid.
+i|Lacrimal gland|Sits at the upper outer corner of the eye socket and makes tears.
+i|Lacrimal canaliculus|A tiny drain that starts at a dot on the inner edge of the eyelid.
+i|Lacrimal lake|The small pool at the inner corner of the eye where tears gather.
+i|Lacrimal sac|Collects tears before they run down into the nose.
+i|Nasolacrimal duct|Carries tears into the nose. It is why your nose runs when you cry.|In some babies it opens late, and the eye waters until it does.
+i|Tarsal plate of upper eyelid|A firm plate that gives the upper eyelid its shape. Its glands make the oil that keeps tears from drying.
+i|Tarsal plate of lower eyelid|The smaller firm plate of the lower eyelid.
+# ---------- organs
+i|Gums|Tough pink tissue that seals the teeth to the jaw.|Gums that bleed when you brush are inflamed. Cleaner teeth are the cure, so keep brushing.
+i|Bile ducts|Collect bile from the whole liver and carry it out.|If a stone blocks them, the skin and eyes turn yellow.
+i|Cystic duct|The tube that joins the gallbladder to the main bile duct. Bile flows both ways through it.|A gallstone stuck here causes sharp pain under the right ribs.
+i|Pancreatic duct|Carries digestive juice along the pancreas to the duodenum.|A tumour at the head of the pancreas can block it together with the bile duct.
+i|Taeniae coli|Three ribbons of muscle along the colon. They are shorter than the colon itself, so they gather it into pouches.
+i|Ileocecal junction|The place where the small bowel empties into the large one, through a valve.
+i|Sublingual gland|The smallest of the three main salivary glands, under the tongue.
+i|Mesentery|A fan of membrane that hangs the small bowel from the back wall. Its vessels, nerves and lymph nodes run inside it.
+i|Mesoappendix|The small fold that carries the artery of the appendix.
+i|Transverse mesocolon|The fold that hangs the transverse colon from the back wall.
+i|Urethra|Carries urine out of the bladder. In men it is about 20 cm long, in women about 4 cm.|The short tube is one reason why bladder infections are more common in women.
+i|Corpus cavernosum of penis|One of a pair of spongy columns. When they fill with blood, the penis becomes erect.
+i|Corpus spongiosum of penis|The softer column that surrounds the urethra and keeps it open.
+i|Glans penis|The rounded tip of the penis, formed by the end of corpus spongiosum.
+i|Eyebrow|Keeps sweat and rain out of the eyes. It also shows your mood.
+i|Hair of head|About 100,000 hairs that shade the scalp. Each grows about one centimetre a month.
+i|Lips|Thin skin over a ring of muscle. The blood underneath gives them their colour.|If they turn blue, the blood is short of oxygen.
+# ---------- close-up models: kidney
+i|kidney/Renal capsule|A thin, tough skin that wraps the kidney.
+i|kidney/Renal cortex|The outer layer. The filters of the kidney, about a million, are here.
+i|kidney/Renal pyramid|A striped cone in the inner kidney. The stripes are bundles of tubes that carry urine to its tip.
+i|kidney/Renal column|Cortex that dips down between two pyramids and brings the blood vessels in.
+i|kidney/Renal papilla|The tip of a pyramid, where urine drips out.
+i|kidney/Minor calyx|A small cup that catches urine from the tip of a pyramid.
+i|kidney/Major calyx|A larger cup formed where several small ones join.
+i|kidney/Renal pelvis|The funnel that gathers all the urine and passes it to the ureter.|A stone can sit here and block the way out.
+i|kidney/Renal vein|Carries clean blood out of the kidney.
+# eye
+i|eye/Retina|A thin sheet of nerve tissue that turns light into signals.|If it comes loose, a person sees flashes, then a shadow. It is an emergency.
+i|eye/Macula|The spot at the centre of the retina that gives you sharp sight.|In older people it can wear out, and the middle of the view blurs.
+i|eye/Fovea|A pit at the centre of the macula, packed with cones. You point it at each word that you read.
+i|eye/Optic disc|The place where the nerve leaves the eye. It has no light sensors, so it is your blind spot.|Doctors look at it to see whether the pressure in the head is high.
+i|eye/Vitreous body|Clear jelly that fills most of the eyeball. The specks that drift across your view, floaters, are clumps inside it.
+i|eye/Cornea|The clear front window of the eye. It does about two thirds of the focusing.
+i|eye/Conjunctiva|The thin, clear skin over the white of the eye.|When it is inflamed, the eye turns pink and sticky: conjunctivitis.
+i|eye/Iris|The coloured ring that opens and closes the pupil.
+i|eye/Trabecular meshwork|A tiny sieve in the corner between iris and cornea. The watery fluid drains out through it.|If the sieve clogs, pressure builds up and harms the optic nerve: glaucoma.
+i|eye/Canal of Schlemm|The ring-shaped drain behind the sieve. It passes the fluid into the veins.
+i|eye/Ciliary body|A ring behind the iris that focuses the lens and makes the watery fluid.
+i|eye/Ciliary muscle|The muscle that lets the lens go round when you look at something near.
+i|eye/Ciliary processes|Fine folds that make the watery fluid.
+i|eye/Zonular fibres|Fine threads that hang the lens inside its ring of muscle.
+i|eye/Aqueous humour|The clear, watery fluid at the front of the eye. It feeds the lens and cornea, which have no blood supply.
+i|eye/Lens|A clear, flexible disc that fine-tunes the focus.|When it turns cloudy, the result is a cataract.
+i|eye/Limbus|The border between the clear cornea and the white sclera. Stem cells here renew the surface of the cornea.
+i|eye/Ora serrata|The scalloped front edge of the retina.
+i|eye/Choroid|A layer full of blood vessels between the retina and the sclera. It feeds the outer retina.
+i|eye/Sclera|The white of the eye: a tough coat that keeps the eyeball in shape.
+i|eye/Central retinal artery|Feeds the inner retina.|If it is blocked, sight in that eye goes in seconds, without pain.
+i|eye/Central retinal vein|Drains the retina and leaves with the optic nerve.
+# knee
+i|knee/Quadriceps tendon|Joins the big muscle of the front thigh to the kneecap.
+i|knee/Patellar ligament|Runs from the kneecap to the shin. Doctors tap it to test the knee jerk.
+i|knee/Tibial (medial) collateral ligament|A flat strap on the inner side. It is joined to the medial meniscus.|A blow to the outer side of the knee tears it, often together with the meniscus.
+i|knee/Fibular (lateral) collateral ligament|A round cord on the outer side. You can feel it when you sit with one ankle on the other knee.
+i|knee/Articular cartilage|A smooth coat that lets bone glide on bone. It has no blood supply, so it heals poorly.|When it wears away, the result is osteoarthritis.
+# lymph node
+i|node/Afferent lymphatic vessel|Brings lymph into the node. There are several of them.
+i|node/Efferent lymphatic vessel|Carries filtered lymph out. There are fewer of these, so the flow slows down inside.
+i|node/Node capsule|The tough coat of the node. When a node swells quickly, the coat stretches, and that is what hurts.
+i|node/Lymphoid follicle (B cells)|A ball of B cells. It grows a pale centre when the cells multiply to make antibodies.
+i|node/Paracortex (T cells)|The layer where T cells wait to be shown pieces of a germ.
+i|node/Medulla|The centre, full of cells that pour out antibodies.
+# cord
+i|cord/Cervical cord|The neck part of the cord. It serves the arms and the diaphragm, so it is thick.
+i|cord/Thoracic cord|The chest part, the longest and thinnest. It serves the trunk.
+i|cord/Lumbar cord|The part that serves the front of the legs. It lies higher than you may expect, behind T10 to T12.
+i|cord/Sacral cord|The tip of the cord. It serves the back of the legs, the bladder and the bowel.
+i|cord/Cervical vertebrae|Seven small bones that carry the head.
+i|cord/Thoracic vertebrae|Twelve bones that carry the ribs.
+i|cord/Lumbar vertebrae|Five large bones that carry the weight of the trunk.
+i|cord/Coccyx|The tailbone: a few small bones, often fused together.
+# female
+i|female/Vagina|A muscular canal about 7 to 9 cm long. It leads from the uterus to the outside and stretches to let a baby through.
+i|female/Broad ligament|A wide fold of membrane, like a sheet thrown over the uterus and its tubes.
+i|female/Round ligament of uterus|A cord that runs from the uterus to the groin and helps to tilt the uterus forward.|It stretches in pregnancy and can give a sharp pain in the groin.
+i|female/Uterosacral ligament|A band that ties the cervix back to the sacrum.
+i|female/Cardinal ligament|The main support of the cervix. The uterine artery runs along it, just above the ureter.|Surgeons must find the ureter here before they cut. Remember: water under the bridge.
+i|female/Suspensory ligament of ovary|A fold that carries the blood vessels to the ovary.
+i|female/Ovarian ligament|A short cord between the ovary and the uterus.
+i|female/Uterine artery|The main artery of the uterus. In pregnancy it widens to feed the placenta.
+i|female/Uterine vein|Drains the uterus.
+i|female/Mammary gland lobes|Fifteen to twenty clusters of glands that make milk.
+i|female/Lactiferous ducts|Tubes that carry milk to the nipple, one from each lobe.
+i|female/Lactiferous sinuses|Wider parts of the ducts just behind the nipple.
+i|female/Suspensory ligaments of breast|Fine bands that tie the skin to the deeper tissue and hold the breast in shape.|If a tumour pulls on them, the skin dimples. It is a sign to see a doctor.
+i|female/Breast fat|Gives the breast its size and shape. The amount of fat does not decide how much milk a breast can make.
+i|female/Areola|The darker ring around the nipple. Its small glands keep the skin supple.
+i|female/Nipple|Where the milk ducts open. It has a rich supply of nerves.
+i|female/Colon|The large bowel. It takes water out of what is left of your food.
+i|female/Sigmoid colon|The S-shaped last bend of the colon, just before the rectum.
+i|female/Atria|The two upper rooms of the heart.
+i|female/Venae cavae|The two great veins that bring blood back to the heart.
+i|female/Aorta|The main artery of the body.
+i|female/Lung|Fills with air about 15 times a minute.
+i|female/Coccyx|The tailbone. It tips back during childbirth to make room.
+i|female/Vertebral column|The backbone, a stack of 33 bones.
+# neuron
+i|neuron/Dendrites|Branches that receive messages from other cells.
+i|neuron/Cell body (soma)|The part that keeps the cell alive and adds up the messages that come in.
+i|neuron/Axon hillock|The decision point. If the messages add up to enough, a signal starts here.
+i|neuron/Nucleus|Holds the DNA of the cell.
+i|neuron/Nucleolus|A dark spot in the nucleus that builds parts for the cell's protein factories.
+i|neuron/Axon|The long wire that carries the signal. The longest runs from the lower back to the foot.
+i|neuron/Schwann cell nucleus|The nucleus of the cell that wraps itself round the axon to make myelin.
+i|neuron/Node of Ranvier|A gap in the myelin. The signal jumps from gap to gap, which makes it fast.
+i|neuron/Axon terminals|The endings that pass the message on.
+# synapse
+i|synapse/Presynaptic terminal|The end of the sending nerve cell.
+i|synapse/Synaptic vesicles|Tiny bubbles, each filled with thousands of messenger molecules.
+i|synapse/Mitochondrion|The power station that pays for the work.
+i|synapse/Neurotransmitter|The chemical messenger that crosses the gap.
+i|synapse/Postsynaptic membrane|The surface of the receiving cell.
+i|synapse/Receptors|Locks that only the right messenger can open.|Many medicines work here, by opening the lock or jamming it.
+# sarcomere
+i|sarcomere/Myosin (thick filament)|The thick rope in the middle. Its heads do the pulling.
+i|sarcomere/Myosin heads|Tiny arms that grab the thin filament, pull and let go. Each pull costs one molecule of ATP.
+i|sarcomere/Actin (thin filament)|The thin rope that is pulled in towards the middle.
+i|sarcomere/Titin|A spring that stops the muscle from overstretching. It is the largest protein in the body.
+i|sarcomere/Z disc|The end wall of each unit. When a muscle shortens, these walls move closer together.
+i|sarcomere/M line|The middle of the unit, where the thick filaments are tied together.
+# nephron
+i|nephron/Afferent arteriole|Brings blood to the filter. It is wider than the way out, so pressure builds up.
+i|nephron/Efferent arteriole|Takes blood away from the filter.
+i|nephron/Bowman's capsule|A cup that catches the fluid squeezed out of the blood.
+i|nephron/Proximal convoluted tubule|Takes back about two thirds of the water and salt, and all the sugar.|In diabetes there is too much sugar to take back, so some of it spills into the urine.
+i|nephron/Distal convoluted tubule|Fine-tunes the salts under orders from hormones.
+i|nephron/Collecting duct|Makes the last decision about water. The hormone ADH opens its channels.
+i|nephron/Peritubular capillaries|A net of vessels that carries away what the tubes take back.
+# alveoli
+i|alveoli/Terminal bronchiole|The last airway that only carries air. The air sacs lie beyond it.
+i|alveoli/Smooth muscle bands|Rings of muscle round the small airways.|In asthma they squeeze too hard. An inhaler relaxes them.
+i|alveoli/Alveolar wall|A wall so thin that oxygen crosses it in a fraction of a second.
+i|alveoli/Capillary net|Blood vessels spread over each sac like a net over a balloon.
+i|alveoli/Pulmonary arteriole|Brings dark blood that needs oxygen.
+i|alveoli/Pulmonary venule|Takes away bright blood, full of oxygen.
+# skin
+i|skinblock/Epidermis|The outer layer. It has no blood vessels, and it replaces itself about once a month.
+i|skinblock/Dermis|The strong middle layer. It holds the vessels, nerves, glands and hair roots.
+i|skinblock/Hypodermis (fat)|The fat layer below the skin. It keeps you warm and cushions knocks.|Insulin is injected here.
+i|skinblock/Hair shaft|The part of the hair that you see. It is dead, which is why a haircut does not hurt.
+i|skinblock/Hair follicle|The pocket where a hair grows from living cells.
+i|skinblock/Sebaceous gland|Makes oil that keeps skin and hair supple.|If its opening clogs, a spot forms.
+i|skinblock/Arrector pili muscle|A tiny muscle that pulls a hair upright and makes a goosebump.
+i|skinblock/Sweat gland|A coiled tube that pumps out sweat. As the sweat dries, it cools you.
+i|skinblock/Artery|Brings warm blood to the skin.
+i|skinblock/Vein|Takes blood away from the skin.
+i|skinblock/Capillary loops|Tiny vessels that open wide when you are hot, so the skin flushes and loses heat.
+i|skinblock/Sensory nerve|Carries touch, heat and pain to the spinal cord.
+i|skinblock/Pacinian corpuscle (deep pressure)|A layered sensor, like a tiny onion, that feels vibration and deep pressure.
+i|skinblock/Meissner's corpuscle (light touch)|A sensor just under the surface that feels the lightest touch. Fingertips have many.
+# vessel, villus and bone
+i|vessel/Tunica intima|The smooth inner lining. Blood slides past it.|Damage to this lining is where hardening of the arteries begins.
+i|vessel/Tunica media|The middle layer of muscle and elastic. It is thick in arteries and thin in veins.
+i|vessel/Tunica externa|The tough outer coat that holds the vessel in place.
+i|vessel/Vein valve|A pair of flaps that lets blood go one way only.|When valves leak, blood pools and the vein bulges: a varicose vein.
+i|vessel/Capillary|A vessel so narrow that red cells pass in single file.
+i|vessel/Red blood cells|Bags of haemoglobin that carry oxygen. Each one lives for about 120 days.
+i|villus/Epithelium (absorptive cells)|A single layer of cells between your food and your blood. It is replaced every few days.
+i|villus/Microvilli (brush border)|Tiny hairs on each cell that multiply its surface.
+i|villus/Goblet cells (mucus)|Cells that make the slime that protects the lining.
+i|villus/Capillaries|Carry sugar and amino acids to the liver.
+i|villus/Lacteal (lymph vessel)|Carries fat into the lymph. After a rich meal it turns milky white.
+i|bonecut/Compact bone|The dense outer shell, built from tight rings.
+i|bonecut/Spongy bone|A light scaffold of struts, lined up with the loads that the bone carries.
+i|bonecut/Marrow cavity (yellow marrow)|A central space that stores fat.
+i|bonecut/Periosteum|A thin skin on the bone, full of nerves and vessels.|It is why a kick on the shin hurts so much.
+i|bonecut/Articular cartilage|The smooth cap that covers the bone inside a joint.
+i|bonecut/Growth plate line|The scar left by the growth plate, where the bone grew longer until the late teens.
+i|bonecut/Nutrient artery|Enters through a small hole to feed the bone from inside.

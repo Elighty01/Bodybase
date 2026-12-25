@@ -1,0 +1,48 @@
+@course Kidneys and urine|How 180 litres of filtrate becomes a litre and a half
+@lesson Inside a kidney|6
+V s=Kidney,Ureter,Urinary bladder,Abdominal aorta,Renal artery,Inferior vena cava,Renal vein,Adrenal gland; g=sys:skeletal; f=Kidney,Urinary bladder; az=14; el=4; l=Kidney:L,Ureter:L,Urinary bladder
+- Two beans at the back|Your [[Kidney|kidneys]] are the size of a computer mouse and sit high at the back, half hidden by the last ribs. The right is a little lower because the liver pushes it down.
+- They are not just for waste|Yes, they clear waste. They also control blood pressure, balance salts and acid, switch on vitamin D, and tell the bone marrow to make red cells. Lose both and you live only by machine or transplant.
+V! s=space:kidney,-kidney|Renal capsule,-kidney|Ureter; c=z:-0.098; az=-14; el=6; f=kidney|Renal cortex; l=kidney|Renal cortex,kidney|Renal pyramid,kidney|Renal pelvis; z=1.2
+- Cut it open|Slice it lengthways, like an avocado. Outside is the pale **cortex**, where blood is filtered. Inside are dark **pyramids**, where urine is concentrated.
+V c=-; s=kidney|Renal pyramid,kidney|Renal papilla,kidney|Minor calyx,kidney|Major calyx,kidney|Renal pelvis,kidney|Ureter; g=kidney|Renal cortex; f=kidney|Renal cortex; l=kidney|Renal pyramid,kidney|Minor calyx,kidney|Major calyx,kidney|Renal pelvis
+- Drips, cups and a funnel|Urine drips from the tip of each pyramid into a small cup, a **minor calyx**. Cups join into bigger cups, then a funnel, the **renal pelvis**, which drains into the ureter.
+V! s=space:kidney,-kidney|Renal capsule,-kidney|Ureter; c=z:-0.098; az=-14; el=6; f=kidney|Renal cortex; z=1.2
+! Tap a renal pyramid|kidney|Renal pyramid|Most kidneys have between 8 and 18.
+> Follow a drop of urine|Pyramid>Minor calyx>Major calyx>Renal pelvis>Ureter>Bladder|Small cup, big cup, funnel, pipe, bag.
+? Where in the kidney is blood filtered?|*Cortex|Pyramids|Pelvis|Ureter|!All the filters, the **glomeruli**, are in the cortex.
++ A blow to the back|The kidneys are padded with fat, but a kick in the flank can bruise one. **Blood in the urine** after an injury always needs a check. Blood without pain, in an older person, needs one even more.
+
+@lesson The filter|8
+V s=space:nephron; az=8; el=6; z=1.03; l=nephron|Glomerulus,nephron|Proximal convoluted tubule,nephron|Loop of Henle,nephron|Distal convoluted tubule,nephron|Collecting duct
+- A million tiny filters|Each kidney has about a million **nephrons**. Each one is a filter with a long, looping tube. Together they filter all your plasma some 60 times a day.
+~ A coffee filter|x-filter|Pour in hot water. Water and flavour go through the paper. The grounds are too big and stay behind. In the kidney the small things go through and the big things, cells and protein, stay in the blood.|Filter paper>Wall of the glomerulus>nephron|Glomerulus;Coffee grounds>Blood cells and protein>nephron|Afferent arteriole;Drips>Filtrate>nephron|Bowman's capsule;Water poured in>Blood arriving>nephron|Afferent arteriole;Collected urine>Urine>nephron|Collecting duct
+V h=nephron|Glomerulus,nephron|Bowman's capsule,nephron|Afferent arteriole,nephron|Efferent arteriole; l=nephron|Glomerulus,nephron|Bowman's capsule,nephron|Afferent arteriole,nephron|Efferent arteriole; d=.4
+- Step one: filter everything|The **glomerulus** is a knot of leaky capillaries. The artery in is wider than the artery out, so pressure builds and fluid is pushed into **Bowman's capsule**.
+V h=nephron|Proximal convoluted tubule; l=nephron|Proximal convoluted tubule; fx=flow:nephron
+- Step two: take back what you need|You filter 180 litres a day. Imagine emptying your whole house into the street, then carrying back everything you want to keep. The **proximal tubule** takes back about two thirds of the water and salt, and all of the sugar.
+V h=nephron|Loop of Henle; l=nephron|Loop of Henle
+- Step three: make it salty|The **loop of Henle** dives deep and builds a very salty zone around itself. Salt pulls water. A desert rat has enormous loops and almost never drinks.
+V h=nephron|Distal convoluted tubule,nephron|Collecting duct; l=nephron|Distal convoluted tubule,nephron|Collecting duct
+- Step four: final adjustments|The **distal tubule** fine-tunes salt. The **collecting duct** runs down through the salty zone. A hormone, **ADH**, opens water gates in it. Thirsty: gates open, urine is dark. Too much to drink: gates closed, urine is pale.
++ Sugar in the urine|Healthy urine has no sugar, because it is all taken back. In **diabetes** there is too much to carry, so it spills over and drags water with it. That is why the first signs are passing a lot of urine and constant thirst. The word _mellitus_ means honey-sweet: doctors once tasted it.
+V h=-; l=-; d=0; fx=flow:nephron
+> In order along the nephron|Glomerulus>Proximal tubule>Loop of Henle>Distal tubule>Collecting duct|Filter, reclaim, salt, tune, save water.
+! Tap the knot of capillaries where filtering happens|nephron|Glomerulus|**Glomerulus** is Latin for little ball of yarn.
+? Which of these should NOT pass into the filtrate?|*Red blood cells|Water|Glucose|Salt|!They are far too big. Red cells in urine mean the filter is damaged or there is bleeding lower down.
+? On a hot day ADH rises. Your urine becomes|*darker and less|paler and more|sweet|unchanged|!More water is saved.
+
+@lesson Down to the bladder|5
+V s=Kidney,Ureter,Urinary bladder,Urethra,Prostate; g=sys:skeletal; f=Kidney,Urinary bladder,Prostate; az=14; el=4; l=Ureter:L,Urinary bladder; fx=flow:urine
+- Squeezed, not poured|The [[Ureter]] is a muscular tube about 25 cm long that squeezes a jet of urine down a few times a minute, even if you are lying down.
+V fx=-; h=Ureter; l=Ureter:L; d=.3
++ The worst pain|A kidney stone is a crystal, usually of calcium. It sticks where the ureter is narrow: at the kidney, at the brim of the pelvis, and at the bladder wall. Pain comes in waves from loin to groin, and the person cannot keep still. Many say it is worse than childbirth.
+V h=Urinary bladder; l=Urinary bladder,Prostate; f=Urinary bladder,Prostate,Hip bone
+- A balloon with two taps|The [[Urinary bladder]] stretches like a balloon. You feel it at about 150 to 200 ml and urgently at 400 to 500. The inner tap opens by itself. The outer tap is yours to control, once you have learned to at two or three years old.
+- Why women get more infections|A woman's urethra is about 4 cm long. A man's is about 20. Bacteria have a much shorter climb. Drinking water and wiping front to back help prevent it.
+V h=Prostate; l=Prostate
++ The slow stream|The [[Prostate]] wraps the urethra like a doughnut. It often grows after 50, so older men may wait, strain, and wake at night to pass water. It is usually harmless, but it should be checked, because cancer can feel the same.
+V h=-; l=-; d=0; f=Kidney,Urinary bladder,Prostate
+! Tap the tube that joins each kidney to the bladder|Ureter|Do not confuse it with the **urethra**, the final way out. Ur**eter** has two e's, one for each kidney.
+? Pain in waves from loin to groin suggests|*a stone in the ureter|appendicitis|a full bladder|a hernia|!Called **renal colic**.
+? Why are bladder infections commoner in women?|*A shorter urethra|A smaller bladder|Weaker kidneys|More hormones|!Four centimetres against twenty.
