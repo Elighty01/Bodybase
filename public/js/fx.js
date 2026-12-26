@@ -15,7 +15,7 @@ export class Motion {
   puff(ids, d) { for (const i of ids) { this.s.inf[i] = d; this.s.write(i); } }
   // ---- heart: atria squeeze first, ventricles follow and twist
   _beat(rate) {
-    const st = this.s, f = q => st.find(q), at = f(['Left atrium', 'Right atrium']), ve = f(['Ventricles', 'Papillary muscles']), on = f(['Left coronary artery', 'Right coronary artery', 'Cardiac veins', 'Coronary sinus']), c = st.box(f('Ventricles')).c, ca = st.box(at).c, bpm = +rate || 72, av = f(['Mitral valve', 'Tricuspid valve']), sl = f(['Aortic valve', 'Pulmonary valve']), ax = [.45, -.8, .4];
+    const st = this.s, f = q => st.find(q), at = f(['Left atrium', 'Right atrium']), ve = f(['Ventricles', 'Papillary muscles']), on = f(['Left coronary artery', 'Right coronary artery', 'Cardiac veins', 'Coronary sinus', 'Epicardial fat']), c = st.box(f('Ventricles')).c, ca = st.box(at).c, bpm = +rate || 72, av = f(['Mitral valve', 'Tricuspid valve']), sl = f(['Aortic valve', 'Pulmonary valve']), ax = [.45, -.8, .4];
     return { tick: t => { const p = t * bpm / 60 % 1, A = smooth(0, .1, p) * smooth(.26, .14, p), V = smooth(.16, .3, p) * smooth(.62, .46, p); const mv = about(c, ax, V * .07, [1 - V * .075, 1 - V * .045, 1 - V * .075]), ma = about(ca, ax, 0, [1 - A * .07, 1 - A * .06, 1 - A * .07]); this.pose(ve, mv); this.pose(on, mv); this.pose(at, ma); this.puff(av, V * -.0004); this.puff(sl, V * .0006); this.phase = p; }, end: () => { this.pose([...at, ...ve, ...on]); this.puff([...av, ...sl], 0); } };
   }
   // ---- breathing: diaphragm drops, ribs swing up and out, lungs fill

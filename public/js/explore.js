@@ -4,7 +4,7 @@ import { D, SYS, note, lessonsWith, loadInfo } from './data.js';
 import { S, save, mastery } from './store.js';
 
 export const STOPS = ['Skin', 'Surface muscles', 'Deep muscles', 'Organs', 'Vessels and nerves', 'Skeleton'];
-const VAULT = /^(Frontal bone|Parietal bone)$/, FRONT = /^(Rib \d+|Costal cartilages|Body of sternum|Manubrium|Xiphoid process)$/, ORBIT = /rectus$|Superior oblique|Inferior oblique|palpebrae|Common tendinous|Check ligament|Trochlea of/, HIDE = new Set(['reproductive']), EYE = /^(Sclera|Cornea|Iris|Lens|Anterior chamber)/;
+const VAULT = /^(Frontal bone|Parietal bone)$/, FRONT = /^(Rib \d+|Costal cartilages|Body of sternum|Manubrium|Xiphoid process)$/, ORBIT = /rectus$|Superior oblique|Inferior oblique|palpebrae|Common tendinous|Check ligament|Trochlea of/, HIDE = new Set(['reproductive']), EYE = /^(Sclera|Cornea|Iris)/;
 export const MODELS = [
   ['The body', [['body', 'Whole body'], ['female', 'Female body'], ['cord', 'Spine and cord']]],
   ['Look inside', [['@heart', 'Heart'], ['@brainview', 'Brain'], ['@skull', 'Skull'], ['@hand', 'Hand'], ['@foot', 'Foot'], ['@larynxview', 'Larynx'], ['@lungview', 'Lungs'], ['@earview', 'Ear'], ['eye', 'Eye'], ['kidney', 'Kidney'], ['knee', 'Knee'], ['node', 'Lymph node']]],
@@ -17,7 +17,7 @@ export function peelShow(st, t, off) {
   const o = [], O = new Set(off); const dep = st.packs.muscles.meta.depth || [], mb = st.packs.muscles.base;
   for (const p of st.parts) {
     if (p.space !== 'body' || O.has(p.sys) || (HIDE.has(p.sys) && !O.has('+' + p.sys))) continue; let on = true; const k = p.pack;
-    if (k === 'skin') on = t < .5; else if (k === 'muscles') { const d = ORBIT.test(p.name) ? .62 : dep[p.id - mb] ?? .5; on = t < 1.08 + 1.72 * d; }
+    if (k === 'skin') on = p.name === 'Subcutaneous fat' ? t < .76 : t < .4; else if (k === 'muscles') { const d = ORBIT.test(p.name) ? .62 : dep[p.id - mb] ?? .5; on = t < 1.08 + 1.72 * d; }
     else if (k === 'bones') on = !(t > 2.55 && t < 3.55 && (FRONT.test(p.name) || VAULT.test(p.name)));
     else if (k === 'arteries' || k === 'veins' || k === 'nerves') on = t > 1.6 && t < 4.5; else if (k === 'lymph') on = t > 1.6 && t < 4.5; else if (k === 'heart') on = t > 1.6 && t < 4.5 && !/cavity|valve|Papillary/.test(p.name);
     else if (k === 'brain') on = t > 2.5 && t < 3.55; else if (k === 'eyes') on = t < 3.55 && (t > 1.05 || EYE.test(p.name)); else if (k === 'ear') on = false; else on = t > 1.6 && t < 3.55; if (on && k === 'organs' && p.name === 'Mesentery') on = false; if (on) o.push(p.id);
@@ -39,7 +39,7 @@ const ALIAS = { 'middle lobe of lung': 'lung lungs', 'lower lobe of lung': 'lung
 const plain = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u2018\u2019`]/g, "'").replace(/oe|ae/g, 'e').replace(/\s+/g, ' ').trim(); const PL = new Map(), pl = t => PL.get(t) ?? (PL.set(t, plain(t)), PL.get(t));
 export function search(st, q, n = 40, subs) {           // subs: named parts of a structure too, such as the long head of biceps
   q = plain(q); if (q.length < 2) return []; const W = q.split(' '), seen = new Set(), out = []; for (const s of st.structs) {
-    if (s.sys === 'analogy' || !s.parts.length) continue; const low = s.name.toLowerCase(), k = pl(s.name), key = k + s.space; if (seen.has(key)) continue; const al = s.space === 'body' || !st.byName.get(low).some(x => x.space === 'body') ? pl(ALIAS[low] || '') : '', all = k + ' ' + al;
+    if (s.sys === 'analogy' || s.sys === 'medical' || !s.parts.length) continue; const low = s.name.toLowerCase(), k = pl(s.name), key = k + s.space; if (seen.has(key)) continue; const al = s.space === 'body' || !st.byName.get(low).some(x => x.space === 'body') ? pl(ALIAS[low] || '') : '', all = k + ' ' + al;
     const sc = k === q ? 0 : (' ' + al + ' ').includes(' ' + q + ' ') ? .5 : k.startsWith(q) ? 1 : k.includes(' ' + q) ? 2 : (' ' + al).includes(' ' + q) ? 2.5 : k.includes(q) ? 3 : W.length > 1 && W.every(w => (' ' + all).includes(' ' + w)) ? 3.5 : W.length > 1 && W.every(w => all.includes(w)) ? 4 : 9; seen.add(key); const far = s.space === 'body' ? 0 : s.space === 'female' && st.byName.get(low).some(x => x.space === 'body') ? 2.4 : .6; if (sc < 9) out.push([sc + far + k.length / 200, s]);
     else if (subs && q.length > 2) for (const b of new Set(s.parts.map(i => st.parts[i].sub))) { if (!b) continue; const t = pl(b), all2 = t + ' ' + k; if (t.startsWith(q) || t.includes(' ' + q) || (W.length > 1 && W.every(w => (' ' + all2).includes(' ' + w)))) out.push([(t === q ? 1 : 4.5) + far + t.length / 200, { name: b, of: s.name, sys: s.sys, space: s.space, parts: s.parts.filter(i => st.parts[i].sub === b) }]); }
   } return out.sort((a, b) => a[0] - b[0]).slice(0, n).map(x => x[1]);

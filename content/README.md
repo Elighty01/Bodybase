@@ -4,9 +4,16 @@ Each `c_<id>.txt` file is one course. `order.txt` sets the order of the courses.
 
 ```
 @course The heart|One line that sells it
-@lesson Four rooms, two pumps|6            title | minutes
+@lesson Four rooms, two pumps              the minutes are counted for you
 V s=Ventricles,Left atrium; az=14; el=6    the 3D picture for the steps below
-- Title|Text with **bold**, _Latin_ and [[Femur]] links into the model
+- Title|Text with **bold**, _Latin_ and [[Femur]] links into the model // a new paragraph
+& More about the card above, behind an "Explain more" button
+% Title|An example from everyday life
+^ Title|Something the learner can try right away
+$ Title|Place and year|What happened|What it shows|Journal, year>https://...      a real case with its source
+$ Title|Typical case|What happened|What it shows           an invented patient
+* Title|drawing|Text                       a picture or a table, see below
+/ first point;second point;third point     "In short", at the end of a lesson
 + Title|A clinical note
 " Title|A memory aid
 . Title|FSH=Grows the follicle;LH=Triggers ovulation        a small table
@@ -17,7 +24,9 @@ V s=Ventricles,Left atrium; az=14; el=6    the 3D picture for the steps below
 = Match the pairs|A=1;B=2;C=3|Why
 ```
 
-The `V` line stays in force until the next one. `V!` starts from a clean slate.
+The `V` line stays in force until the next one. `V!` starts from a clean slate. `V( ...` starts a side view for the cards up to `V)`, and then the old view comes back.
+
+Real cases should be true: check the names, the year and the numbers in at least one good source before you add one.
 
 | Key | Meaning |
 | --- | --- |
@@ -30,11 +39,28 @@ The `V` line stays in force until the next one. `V!` starts from a clean slate.
 | `d` | how far to dim the rest, 0 to 1 |
 | `x` | pull the parts away from each other, 0 to 1 |
 | `c` | slice, `x`, `y` or `z` then `:position` |
+| `w` | wounds and illness, `kind^Part^place^radius`, then swelling in mm and strength. Kinds: `dead red pale blood yellow black swell hole` |
+| `b` | a broken bone, `Bone+everything beyond it^place^direction^shift in mm^turn in degrees` |
+| `m` | moves a part out of place or puts a medical object somewhere, `Part^shift^size^turn` |
+| `t` | tints a part, `Part^#rrggbb^strength` |
 | `fx` | movement: `beat`, `breathe`, `bend:elbow`, `flow:heart` and others in `public/js/fx.js` |
+
+A place is `x/y/z` in metres, `Part` for its middle, `Part+x/y/z` in mm from its middle, or `Part%x/y/z` where 1 is the edge of the part. Medical objects are called `props|Pacemaker`, `props|Peanut` and so on.
+
+Drawings for `*`: `ecg spike pressure spiro cycle levers sight jump swap cross filter seesaw cochlea healing pump clot airways` are ready-made pictures. These are built from your own words:
+
+```
+steps:r/Title|small text>g/Title|small text        numbered steps; r b g y v k set the colour
+loop:words in the middle:b/Body>r/Heart>Lungs       a circle of arrows
+bars:mm:r/Left ventricle=10|note,b/Right=4          amounts side by side
+versus:r/Artery|b/Vein:Wall=Thick=Thin;Valves=No=Yes   a small table
+time:Mouth=a minute;Stomach=2 to 5 hours            what happens when
+dots:17/20:17 of 20 are clots                       so many out of so many
+```
 
 Names: `Femur` is both sides, `Femur:L` is the left, `Biceps brachii/Long head` is one part, `kidney|Ureter` is a part of a close-up model, `sys:skeletal` is a whole system, `@carpals` is a set from `sets.txt`.
 
-Other files: `sets.txt` holds quiz topics and groups, `cases.txt` the clinical cases, `routes.txt` the Route runner journeys, and `info_*.txt` the note on each structure:
+Other files: `words.txt` holds plain meanings of hard words (`term, other form|meaning`), which a learner sees by tapping the word. `sets.txt` holds quiz topics and groups, `cases.txt` the clinical cases, `routes.txt` the Route runner journeys, and `info_*.txt` the note on each structure:
 
 ```
 i|Femur|What it is|In the clinic (optional)

@@ -1,0 +1,32 @@
+# notes for the parts added on 26 December: nerves, fat, and the medical objects used in the real cases
+i|Intercostal nerves|Eleven pairs that run around the chest wall, each in a groove under its rib. They move the muscles between the ribs and feel the skin in front.|Shingles follows one of these nerves, so its blisters form a belt on one side only.
+i|Subcostal nerve|The nerve of the twelfth thoracic level. It runs below the last rib to the belly wall.|It supplies a band of skin between the navel and the groin.
+i|Sympathetic trunk|Two chains of small knots beside the spine, from the neck to the tail bone. They carry the "fight or flight" orders to the heart, the vessels and the sweat glands.|If the chain is damaged in the neck, the pupil gets small, the lid droops and that side of the face stops sweating: Horner's syndrome.
+i|Recurrent laryngeal nerve|A branch of the vagus that goes down into the chest, turns back, and climbs up beside the windpipe to the voice box. The left one loops under the arch of the aorta.|It is close to the thyroid gland. If it is hurt in surgery, or pressed by a tumour in the chest, the voice becomes hoarse.
+i|Long thoracic nerve|A thin nerve from C5, C6 and C7 that runs down the side of the chest to [[Serratus anterior]].|If it fails, the shoulder blade sticks out like a wing.
+i|Greater occipital nerve|The nerve of the skin on the back of the head, from the second neck level.|When it is irritated, pain shoots from the neck up over the back of the head.
+i|Inferior alveolar nerve|Runs inside the lower jaw and feels the lower teeth. Its end leaves the jaw through a small hole as the mental nerve, for the lower lip and the chin (_mentum_ is Latin for chin).|Dentists numb it with one injection near the back of the jaw. That is why the lip goes numb too.
+i|Infraorbital nerve|Leaves the skull through a hole under the eye and gives feeling to the cheek, the side of the nose and the upper lip.|A numb cheek after a blow to the eye suggests a broken floor of the eye socket.
+i|Superior gluteal nerve|Leaves the pelvis above [[Piriformis]] and drives [[Gluteus medius]] and minimus, the muscles that keep the pelvis level.|If it is hurt, the pelvis drops to the other side at every step.
+i|Pudendal nerve|The main nerve of the pelvic floor, from S2, S3 and S4. It controls the outer rings of the bladder and the bowel.|It can be numbed to make a birth less painful.
+i|Lateral cutaneous nerve of thigh|Gives feeling to the skin on the outer side of the thigh. It passes under the groin ligament near the hip bone.|Tight belts or trousers can press on it, and a patch of the thigh burns or goes numb.
+i|Sural nerve|A nerve of feeling for the outer side of the foot and the heel.|Surgeons can take a piece of it to repair a more important nerve.
+i|Medial plantar nerve|The larger branch of the [[Tibial nerve]] in the sole. It feels most of the sole and the big toe side.|It is to the foot what the median nerve is to the hand.
+i|Lateral plantar nerve|The smaller branch of the [[Tibial nerve]] in the sole. It drives most of the small muscles of the foot.|It is to the foot what the ulnar nerve is to the hand.
+i|Subcutaneous fat|The soft layer between the skin and the muscles. It keeps you warm, softens blows and stores energy.|Insulin is injected into this layer, because it is taken up slowly from here.
+i|Epicardial fat|Yellow fat in the grooves of the heart. It wraps the [[Left coronary artery|coronary arteries]] like packing around a pipe, and gives the heart muscle fuel.|Surgeons must often search in it to find the arteries for a bypass.
+i|props/Iron bar|The kind of iron bar that passed through the head of Phineas Gage in 1848. The real one is a little over a metre long and weighs six kilograms.
+i|props/Blood under the skull|A lens-shaped pool of blood between the skull and the brain's tough cover: an extradural haemorrhage.|It presses on the brain and has to be let out within hours.
+i|props/Stone|A stone that has formed in the urine or the bile.
+i|props/Stent|A small tube of metal mesh that holds a narrow artery open.
+i|props/Syringe|A syringe with a needle, used here to show where an injection or a puncture goes in.
+i|props/Gallstones|Stones made of hardened bile. Most people who have them never notice.|They hurt when one gets stuck in the pipe.
+i|props/Peanut|A peanut in the right main bronchus, the place where swallowed-the-wrong-way things usually end up.
+i|props/Clot in the leg|A blood clot in the deep vein of the thigh: a deep vein thrombosis.
+i|props/Clot in the lung|A clot that has travelled from the leg and got stuck in the artery of the lung: a pulmonary embolism.
+i|props/Heart catheter|A long thin tube that is pushed through a vein at the elbow into the heart, as Werner Forssmann did in 1929.
+i|props/Artificial hip|A metal ball on a stem, fixed in the thigh bone, that turns in a plastic cup in the pelvis.
+i|props/Donor kidney|A kidney from another person. It is placed low in the pelvis, close to big vessels and the bladder.
+i|props/Pacemaker|A small box under the skin with a battery and a wire to the heart. When the heart is too slow, it gives the beat.
+i|props/Shock pads|The sticky pads of a defibrillator, one below the right collarbone and one on the left side of the chest.
+i|props/Lens implant|A clear plastic lens that replaces a cloudy one in a cataract operation. The thin arms hold it in place.

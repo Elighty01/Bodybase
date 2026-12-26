@@ -1,5 +1,5 @@
 """Assemble, simplify and attribute every body part. Output: parts.pkl"""
-import raw,structs,fibre,pickle,re,numpy as np,meshoptimizer as mo,time,collections
+import raw,structs,fibre,pickle,re,numpy as np,meshoptimizer as mo,time,collections,sub as subdiv
 def vnorm(V,F):
     n=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); N=np.zeros_like(V)
     for k in range(3): np.add.at(N,F[:,k],n)
@@ -41,9 +41,10 @@ def budget(n,pk,A,nf,mat):
     if n in('External oblique','Serratus anterior'): t=3600
     if n in('Latissimus dorsi','Rectus abdominis','Internal oblique','Transversus abdominis'): t=4200
     if n in('Temporalis','Masseter','Orbicularis oculi','Orbicularis oris','Occipitofrontalis','Buccinator'): t=2200
-    if n in('Ventricles',): t=8200
+    if n in('Ventricles',): t=30000
+    if n in('Left atrium','Right atrium'): t=15000
     if 'lobe of lung' in n: t=6500
-    t*={'muscles':.55,'bones':.68,'arteries':.56,'veins':.66,'organs':.8,'brain':.6,'lungs':.75}.get(pk,1)
+    t*={'muscles':.50,'bones':.70,'arteries':.56,'veins':.66,'organs':.64,'brain':.62,'lungs':.52,'heart':.42}.get(pk,1)
     return int(min(nf,max(56,t)))
 if __name__=='__main__':
     t0=time.time(); _,m=raw.male(); ex=pickle.load(open('extra_reg.pkl','rb')); P=[]
@@ -57,11 +58,13 @@ if __name__=='__main__':
     for p in P: has[p['n']].add(p['s'])
     for p in P:
         if len(has[p['n']]-{''})==1 and not re.search(r'\b(left|right)\b',p['raw'],re.I): p['s']=''
-    W=collections.Counter()
+    W=collections.Counter(); R=collections.Counter()
     for p in P:
         p['pack']=pack(p['n'],p['sys']); V,F=p['V'],p['F']; N=p['N'] if p['N'] is not None else vnorm(V,F)
         w0=len(V); V,F,N=weld(V,F,N); W[p['pack']]+=w0-len(V)
-        A=area(V,F); T=budget(p['n'],p['pack'],A,len(F),p['mat'])
+        A=area(V,F); T=budget(p['n'],p['pack'],A,10**9,p['mat'])
+        # the scans store many parts with very few faces: round those off before cutting to size
+        if p['pack']!='skin' and len(F)<T*(.62 if p['pack'] in('arteries','veins','brain') else .85) and len(F)>40: V,F=subdiv.loopfit(V,F); N=vnorm(V,F); R[p['pack']]+=1
         if len(F)>T*1.15: F=simp(V,F,T,.05 if p['pack'] in('arteries','veins') else .035)
         F,V,N=compact(F,V,N); p['V'],p['F'],p['N']=V,F,N
         L1=simp(V,F,max(40,len(F)*.34),.05); p['F1']=L1 if len(L1)>=12 else F
@@ -70,4 +73,4 @@ if __name__=='__main__':
     c=collections.Counter(); c1=collections.Counter(); v=collections.Counter()
     for p in P: c[p['pack']]+=len(p['F']); c1[p['pack']]+=len(p['F1']); v[p['pack']]+=len(p['V'])
     for k in c: print(f'{k:9s} tris {c[k]:7d} lod1 {c1[k]:6d} verts {v[k]:7d}')
-    print('welded',dict(W)); print('total',sum(c.values()),sum(c1.values()),sum(v.values()),'parts',len(P),'structures',len({(p['sys'],p['n']) for p in P}),round(time.time()-t0,1),'s')
+    print('welded',dict(W),'rounded',dict(R)); print('total',sum(c.values()),sum(c1.values()),sum(v.values()),'parts',len(P),'structures',len({(p['sys'],p['n']) for p in P}),round(time.time()-t0,1),'s')

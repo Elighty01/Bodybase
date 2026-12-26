@@ -1,7 +1,7 @@
 // The 3D stage: loads model packs, draws tissue, picks parts, moves the camera, places labels.
 import * as THREE from 'three';
 import { VERT, FRAG, PICK_VERT, PICK_FRAG, BG_VERT, BG_FRAG } from './shaders.js';
-import { TISSUES, TISSUE_NAMES } from './tissues.js';
+import { TISSUES, TISSUE_NAMES, TONES } from './tissues.js';
 
 THREE.ColorManagement.enabled = false;             // tissue colours are already display values
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -61,7 +61,7 @@ export class Stage {
     }
     const n = this.parts.length; this.rows = Math.ceil(n / PER) + 1; this.tex = new Float32Array(TW * this.rows * 4);
     this.op = new Float32Array(n); this.opT = new Float32Array(n); this.gh = new Float32Array(n); this.ghT = new Float32Array(n); this.hi = new Float32Array(n); this.hiT = new Float32Array(n);
-    this.off = new Float32Array(n * 3); this.offT = new Float32Array(n * 3); this.inf = new Float32Array(n); this.pose = new Map();
+    this.off = new Float32Array(n * 3); this.offT = new Float32Array(n * 3); this.inf = new Float32Array(n); this.pose = new Map(); this.brk = new Uint8Array(n); this.wnd = new Uint8Array(n); this.sick = new Set();
     this.byName = new Map(); this.structs.forEach(s => { const k = s.name.toLowerCase(); if (!this.byName.has(k)) this.byName.set(k, []); this.byName.get(k).push(s); });
     this.pt = new THREE.DataTexture(this.tex, TW, this.rows, THREE.RGBAFormat, THREE.FloatType); this.pt.needsUpdate = true;
     this.parts.forEach(p => this.write(p.id));
@@ -72,12 +72,12 @@ export class Stage {
     else { t[o] = 1; t[o + 1] = 0; t[o + 2] = 0; t[o + 3] = x; t[o + 4] = 0; t[o + 5] = 1; t[o + 6] = 0; t[o + 7] = y; t[o + 8] = 0; t[o + 9] = 0; t[o + 10] = 1; t[o + 11] = z; }
     t[o + 12] = this.op[i]; t[o + 13] = this.hi[i]; t[o + 14] = p.mi ??= Math.max(0, TISSUE_NAMES.indexOf(p.mat)); t[o + 15] = this.inf[i];
     const c = p.ovr || p.tint; if (c) { t[o + 16] = c[0]; t[o + 17] = c[1]; t[o + 18] = c[2]; t[o + 19] = c[3] ?? 1; } else t[o + 19] = 0;
-    t[o + 20] = this.gh[i]; this.texDirty = true;
+    t[o + 20] = this.gh[i]; t[o + 21] = this.brk[i]; t[o + 22] = this.wnd[i]; this.texDirty = true;
   }
   buildMaterials() {
-    const mt = new Float32Array(3 * 96 * 4); TISSUE_NAMES.forEach((k, i) => { const m = TISSUES[k]; mt.set([...m.a, m.rough, ...m.b, m.wet, m.pat, m.scale, m.sss, m.bump], i * 12); });
+    const mt = this.mt = new Float32Array(3 * 96 * 4); TISSUE_NAMES.forEach((k, i) => { const m = TISSUES[k]; mt.set([...m.a, m.rough, ...m.b, m.wet, m.pat, m.scale, m.sss, m.bump], i * 12); });
     const tm = new THREE.DataTexture(mt, 3, 96, THREE.RGBAFormat, THREE.FloatType); tm.needsUpdate = true;
-    this.u = { tPart: { value: this.pt }, tMat: { value: tm }, tNoise: { value: noiseTexture() }, uClip: { value: new THREE.Vector4(0, 0, 0, -1) }, uClipOn: { value: 0 }, uHalf: { value: 1 }, uSkin: { value: 0 }, uTime: { value: 0 }, uDim: { value: 0 }, uPx: { value: .001 }, uHi: { value: new THREE.Vector3(.42, .98, .86) }, uCam: { value: new THREE.Vector3() }, uOnly: { value: 0 } };
+    this.u = { tPart: { value: this.pt }, tMat: { value: tm }, tNoise: { value: noiseTexture() }, uClip: { value: new THREE.Vector4(0, 0, 0, -1) }, uClipOn: { value: 0 }, uHalf: { value: 1 }, uSkin: { value: 0 }, uTime: { value: 0 }, uDim: { value: 0 }, uPx: { value: .001 }, uHi: { value: new THREE.Vector3(.42, .98, .86) }, uCam: { value: new THREE.Vector3() }, uOnly: { value: 0 }, uW: { value: [0, 1, 2, 3].map(() => new THREE.Vector4(0, 0, 0, 1)) }, uWk: { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) }, uWs: { value: 1 }, uBr: { value: new THREE.Vector4(0, 1, 0, 9) }, uBm: { value: new THREE.Matrix4() } };
     this.dimT = 0; const raw = o => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, ...o });
     this.mk = pk => {
       const u = { ...this.u, uLo: { value: new THREE.Vector3(...pk.meta.lo) }, uScale: { value: pk.meta.size / pk.meta.q }, uBase: { value: pk.base } };
@@ -136,7 +136,7 @@ export class Stage {
   // ---------- what is on show ----------
   // v: {show, ghost, hi, dim, explode, from, fast}
   view(v) {
-    const S = new Set(this.find(v.show)), G = new Set(this.find(v.ghost)), H = new Set(this.find(v.hi)); this.cur = v; this.out = v.soft ? 1 : 2.3; const all = [...S, ...G]; if (all.length) this.space = this.parts[all[0]].space;
+    if (this.sick.size) this.hurt(null); const S = new Set(this.find(v.show)), G = new Set(this.find(v.ghost)), H = new Set(this.find(v.hi)); this.cur = v; this.out = v.soft ? 1 : 2.3; const all = [...S, ...G]; if (all.length) this.space = this.parts[all[0]].space;
     H.forEach(i => { if (!S.has(i) && !G.has(i)) S.add(i); });
     for (let i = 0; i < this.parts.length; i++) { const s = S.has(i), gl = s && this.isGlass(i), g = gl || (G.has(i) && !s); this.opT[i] = s && !gl ? 1 : 0; this.ghT[i] = g ? gl ? 1 : v.gv || 1 : 0; this.hiT[i] = H.has(i) ? 1 : 0; }
     this.dimT = v.dim ? (v.dim === true ? 1 : v.dim) : 0; this.explode(v.explode || 0, v.from); if (v.fast || this.reduced) this.snap(); this.markAll(); this.wake(); return this.need3([...S, ...G]);
@@ -150,6 +150,20 @@ export class Stage {
     this.ex = k; const vis = []; for (let i = 0; i < this.parts.length; i++) if (this.opT[i] > 0 || this.ghT[i] > 0) vis.push(i); if (!vis.length) return; const c = from || this.box(vis, true).c;
     for (const i of vis) { const p = this.parts[i]; for (let a = 0; a < 3; a++) this.offT[i * 3 + a] = (p.c[a] - c[a]) * k * (a === 1 && this.space === 'body' && vis.length > 400 ? .35 : 1); } this.anim = true; this.wake();
   }
+  tone(k) {                                              // the skin colour chosen in Settings
+    const t = TONES[k] || TONES[2], C = t.map(c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255)); [['skin', 0], ['lip', 2]].forEach(([n, i]) => { const o = TISSUE_NAMES.indexOf(n) * 12; this.mt.set(C[i], o); this.mt.set(C[i + 1], o + 4); }); this.u.tMat.value.needsUpdate = true; this.wake();
+  }
+  // Injuries, illnesses and medical objects a lesson puts on the body, on top of a view. They grow in over a second.
+  // w [[kind, parts, [x,y,z], radius, swelling, strength]], b [parts, point, normal, shift, turn], m [[parts, place, size, turn]], t [[parts, [r,g,b], how much]]
+  hurt(o, fast) {
+    const U = this.u, seen = this.sick; for (const i of seen) { this.brk[i] = this.wnd[i] = 0; this.pose.delete(i); this.parts[i].ovr = null; this.write(i); } seen.clear(); this.fx.delete('hurt'); if (!o || !(o.w || o.b || o.m || o.t)) return;
+    const flag = (q, f) => { for (const i of this.find(q)) { f(i); seen.add(i); } }, rot = (r = [0, 0, 0]) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(r[0] * DEG, r[1] * DEG, r[2] * DEG)), KIND = { dead: 1, red: 2, pale: 3, blood: 4, yellow: 5, black: 6, swell: 7, hole: 9 };
+    (o.w || []).slice(0, 4).forEach(([k, q, c, r, sw = 0, st = 1], j) => { U.uW.value[j].set(...c, r); U.uWk.value[j].set(KIND[k] || 7, st, sw / 1000, 0); flag(q, i => { this.wnd[i] |= 1 << j; }); });
+    for (const [q, p, z = 1, r] of o.m || []) { const M = new THREE.Matrix4().makeTranslation(...p).multiply(rot(r)).multiply(new THREE.Matrix4().makeScale(z, z, z)); flag(q, i => { const c = this.parts[i].space === 'props' ? M : new THREE.Matrix4().makeTranslation(...p).multiply(new THREE.Matrix4().makeTranslation(...this.parts[i].c)).multiply(rot(r)).multiply(new THREE.Matrix4().makeScale(z, z, z)).multiply(new THREE.Matrix4().makeTranslation(...this.parts[i].c.map(v => -v))); this.pose.set(i, c); }); }
+    for (const [q, c, k = 1] of o.t || []) flag(q, i => { this.parts[i].ovr = [...c, k]; });
+    let grow = () => {}; if (o.b) { const [q, p, n, sh = [0, 0, 0], tr = [0, 0, 0]] = o.b, N = new THREE.Vector3(...n).normalize(); U.uBr.value.set(N.x, N.y, N.z, N.dot(new THREE.Vector3(...p))); flag(q, i => { this.brk[i] = 1; }); grow = k => U.uBm.value.makeTranslation(p[0] + sh[0] * k / 1000, p[1] + sh[1] * k / 1000, p[2] + sh[2] * k / 1000).multiply(rot(tr.map(v => v * k))).multiply(new THREE.Matrix4().makeTranslation(-p[0], -p[1], -p[2])); }
+    for (const i of seen) this.write(i); this.markAll(); const set = k => { U.uWs.value = k; grow(k); }; if (fast || this.reduced) set(1); else { set(0); const t0 = performance.now() + 450; this.fx.set('hurt', () => { const k = clamp((performance.now() - t0) / 900, 0, 1); set(ease(k)); if (k >= 1) this.fx.delete('hurt'); }); } this.wake();
+  }
   tint(ids, rgb) { for (const i of ids) { this.parts[i].ovr = rgb; this.write(i); } this.wake(); }
   markAll() { this.anim = true; for (const k in this.packs) this.packs[k].dirty = true; }
   slice(axis, at, flip) {                        // axis 'x'|'y'|'z' or null
@@ -157,10 +171,10 @@ export class Stage {
   }
   reindex(pk) {                                  // copy only what is visible, at the detail the phone can afford
     const m = pk.meta, end = pk.base + pk.n; pk.dirty = false; let ns = 0, ng = 0; const lod = this.lod;
-    for (let i = pk.base; i < end; i++) { const p = this.parts[i], full = !lod || this.hiT[i] > 0, c = full ? p.n0 : p.n1; if (this.op[i] > 0 || this.opT[i] > 0) ns += c; if (this.gh[i] > 0 || this.ghT[i] > 0) ng += p.n1; }
+    for (let i = pk.base; i < end; i++) { const p = this.parts[i], full = !lod || this.hiT[i] > 0 || this.brk[i] > 0 || this.wnd[i] > 0, c = full ? p.n0 : p.n1; if (this.op[i] > 0 || this.opT[i] > 0) ns += c; if (this.gh[i] > 0 || this.ghT[i] > 0) ng += p.n1; }
     const put = (mesh, n, test, ghost) => {
       mesh.visible = n > 0; if (!n) return; let ix = mesh.geometry.index; if (ix.array.length < n) { mesh.geometry.setIndex(ix = new THREE.BufferAttribute(new Uint32Array(Math.ceil(n * 1.15)), 1)); ix.setUsage(THREE.DynamicDrawUsage); }
-      const a = ix.array; let o = 0; for (let i = pk.base; i < end; i++) if (test(i)) { const p = this.parts[i], full = !ghost && (!lod || this.hiT[i] > 0), s = full ? p.i0 : p.i1, c = full ? p.n0 : p.n1; a.set((full ? pk.I0 : pk.I1).subarray(s, s + c), o); o += c; }
+      const a = ix.array; let o = 0; for (let i = pk.base; i < end; i++) if (test(i)) { const p = this.parts[i], full = !ghost && (!lod || this.hiT[i] > 0 || this.brk[i] > 0 || this.wnd[i] > 0), s = full ? p.i0 : p.i1, c = full ? p.n0 : p.n1; a.set((full ? pk.I0 : pk.I1).subarray(s, s + c), o); o += c; }
       ix.clearUpdateRanges(); ix.addUpdateRange(0, o); ix.needsUpdate = true; mesh.geometry.setDrawRange(0, o);
     };
     put(pk.solid, ns, i => this.op[i] > 0 || this.opT[i] > 0); put(pk.ghost, ng, i => this.gh[i] > 0 || this.ghT[i] > 0, true);

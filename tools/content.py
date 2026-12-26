@@ -23,6 +23,7 @@ def chk(L):
     for x in L:
         if not ok(x): bad('unknown structure "'+x+'"')
     return L
+FIG=set(re.findall(r'^  (\w+)(?:\(\) \{|: a =>)',open(W+'public/js/draw.js',encoding='utf-8').read(),re.M))
 lst=lambda s:[x.strip() for x in s.split(',') if x.strip()]
 def view(line,cur):
     line=un(line)
@@ -30,15 +31,49 @@ def view(line,cur):
     else: cur=dict(cur); line=line[1:]
     for kv in filter(None,(x.strip() for x in line.split(';'))):
         k,_,v=kv.partition('='); k=k.strip(); v=v.strip()
+        if k=='half' and v!='-': cur['half']=1; continue
         if v in('','-'): cur.pop({'z':'z'}.get(k,k),None); continue
         if k in('s','g','h','f'): cur[k]=chk(lst(v))
         elif k=='l': cur['l']=lst(v); chk([x.split('>')[0] for x in cur['l']])
         elif k in('az','el','x','d','z','up'): cur[k]=float(v); cur[k]=int(cur[k]) if cur[k]==int(cur[k]) else cur[k]
         elif k=='c': a,b,*r=v.split(':'); cur['c']=[a,float(b)]+([True] if r else [])
         elif k=='fx': cur['fx']=lst(v)
-        elif k=='half': cur['half']=1
+        elif k in('w','b','m','t'): cur[k]=hurt(k,v)
         else: bad('view key '+k)
     return cur
+BOX=collections.defaultdict(list)
+for k,p in AT['packs'].items():
+    for r in p['parts']: BOX[ST[r[0]][0].lower()].append((ST[r[0]][2],'LR'[r[1]-1] if r[1] else '',AT['subs'][r[2]].lower(),r[10:13],r[13:16]))
+def parts_of(sel):
+    out=[]
+    for x in sel.split('+'):
+        x=x.strip()
+        if x[:1]=='@': out+=[b for y in flat(x[1:]) for b in parts_of(y)]; continue
+        sp=None
+        if '|' in x: sp,x=x.split('|',1)
+        m=re.search(r':([LR])$',x); sd=m[1] if m else ''; x=re.sub(r':[LR]$','',x); sub=''
+        if '/' in x: x,sub=x.rsplit('/',1)
+        L=[b for b in BOX[x.lower()] if (sp is None or b[0]==sp) and (not sd or b[1] in(sd,'')) and sub.lower() in b[2]]; L=[b for b in L if b[0]=='body'] or L; out+=L
+    return out
+def spot(t):
+    m=re.match(r'^(.*?)([+%])(-?[\d.]+/-?[\d.]+/-?[\d.]+)$',t); nums=lambda q:[float(v) for v in q.split('/')]
+    if not m and re.search('[A-Za-z]',t): t+='+0/0/0'; m=re.match(r'^(.*?)([+%])(-?[\d.]+/-?[\d.]+/-?[\d.]+)$',t)
+    if not m: return nums(t)
+    L=parts_of(m[1])
+    if not L: bad('no place "'+m[1]+'"'); return [0,0,0]
+    lo=[min(b[3][i]-b[4][i] for b in L) for i in range(3)]; hi=[max(b[3][i]+b[4][i] for b in L) for i in range(3)]; d=nums(m[3])
+    return [round((lo[i]+hi[i])/2+(d[i]/1000 if m[2]=='+' else d[i]*(hi[i]-lo[i])/2),5) for i in range(3)]
+def hurt(k,v):
+    sel=lambda q:chk([x.strip() for x in q.split('+')]); num=lambda q:[float(x) for x in q.split('/')]; o=[]
+    for it in v.split(','):
+        f=[x.strip() for x in it.split('^')]
+        if k=='w':
+            if f[0] not in('dead','red','pale','blood','yellow','black','swell','hole'): bad('injury "'+f[0]+'"')
+            o.append([f[0],sel(f[1]),spot(f[2]),float(f[3])/1000]+[float(x) for x in f[4:]])
+        elif k=='b': return [sel(f[0]),spot(f[1]),num(f[2])]+[num(x) for x in f[3:]]
+        elif k=='m': o.append([sel(f[0]),spot(f[1]) if f[0].startswith('props|') else [x/1000 for x in num(f[1])]]+([float(f[2])] if len(f)>2 else [])+([num(f[3])] if len(f)>3 else []))
+        elif k=='t': h=f[1].lstrip('#'); o.append([sel(f[0]),[round(int(h[i:i+2],16)/255,3) for i in(0,2,4)],float(f[2]) if len(f)>2 else 1])
+    return o
 names=lambda txt:[un(m).split('|')[-1] for m in re.findall(r'\[\[([^\]|]+)(?:\|[^\]]*)?\]\]',txt)]
 def links(txt):
     for m in re.findall(r'\[\[([^\]]+)\]\]',txt):
@@ -97,6 +132,16 @@ for f in sorted(glob.glob(W+'content/info*.txt')):
         x=p[7] if p[0]=='m' and len(p)>7 else p[3] if p[0]=='i' and len(p)>3 else ''
         if x: info[p[1]]['x']=x
         for v in(info[p[1]]['d'],x): links(v)
+# ---- word help: plain meanings for the words a beginner may not know
+words=[]; taken={}
+for f in glob.glob(W+'content/words.txt'):
+    for ln in open(f,encoding='utf-8'):
+        if not ln.strip() or ln[0]=='#': continue
+        a,b=[x.strip() for x in ln.split('|',1)]; v=[x.strip() for x in a.split(',')]; where='word '+v[0]
+        for x in v:
+            if x.lower() in taken: bad('"'+x+'" explained twice')
+            taken[x.lower()]=1
+        words.append([v,b])
 # ---- cases and routes
 cases=[]
 for f in glob.glob(W+'content/cases.txt'):
@@ -121,9 +166,23 @@ for cid in order:
         if not ln.strip() or ln[0]=='#': continue
         ln=prot(ln) if ln[0] in 'V!~' else re.sub(r'\[\[[^\]]+\]\]',lambda m:prot(m[0]),ln); t,b=ln[0],ln[1:].strip()
         if ln.startswith('@course'): p=ln[7:].strip().split('|'); C=dict(id=cid,t=p[0],s=p[1],lessons=[])
-        elif ln.startswith('@lesson'): p=ln[7:].strip().split('|'); L=dict(t=p[0],m=int(p[1]),s=[],k=[]); C['lessons'].append(L); cur={}
+        elif ln.startswith('@lesson'): p=ln[7:].strip().split('|'); L=dict(t=p[0],m=int(p[1]),s=[],k=[]); C['lessons'].append(L); cur={}; back=[]
+        elif ln.startswith('V)'): cur=back.pop() if back else bad('V) without V(') or cur
+        elif ln.startswith('V('): back.append(cur); cur=view('V'+ln[2:].lstrip(),cur)
         elif t=='V': cur=view(ln,cur)
         elif t in '-+"': p=b.split('|',1); links(p[1]); L['s'].append(dict(k={'-':'say','+':'clinic','"':'memo'}[t],t=p[0].strip(),x=p[1].strip(),v=cur)); L['k']+= [x for x in names(p[1])]
+        elif t=='&': (L['s'] or bad('nothing to explain') or [{}])[-1]['e']=b; links(b)                                     # more about the card above
+        elif t in'%^': p=b.split('|',1); links(p[1]); L['s'].append(dict(k={'%':'eg','^':'try'}[t],t=p[0].strip(),x=p[1].strip(),v=cur)); L['k']+=names(p[1])
+        elif t=='$':
+            p=[x.strip() for x in b.split('|')]
+            if len(p)<4: bad('a case needs a title, a place and time, a story and a lesson'); continue
+            links(p[2]); links(p[3]); L['s'].append(dict(k='case',t=p[0],w=p[1],x=p[2],y=p[3],v=cur)); tot['cases']+=1
+            if len(p)>4: L['s'][-1]['u']=[x.strip() for x in p[4].split('>',1)]; tot['sources']+=1
+        elif t=='*':
+            p=[x.strip() for x in b.split('|')]; q=p[-1]; sp='|'.join(p[1:-1]); kd=sp.split(':')[0]; links(q); tot['drawings']+=1
+            if kd not in FIG: bad('no drawing "'+kd+'"')
+            L['s'].append(dict(k='fig',t=p[0],d=sp,x=q,v=cur))
+        elif t=='/': L['s'].append(dict(k='sum',t='In short',p=[x.strip() for x in b.split(';') if x.strip()],v=cur)); [links(x) for x in L['s'][-1]['p']]
         elif t=='.': p=b.split('|',1); L['s'].append(dict(k='say',t=p[0].strip(),x='',r=[[y.strip() for y in x.split('=',1)] for x in p[1].split(';')],v=cur))
         elif t=='~':
             p=b.split('|'); sp=p[1].strip(); w=view('V'+(p[4] if len(p)>4 else ''),{}); w.setdefault('s',['space:'+sp]); w.setdefault('az',22); w.setdefault('el',14); w.setdefault('z',1.1)
@@ -145,19 +204,23 @@ for cid in order:
         else: bad('cannot read '+ln[:40])
     if not C: continue
     for L in C['lessons']:
-        k=[]
+        k=[]; nw=sum(len(' '.join(str(s.get(z,'')) for z in 'txyqd').split()) for s in L['s']); nq=sum(s['k'] in('pick','tap','order','match') for s in L['s']); L['m']=max(4,round(nw/190+nq*.3+len(L['s'])*.12)); tot['words']+=nw
         for s in L['s']:
             for x in s['v'].get('l',[])+(s['a'] if s['k']=='tap' else []): k.append(base(x.split('>')[0]))
-        k=[x for x in L['k']+k if x and x[0]!='@' and ':' not in x and x.lower() in NM]; canon={n.lower():n for n,_,_ in ST}; L['k']=list(dict.fromkeys(canon[x.lower()] for x in k)); tot['steps']+=len(L['s']); tot['lessons']+=1
+        k=[x for x in L['k']+k if x and x[0]!='@' and ':' not in x and x.lower() in NM and NM[x.lower()]!={'props'}]; canon={n.lower():n for n,_,_ in ST}; L['k']=list(dict.fromkeys(canon[x.lower()] for x in k)); tot['steps']+=len(L['s']); tot['lessons']+=1
         for s in L['s']:
             if s['k']=='tap': s['n']=[canon[x.lower()] for x in s['n'] if x.lower() in canon]
             if not s['v'].get('s') and not s['v'].get('g'): bad(f"{L['t']}: step without a picture")
     json.dump(C,open(OUT+f'course-{cid}.json','w'),ensure_ascii=False,separators=(',',':'))
-    idx.append(dict(id=cid,t=C['t'],s=C['s'],lessons=[dict(t=l['t'],m=l['m'],q=sum(x['k'] in('pick','tap','order','match') for x in l['s']),k=l['k']) for l in C['lessons']]))
+    idx.append(dict(id=cid,t=C['t'],s=C['s'],lessons=[dict(t=l['t'],m=l['m'],q=sum(x['k'] in('pick','tap','order','match') for x in l['s']),c=sum(x['k']=='case' and not x['w'].lower().startswith('typical') for x in l['s']),k=l['k']) for l in C['lessons']]))
 paths=json.load(open(W+'tools/paths.json'))
 seen=json.load(open(W+'tools/hide.json')); hide,peel=seen['hide'],seen['peel']                       # structures nobody could tap from outside: asked by name instead (made by a render check)
 json.dump(dict(sets=sets,courses=idx,cases=cases,routes=routes,paths=paths,hide=hide,peel=peel),open(OUT+'core.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(info,open(OUT+'info.json','w'),ensure_ascii=False,separators=(',',':'))
-print(len(idx),'courses',dict(tot),'|',len(sets),'sets',len(info),'notes',len(cases),'cases',len(routes),'routes'); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')
+json.dump(words,open(OUT+'words.json','w'),ensure_ascii=False,separators=(',',':'))
+print(len(idx),'courses',dict(tot),'|',len(words),'words',len(sets),'sets',len(info),'notes',len(cases),'cases',len(routes),'routes'); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')
+
+if '--view' in sys.argv:                                                          # the picture tool (look.py) asks for a few views
+    err.clear(); json.dump([[x.split('|',1)[0],view(prot('V'+x.split('|',1)[1]),{})] for x in open(sys.argv[sys.argv.index('--view')+1],encoding='utf-8').read().split('\n') if x.strip()],open('/tmp/views.json','w')); print('\n'.join(err) or 'views fine')
 
 from stamp import stamp
 if err: sys.exit('Fix these, then run it again.')

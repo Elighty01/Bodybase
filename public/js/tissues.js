@@ -34,19 +34,20 @@ export const TISSUES = {
   ureter: T('#e4cba0', '#c6a06d', .33, .6, 0, 1, .5, .5),
   bladder: T('#dca68f', '#bd7b66', .33, .75, 6, .9, .65, .7),
   fat: T('#efcf7c', '#d6a94f', .4, .55, 8, 1.5, .7, 1),
+  subfat: T('#e8b65a', '#c98c3a', .40, .45, 16, 1, .75, 1.1),
   brain: T('#e6bfae', '#bb7d72', .36, .7, 5, 1, .7, .8),
   white: T('#f0e4d3', '#d6bda4', .42, .4, 10, 1, .6, .6),
   deep: T('#cf9f92', '#a86f68', .4, .5, 3, 1.6, .55, .6),
   csf: T('#6fc0d6', '#4292ad', .2, 1, 0, 1, .7, .2),
   dura: T('#dcc9b0', '#b99c80', .5, .3, 10, 1, .5, .6),
   nerve: T('#f3d25e', '#cf9f31', .36, .45, 9, 1, .5, .5),
-  sclera: T('#f6efe6', '#dfb9ad', .24, .9, 5, 2, .6, .3),
+  sclera: T('#e9dfd3', '#d2a99b', .30, .55, 5, 2, .6, .3),
   cornea: T('#d7eef2', '#b7dbe2', .05, 1, 12, 1, .6, 0),
-  iris: T('#7a5a34', '#4b3218', .35, .7, 14, 1, .3, .8),
+  iris: T('#6b4526', '#2f1c0e', .35, .5, 14, 1, .3, .8),
   retina: T('#d9763f', '#b34b2a', .4, .5, 5, 1.4, .6, .5),
-  skin: T('#9a6748', '#7c4e38', .5, .2, 7, 1, .7, .8),
-  hair: T('#2e2320', '#1b1412', .5, .3, 15, 1, .1, 1),
-  lip: T('#a85f55', '#8c4640', .38, .5, 7, 1, .75, .8),
+  skin: T('#8b6149', '#694732', .60, .05, 7, 1, .74, .9),
+  hair: T('#272120', '#0f0c0b', .86, .0, 15, 1, .1, 1.1),
+  lip: T('#a96a5b', '#87503f', .46, .22, 7, 1, .8, .6),
   nerve2: T('#f2dc8d', '#d3ad55', .36, .5, 9, 1, .5, .5),
   lymph: T('#8dbf6a', '#5f8f43', .34, .6, 3, 1.4, .5, .5),
   thyroid: T('#a8463c', '#7c2b28', .33, .75, 8, 2.4, .5, .7),
@@ -73,3 +74,6 @@ export const TISSUES = {
   glass: T('#cfe9ea', '#b7dbe2', .05, 1, 12, 1, .6, 0),
 };
 export const TISSUE_NAMES = Object.keys(TISSUES);
+
+// skin colours to choose from in Settings: skin, its shade, lips, their shade. The third is the one the app starts with.
+export const TONES = [['#e6c2a5', '#c69879', '#c98074', '#a56158'], ['#bd8c68', '#96694a', '#b47364', '#8f5447'], ['#8b6149', '#694732', '#a96a5b', '#87503f'], ['#64422f', '#472d1f', '#83503f', '#61372b'], ['#432b1f', '#2c1b13', '#663c32', '#4a2921']];

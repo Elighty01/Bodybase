@@ -1,6 +1,6 @@
 """Hand-modelled additions to the body: spinal cord, nerves, thyroid, parotid, inner ear, lymphatics.
 Nerve routes follow the real bones and companion arteries, then are pushed clear of bone."""
-import pickle,numpy as np,collections
+import pickle,re,numpy as np,collections
 from kit import *
 from scipy.spatial import cKDTree
 P=pickle.load(open('parts.pkl','rb')); IX=collections.defaultdict(list)
@@ -155,6 +155,64 @@ for g,s in((1,'L'),(-1,'R')):
         for i,c in enumerate(pp): 
             k=1 if i%2 else -1; OUT.append((nm,s,'','lymph',ball(c+off+m(.004*k,.004*k,.002*k),(r*.72,r*1.25,r*.7),12)))
         nerve(nm,s,[c+off for c in pp],.0009,fix=False,mat='lymph',seg=5)
+# ---- the finer nerves: ribs, sympathetic chain, voice, scalp, jaw, shoulder blade, buttock, thigh, calf and sole
+def ribline(k,s,n=22):                           # the lower border of a rib, from the spine round to its front end
+    v=V('Rib %d'%k,s); g=1 if s=='L' else -1; c=np.array([0,0,-.02]); th=np.degrees(np.arctan2(v[:,0]*g,-(v[:,2]-c[2]))); a0,a1=np.percentile(th,[2,98]); out=[]
+    for a in np.linspace(a0,a1,n):
+        q=v[np.abs(th-a)<(a1-a0)/n*.9]
+        if len(q)<3: continue
+        lo=q[q[:,1]<q[:,1].min()+.004]; r=np.hypot(lo[:,0],lo[:,2]+.02); out.append(lo[r<=np.median(r)].mean(0)+np.array([0,-.0008,0]))
+    return np.array(out)
+asisv=lambda s:(lambda h:h[(h[:,2]*1.2+np.abs(h[:,0])*.6+h[:,1]*.25).argmax()])(V('Hip bone',s))
+for g,s in((1,'L'),(-1,'R')):
+    m=lambda x,y,z:np.array([g*x,y,z]); A=lambda *a,**k:cl(*a,s,**k)
+    for k in range(1,13):                        # one under every rib
+        r=ribline(k,s); r=r[2:] if k<12 else r[1:]; o=lv(f'T{k}'); q=np.vstack([o+m(.0065,-.010,-.001),o+m(.019,-.012,.001),r]); q=gf(q,.8,axis=0,mode='nearest'); nerve('Intercostal nerves' if k<12 else 'Subcostal nerve',s,q,[.0014,.0012,.0009],fix=False,seg=6)
+        if k in(3,5,7,9,11): j=len(r)*5//9; x=r[j]; nerve('Intercostal nerves',s,[x,onskin(x+m(.012,-.004,.006),.006),onskin(x+m(.012,-.016,.036),.005)],.0006,sub='Lateral cutaneous branches',seg=5,fix=False)
+    # sympathetic chain: a string of beads from the base of the skull to the tail bone
+    body=lambda k:V(k if k in vb else k+' vertebra'); side=lambda n,dz:(lambda v:np.array([g*(np.abs(v[v[:,2]>v[:,2].max()-.030][:,0]).max()+.0022) if n[0]=='L' else g*.0205,(v[:,1].min()+v[:,1].max())/2-.002,v[:,2].max()+dz]))(body(n))
+    ch=[('C2',lv('Axis (C2)')+m(.0235,-.004,.0215),(.0030,.0110,.0026)),('C6',lv('C6')+m(.0225,.002,.0240),(.0020,.0036,.0018)),('C7',lv('C7')+m(.0215,-.010,.0190),(.0034,.0050,.0024))]
+    for k in range(2,13): v=body(f'T{k}'); hd=V(f'Rib {k}',s); hd=hd[np.abs(hd[:,0])<np.abs(hd[:,0]).min()+.012]; ch.append((f'T{k}',np.array([g*(np.abs(hd[:,0]).min()+.0085),hd[:,1].mean(),hd[:,2].max()+.0020]),(.0019,.0038,.0016)))
+    for k in range(1,6): ch.append((f'L{k}',side(f'L{k}',-.0085),(.0019,.0044,.0016)))
+    for i in range(4): ch.append((f'S{i}',np.array([g*(.0190-.0032*i),sac[:,1].max()-.030-.0165*i,(lambda q:q[:,2].max() if len(q) else sac[:,2].mean())(sac[(np.abs(sac[:,1]-(sac[:,1].max()-.030-.0165*i))<.006)&(np.abs(np.abs(sac[:,0])-(.0190-.0032*i))<.007)])+.0018]),(.0015,.0030,.0013)))
+    nerve('Sympathetic trunk',s,[c for _,c,_ in ch],.00095,fix=False,seg=6)
+    for n,c,r in ch:
+        OUT.append(('Sympathetic trunk',s,'Ganglia' if n not in('C2','C7') else ('Superior cervical ganglion' if n=='C2' else 'Stellate ganglion'),'nerve',ball(c,r,12)))
+        if n[0]=='T' or n in('L1','L2'): o=lv(n)+m(.0165,-.012,.001); nerve('Sympathetic trunk',s,[c,(c+o)/2+m(.001,0,.0),o],.0006,sub='Rami communicantes',seg=5,fix=False)
+    # recurrent laryngeal nerve: down with the vagus, round a great artery, back up to the voice box
+    tr=V('Trachea'); cr=V('Cricoid cartilage'); tcx=lambda y:(lambda q:np.array([g*(np.abs(q[:,0]-q[:,0].mean()).max()+.0030)+q[:,0].mean(),y,q[:,2].min()+.0015]))(tr[np.abs(tr[:,1]-y)<.010]); sbv=cl('Subclavian artery',s,None,k=24); arch=V('Arch of aorta'); y1=cr[:,1].min()
+    if s=='L': u=arch[arch[:,1]<arch[:,1].max()-.020]; xx=np.array([.0215,arch[:,1].min(),arch[:,2].mean()-.012]); loopP=[np.array([.0300,arch[:,1].max()+.004,xx[2]+.010]),np.array([.0290,arch[:,1].mean(),xx[2]+.013]),xx+[.004,-.004,.004],xx+[-.003,-.004,-.004],np.array([.0150,arch[:,1].mean()+.004,tr[:,2].min()+.003])]
+    else: o=sbv[np.abs(np.abs(sbv[:,0])-.028).argmin()]; loopP=[o+m(.0020,.014,.0075),o+m(.0020,.002,.0085),o+m(.0005,-.0075,.0010),o+m(-.004,-.002,-.0080)]
+    yb=loopP[-1][1]; nerve('Recurrent laryngeal nerve',s,loopP+[tcx(y) for y in np.linspace(yb+.022,y1+.004,5)],.00085,fix=False,seg=6)
+    # long thoracic nerve on serratus anterior, scapular nerve
+    sa=V('Serratus anterior',s); ch_=lambda y:(lambda q:q[(np.abs(q[:,0])).argmax()] if len(q) else sa.mean(0))(sa[np.abs(sa[:,1]-y)<.010]); ytop=sa[:,1].max(); nerve('Long thoracic nerve',s,[lv('C6')+m(.026,-.006,.000),lv('C7')+m(.052,-.004,.002)]+[ch_(y)+m(.0015,0,.004) for y in np.linspace(ytop-.055,sa[:,1].min()+.05,6)],.0009,fix=False,seg=6)
+    # scalp and face
+    nerve('Greater occipital nerve',s,[lv('Axis (C2)')+m(.018,.006,-.010),onskin(m(.024,1.555,-.085),.012),onskin(m(.026,1.595,-.115),.0035),onskin(m(.030,1.640,-.118),.0032),onskin(m(.034,1.680,-.090),.0030)],[.0013,.0011,.0006],fix=False,seg=6)
+    md=V('Mandible'); mh=md[(md[:,0]*g>0)]; ram=mh[mh[:,2]<mh[:,2].min()+.022]; lng=np.array([np.median(ram[:,0])-g*.0035,ram[:,1].min()+.034,ram[:,2].mean()+.004]); ch2=mh[np.abs(np.abs(mh[:,0])-.0235)<.003]; ch2=ch2[ch2[:,2]>.03]; men=np.array([g*.0245,(ch2[:,1].min()*.52+ch2[:,1].max()*.48),ch2[:,2].max()+.0012]); mid_=mh[np.abs(mh[:,2]-(lng[2]+men[2])/2)<.004]
+    nerve('Inferior alveolar nerve',s,[m(.0250,1.582,-.0040),lng+m(-.004,.010,-.001),lng,np.array([mid_[:,0].mean(),mid_[:,1].min()+.0085,(lng[2]+men[2])/2]),men],[.0013,.0011,.0010],fix=False,seg=6); nerve('Inferior alveolar nerve',s,[men,onface(men+m(-.004,.006,.006),.0035),onface(men+m(-.012,.012,.008),.003)],.0007,sub='Mental nerve',seg=5,fix=False)
+    mx=V('Maxilla',s) if IX['Maxilla'][0]['s'] else V('Maxilla'); q=mx[(mx[:,0]*g>.018)&(mx[:,0]*g<.030)]; inf=np.array([g*.0245,q[:,1].max()-.0085,0]); w=q[np.abs(q[:,1]-inf[1])<.003]; inf[2]=w[:,2].max()+.0008
+    nerve('Infraorbital nerve',s,[m(.0245,1.5830,.0180),inf+np.array([0,.0050,-.022]),inf],.0011,fix=False,seg=6)
+    for dx,dy in((-.012,.004),(-.004,-.012),(-.010,-.018),(.007,-.012)): nerve('Infraorbital nerve',s,[inf,onface(inf+m(dx*.6,dy*.6,.006),.004),onface(inf+m(dx,dy,.010),.003)],.0006,sub='Terminal branches',seg=5,fix=False)
+    # buttock, pelvic floor
+    pir=V('Piriformis',s).mean(0); gm=V('Gluteus minimus',s); nerve('Superior gluteal nerve',s,[np.array([g*.030,sac[:,1].max()-.030,sac[:,2].mean()-.006]),pir+m(.0,.022,.0),gm.mean(0)+m(-.018,.010,-.012),gm.mean(0)+m(.016,.012,-.004),V('Tensor fasciae latae',s).mean(0)+m(-.006,.060,-.004)],.0013,fix=False,seg=6)
+    hb=V('Hip bone',s); sp=hb[(hb[:,2]<hb[:,2].min()+.060)&(hb[:,1]<hb[:,1].mean())]; sp=sp[(np.abs(sp[:,0])-sp[:,1]*.0).argmin()]; tu=hb[hb[:,1]<hb[:,1].min()+.022].mean(0); nerve('Pudendal nerve',s,[np.array([g*.020,sac[:,1].max()-.066,sac[:,2].mean()-.022]),sp+m(-.0010,.004,-.0050),tu+m(-.0175,.020,.004),tu+m(-.024,.012,.032),np.array([g*.012,tu[1]+.022,tu[2]+.058])],.0014,fix=False,seg=6)
+    # thigh: the skin nerve that tight belts pinch
+    asv=asisv(s); th=lambda y,x,z,d=.0050:onskin(m(x,y,z),d); nerve('Lateral cutaneous nerve of thigh',s,[lv('L3')+m(.024,-.016,.004),lv('L4')+m(.055,-.020,.010),(lv('L5')+m(.060,0,.03)+asv)/2+m(.010,.012,-.006),asv+m(-.0100,-.006,.002),th(asv[1]-.060,abs(asv[0])+.020,.040),th(asv[1]-.140,abs(asv[0])+.030,.030),th(asv[1]-.260,abs(asv[0])+.030,.015)],[.0014,.0013,.0008],fix=False,seg=6)
+    # calf and sole
+    ss=cl('Small saphenous vein',s,None,k=16); fb=V('Fibula',s); lm=fb[fb[:,1]<fb[:,1].min()+.02].mean(0); mt5=V('5th metatarsal',s); pq=OUT[[i for i,o in enumerate(OUT) if o[0]=='Tibial nerve' and o[1]==s][0]][4][0]; tk=pq[np.abs(pq[:,1]-(fb[:,1].max()+.03))<.012].mean(0)
+    nerve('Sural nerve',s,[tk,ss[3]+m(.004,0,-.001),ss[6]+m(.004,0,0),ss[9]+m(.004,0,0),ss[12]+m(.004,0,0),lm+m(.002,.004,-.020),lm+m(.006,-.022,-.002),mt5[mt5[:,2]<mt5[:,2].mean()].mean(0)+m(.008,.008,0)],[.0013,.0011,.0008],seg=6)
+    tb=V('Tibia',s); mm=tb[tb[:,1]<tb[:,1].min()+.02]; mm=mm[np.abs(mm[:,0]).argmin()]; ca=V('Calcaneus',s).mean(0); mp=lambda k,d:V(f'{k} metatarsal',s).mean(0)+np.array([0,-.016+d,0]); st0=mm+m(.008,-.012,-.016)
+    nerve('Medial plantar nerve',s,[st0,ca+m(-.024,-.004,.040),V('Navicular',s).mean(0)+m(-.004,-.026,.004),mp('1st',-.002)+m(.008,0,-.006),mp('1st',0)+np.array([0,-.004,.034])],[.0014,.0012,.0008],fix=False,seg=6)
+    for a_,b_ in(('2nd',.030),('3rd',.028)): nerve('Medial plantar nerve',s,[mp('1st',-.002)+m(.008,0,-.010),mp(a_,-.001),mp(a_,-.001)+np.array([0,-.004,b_])],.0007,sub='Digital branches',seg=5,fix=False)
+    nerve('Lateral plantar nerve',s,[st0,ca+m(-.014,-.020,.030),V('Cuboid',s).mean(0)+m(.0,-.022,-.004),mp('4th',-.002)+m(.004,0,-.008),mp('4th',0)+np.array([0,-.004,.030])],[.0014,.0012,.0008],fix=False,seg=6); nerve('Lateral plantar nerve',s,[V('Cuboid',s).mean(0)+m(.0,-.022,-.004),mp('5th',-.001),mp('5th',-.001)+np.array([0,-.004,.028])],.0007,sub='Digital branches',seg=5,fix=False)
+# ---- fat in the grooves of the heart, packed round its arteries
+hv=[(V(n),next(p for p in IX[n])['F'],next(p for p in IX[n])['N']) for n in('Ventricles','Right atrium','Left atrium')]; big=np.concatenate([p['V'] for n in('Left coronary artery','Right coronary artery','Cardiac veins','Coronary sinus') for p in IX[n] if n=='Coronary sinus' or (re.search('^Trunk|Circumflex branch|circumflex branch|^Great cardiac|Middle cardiac|Right coronary|Posterior interventricular|^Left coronary',p['sub']) and not re.search('irst|Diagonal|Marginal|Obtuse',p['sub'])) or not p['sub']]); KB=cKDTree(big)
+import sub as SB
+vv=[];ff=[];o=0
+for v,f,n in hv:
+    v,f=SB.loop(v,f); n=vnorm(v,f); db,_=KB.query(v); lum=np.sin(v[:,0]*620+1)*np.sin(v[:,1]*710)+np.sin(v[:,2]*660+v[:,0]*300); cen=hv[0][0].mean(0); outw=np.einsum('ij,ij->i',n,norm(v-cen))>-.15; w=.0082+.0016*np.sin(v[:,1]*170+v[:,0]*230)
+    h=np.clip(1-db/w,0,1)**.8*(.0007+.0030*np.clip((db-.0006)/.0032,0,1)); h=h*(1+.25*lum); h=SB.blur(h*outw,f,1); keep=(h[f].max(1)>.0005); q=np.unique(f[keep]); mp_=np.full(len(v),-1); mp_[q]=np.arange(len(q)); vv.append(v[q]+n[q]*(h[q]-.0005)[:,None]); ff.append(mp_[f[keep]]+o); o+=len(q)
+OUT.append(('Epicardial fat','','','fat',(np.concatenate(vv),np.concatenate(ff))))
 # thyroid: two lobes hugging the trachea, joined by the isthmus
 cr=V('Cricoid cartilage'); th=V('Thyroid cartilage'); tr=V('Trachea'); y0=cr[:,1].min()-.012; tc=tr[np.abs(tr[:,1]-y0)<.012].mean(0); tw=np.ptp(tr[np.abs(tr[:,1]-y0)<.012][:,0])/2
 def fth(X):

@@ -1,10 +1,12 @@
 # Bodybase
 
-![Four phone screens: a body half covered by skin and half peeled to muscle, a lesson on the arteries of the neck, the heart explained as a two-storey house, and a skull taken apart in the 3D jigsaw](docs/bodybase.jpg)
+![Four phone screens: a body half covered by skin and half peeled to muscle, the real case of Phineas Gage with an iron bar through a glass skull, a heart attack shown on a 3D heart, and an ECG explained with a drawing](docs/bodybase.jpg)
 
 **Open it: https://elighty01.github.io/Bodybase/**
 
-A 3D anatomy app: peel and slice a real-time body, take 14 illustrated courses, play eight games, and teach a live class where everyone's phone shows the same body.
+A 3D anatomy app: peel and slice a real-time body, take 69 lessons, play eight games, and teach a live class where everyone's phone shows the same body.
+
+Every lesson explains one idea per card, next to the 3D body. It has everyday examples or something to try on yourself, drawings, a real or typical patient with the injury shown on the model, a few questions and a short summary. The 60 real cases come from medical history, and each one links to its source.
 
 This is the whole app. It needs no database and no build step.
 
