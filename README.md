@@ -40,6 +40,8 @@ To set up another one:
 2. Copy the address Render gives it. It ends in `.onrender.com`.
 3. Put that address between the quotes in `public/config.json` and commit the change.
 
+Render does not follow this repository. After a change to `server.js` or `public/js/patch.js`, open the service there and choose **Manual Deploy**. Lessons and everything else need nothing from it.
+
 Render's free servers sleep after 15 quiet minutes and take about a minute to wake. The app wakes the server as soon as somebody opens the app, and tells anyone who still has to wait.
 
 ### Or everything on one server
