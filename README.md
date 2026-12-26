@@ -2,6 +2,8 @@
 
 ![Four phone screens: a body half covered by skin and half peeled to muscle, a lesson on the arteries of the neck, the heart explained as a two-storey house, and a skull taken apart in the 3D jigsaw](docs/bodybase.jpg)
 
+**Open it: https://elighty01.github.io/Bodybase/**
+
 A 3D anatomy app: peel and slice a real-time body, take 14 illustrated courses, play eight games, and teach a live class where everyone's phone shows the same body.
 
 This is the whole app. It needs no database and no build step.
@@ -48,6 +50,8 @@ Any host that runs Node and allows WebSockets can serve the app and the rooms to
 - **Your own server:** `docker build -t bodybase . && docker run -p 8080:8080 bodybase`, then put HTTPS in front of it. Browsers only allow offline use and installing to the home screen over HTTPS.
 
 Settings, all optional: `PORT` (default 8080), `MAX_PEOPLE` in one room (default 80), and `APP_URL`, the app's address when this server only carries rooms.
+
+If something does not work for somebody, ask them to open [check.html](https://elighty01.github.io/Bodybase/check.html) on their phone and send you a screenshot. It tests 3D drawing, downloads, offline use and the class server.
 
 However it is hosted, people can add the app to their home screen. Lessons they have opened keep working without a connection. Live rooms always need one.
 
