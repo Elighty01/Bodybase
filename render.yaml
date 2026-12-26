@@ -1,4 +1,4 @@
-# The free room server for live classes, on render.com. The app itself can stay on GitHub Pages.
+# The free server for live classes and the leaderboard, on render.com. The app itself can stay on GitHub Pages.
 services:
   - type: web
     name: bodybase-rooms
@@ -8,9 +8,17 @@ services:
     buildCommand: npm install --omit=dev
     startCommand: node server.js
     healthCheckPath: /healthz
-    autoDeployTrigger: "off"
+    autoDeployTrigger: commit   # only a change in one of these files restarts the server, so an update to lessons never interrupts a class
+    buildFilter:
+      paths:
+        - server.js
+        - board.js
+        - package.json
+        - public/js/patch.js
     envVars:
       - key: NODE_VERSION
         value: "22"
       - key: APP_URL            # people who open the room server's own address are sent here
         value: https://elighty01.github.io/Bodybase/
+      - key: BOARD_KEY          # Render makes this secret once and keeps it. It signs the leaderboard
+        generateValue: true

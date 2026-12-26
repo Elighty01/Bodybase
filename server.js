@@ -1,6 +1,6 @@
 // Bodybase server: serves the app and carries live rooms over WebSocket.
 //   npm install && npm start        then open http://localhost:8080
-// Nothing is stored. A room is only the people in it, and it is forgotten when they leave.
+// A room is only the people in it, and it is forgotten when they leave. The leaderboard (board.js) keeps nicknames and points, nothing else.
 // When the app itself is somewhere else (GitHub Pages, say), set APP_URL to its address: this server then only carries rooms and sends visitors there.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -11,6 +11,7 @@ import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import { diff, patch } from './public/js/patch.js';
+import { serve } from './board.js';
 
 const APP = /^https?:\/\//.test(process.env.APP_URL || '') ? process.env.APP_URL : ''; const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public'), PORT = Number(process.env.PORT) || 8080, zip = promisify(gzip);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.bin': 'application/octet-stream', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
@@ -23,13 +24,14 @@ async function load(path) {
 const server = createServer(async (req, res) => {
   const head = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' };
   try {
+    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/board') return await serve(req, res, head, zip);
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, head); return res.end(); }
-    let p = decodeURIComponent(new URL(req.url, 'http://x').pathname); if (p === '/healthz') { res.writeHead(200, { ...head, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); return res.end('ok'); } if (APP) { res.writeHead(302, { ...head, Location: APP }); return res.end(); } if (p.endsWith('/')) p += 'index.html';
+    if (p === '/healthz') { res.writeHead(200, { ...head, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); return res.end('ok'); } if (APP) { res.writeHead(302, { ...head, Location: APP }); return res.end(); } if (p.endsWith('/')) p += 'index.html';
     const path = normalize(join(ROOT, p)); if (path !== ROOT && !path.startsWith(ROOT + sep)) { res.writeHead(403, head); return res.end(); }
     const f = await load(path), ext = extname(path); Object.assign(head, { 'Content-Type': TYPES[ext] || 'application/octet-stream', ETag: f.tag, 'Cache-Control': /\.(bin|webp|png|woff2)$/.test(ext) ? 'public, max-age=604800' : 'no-cache', Vary: 'Accept-Encoding' });
     if (req.headers['if-none-match'] === f.tag) { res.writeHead(304, head); return res.end(); }
     const gz = f.gz && /\bgzip\b/.test(req.headers['accept-encoding'] || ''), body = gz ? f.gz : f.raw; if (gz) head['Content-Encoding'] = 'gzip'; head['Content-Length'] = body.length; res.writeHead(200, head); res.end(req.method === 'HEAD' ? undefined : body);
-  } catch { res.writeHead(404, { ...head, 'Content-Type': 'text/plain' }); res.end('Not found'); }
+  } catch { if (res.headersSent) return res.end(); res.writeHead(404, { ...head, 'Content-Type': 'text/plain' }); res.end('Not found'); }
 });
 
 // ---------- rooms ----------
