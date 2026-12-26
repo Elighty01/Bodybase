@@ -21,19 +21,20 @@ Open http://localhost:8080. To try a live class, open it in two windows, start a
 
 ### The app, on GitHub Pages
 
-GitHub can host the app itself, free for a public repository. This is done once:
+GitHub can host the app itself, free for a public repository. Switch it on once, in **Settings > Pages**, under "Build and deployment". Either source works:
 
-1. Open **Settings > Pages** in this repository.
-2. Under "Build and deployment", set the source to **Deploy from a branch**.
-3. Choose the branch `gh-pages` and the folder `/ (root)`, then press **Save**.
+- **GitHub Actions:** nothing else to choose. The site appears with the next change on `main`, or when you run "Update the site" from the Actions tab.
+- **Deploy from a branch:** choose the branch `gh-pages` and the folder `/ (root)`, then press **Save**.
 
-A minute or two later the app is at https://elighty01.github.io/Bodybase/. After that, every change on `main` reaches the site by itself: `.github/workflows/site.yml` compiles the lessons, stops if one of them names a structure that is not in the 3D model, and updates `gh-pages`.
+The app is then at https://elighty01.github.io/Bodybase/. Every change on `main` reaches it by itself: `.github/workflows/site.yml` compiles the lessons, stops if one of them names a structure that is not in the 3D model, and updates the site.
 
 ### Live classes, on a small room server
 
-GitHub Pages hands out files and runs no programs. Live classes and room games need a program that passes messages between phones, and `server.js` is that program. Until there is one, the Class screen says that live classes are not switched on, and everything else works.
+GitHub Pages hands out files and runs no programs. Live classes and room games need a program that passes messages between phones, and `server.js` is that program. This copy uses the one at `bodybase-rooms.onrender.com`, named in `public/config.json`. With no address there, the Class screen says that live classes are not switched on, and everything else works.
 
-1. [Set up a free room server on Render](https://render.com/deploy?repo=https://github.com/Elighty01/Bodybase). `render.yaml` holds the settings, so there is nothing to fill in.
+To set up another one:
+
+1. [Make a free room server on Render](https://render.com/deploy?repo=https://github.com/Elighty01/Bodybase). `render.yaml` holds the settings, so there is nothing to fill in.
 2. Copy the address Render gives it. It ends in `.onrender.com`.
 3. Put that address between the quotes in `public/config.json` and commit the change.
 
@@ -41,7 +42,7 @@ Render's free servers sleep after 15 quiet minutes and take about a minute to wa
 
 ### Or everything on one server
 
-Any host that runs Node and allows WebSockets can serve the app and the rooms together. Leave `public/config.json` as it is.
+Any host that runs Node and allows WebSockets can serve the app and the rooms together. Empty the quotes in `public/config.json`, and the app looks for its rooms on the server it came from.
 
 - **Render, Railway, Fly.io and similar:** build command `npm install`, start command `npm start`. The server listens on `PORT`.
 - **Your own server:** `docker build -t bodybase . && docker run -p 8080:8080 bodybase`, then put HTTPS in front of it. Browsers only allow offline use and installing to the home screen over HTTPS.

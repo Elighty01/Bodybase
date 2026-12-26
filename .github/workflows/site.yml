@@ -1,15 +1,12 @@
-# Keeps the GitHub Pages copy up to date: every change on main is compiled and sent to the gh-pages branch.
-# Pages has to be switched on once, in Settings > Pages: deploy from the branch gh-pages, folder / (root).
+# Keeps the GitHub Pages copy up to date: every change on main is compiled and sent to the site.
+# Pages has to be switched on once, in Settings > Pages. Either source works: "GitHub Actions", or "Deploy from a branch"
+# with the branch gh-pages and the folder / (root).
 name: Update the site
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: write
-  pages: write
 
 concurrency:
   group: site
@@ -19,6 +16,11 @@ jobs:
   site:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    outputs:
+      source: ${{ steps.pages.outputs.source }}
     steps:
       - uses: actions/checkout@v7
 
@@ -37,8 +39,38 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Site for ${GITHUB_SHA::7}"
           git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
 
-      # GitHub does not always rebuild Pages after a push made by a workflow, so ask for it. Harmless while Pages is off.
-      - name: Ask Pages for a fresh build
+      # GitHub does not always rebuild a branch after a push made by a workflow, so ask for it.
+      - name: See how Pages is set up
+        id: pages
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent || echo "Pages is not switched on yet."
+        run: |
+          source=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type) || source=off
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          case "$source" in
+            legacy) gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent && echo "::notice title=Pages::Published from a branch. A fresh build is on its way." ;;
+            workflow) echo "::notice title=Pages::Published by this workflow." ;;
+            *) echo "::warning title=Pages::GitHub Pages is not switched on yet. See Settings > Pages." ;;
+          esac
+
+      - name: Pack the site
+        if: steps.pages.outputs.source == 'workflow'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publish:
+    needs: site
+    if: needs.site.outputs.source == 'workflow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.put.outputs.page_url }}
+    steps:
+      - name: Put the site online
+        id: put
+        uses: actions/deploy-pages@v5
