@@ -55,7 +55,7 @@ row('3D drawing', 'Looking', async () => {
 
 row('Lessons and 3D models', 'Downloading a sample', async () => {
   const t = performance.now(), [core, atlas, { Stage }] = await Promise.all([fetch('data/core.json').then(r => r.json()), fetch('models/atlas.json').then(r => r.json()), import('./js/stage.js')]);
-  const meta = atlas.packs.knee || Object.values(atlas.packs)[0], b = await Stage.prototype.fetchPack.call({ base: 'models/', emit() {}, progress: Stage.prototype.progress }, { meta }); if (b.length !== meta.bytes) throw no('A 3D model arrived damaged. Reload this page to try again.'); return `Work. ${core.courses.length} courses found, and a sample 3D model arrived whole after ${sec(performance.now() - t)}.`;
+  const meta = atlas.packs.knee || Object.values(atlas.packs)[0], b = await Object.assign(Object.create(Stage.prototype), { base: 'models/', emit() {} }).fetchPack({ meta }); if (b.length !== meta.bytes) throw no('A 3D model arrived damaged. Reload this page to try again.'); return `Work. ${core.courses.length} courses found, and a sample 3D model arrived whole after ${sec(performance.now() - t)}.`;
 });
 
 row('Use without a connection', 'Looking', async say => {
