@@ -1,0 +1,74 @@
+# Body hunt: look at a few parts, then find them again. Easy levels first.
+# id | topic | level | set that gives the picture | parts | V view, only if the set's own picture does not suit
+bones1 | Main bones | The big six | bigbones | Mandible, Clavicle, Scapula, Humerus, Hip bone, Femur
+bones2 | Main bones | Arms and legs | bigbones | Radius, Ulna, Patella, Tibia, Fibula, Calcaneus
+bones3 | Main bones | Head and trunk | bigbones | Frontal bone, Body of sternum, Rib 6, L3 vertebra, Sacrum
+bones4 | Main bones | Small but important | bigbones | Hyoid bone, Atlas (C1), Rib 1, Manubrium, Xiphoid process, Talus
+skull1 | Skull | The outside | skull | Frontal bone, Parietal bone, Temporal bone, Occipital bone, Mandible
+skull2 | Skull | The face | skull | Maxilla, Zygomatic bone, Nasal bone, Lacrimal bone, Mandible
+skull3 | Skull | The hidden ones | skull | Sphenoid bone, Ethmoid, Vomer, Palatine bone, Inferior nasal concha
+hand1 | Hand | Palm and fingers | handbones | Radius, Ulna, 1st metacarpal, 5th metacarpal, Distal phalanx of thumb
+hand2 | Hand | Wrist, the row near the arm | handbones | Scaphoid, Lunate, Triquetrum, Pisiform
+hand3 | Hand | Wrist, the row near the fingers | handbones | Trapezium, Trapezoid, Capitate, Hamate
+hand4 | Hand | All eight wrist bones | handbones | Scaphoid, Lunate, Triquetrum, Pisiform, Trapezium, Trapezoid, Capitate, Hamate
+foot1 | Foot | Heel to toe | footbones | Calcaneus, Talus, 1st metatarsal, 5th metatarsal, Proximal phalanx of big toe
+foot2 | Foot | The arch | footbones | Navicular, Cuboid, Medial cuneiform, Intermediate cuneiform, Lateral cuneiform
+foot3 | Foot | The front | footbones | 2nd metatarsal, 3rd metatarsal, 4th metatarsal, Distal phalanx of big toe, Sesamoid bones of foot
+arm1 | Shoulder and arm muscles | The ones you can feel | upmus | Deltoid, Pectoralis major, Biceps brachii, Triceps brachii, Trapezius, Latissimus dorsi
+arm2 | Shoulder and arm muscles | The rotator cuff | upmus | Supraspinatus, Infraspinatus, Teres minor, Subscapularis, Teres major
+arm3 | Shoulder and arm muscles | Underneath | upmus | Brachialis, Pectoralis minor, Serratus anterior, Rhomboid major, Levator scapulae
+fore1 | Forearm and hand muscles | Front of the forearm | foremus | Brachioradialis, Pronator teres, Flexor carpi radialis, Palmaris longus, Flexor carpi ulnaris
+fore2 | Forearm and hand muscles | Back of the forearm | foremus | Extensor carpi radialis longus, Extensor carpi radialis brevis, Extensor digitorum, Extensor digiti minimi, Extensor carpi ulnaris | V s=sys:muscular,sys:skeletal; f=Extensor digitorum:L; az=178; el=4; z=1.15
+fore3 | Forearm and hand muscles | The thumb | foremus | Abductor pollicis brevis, Flexor pollicis brevis, Opponens pollicis, Abductor pollicis longus, Extensor pollicis longus
+fore4 | Forearm and hand muscles | Deep in the forearm | foremus | Flexor digitorum superficialis, Flexor digitorum profundus, Flexor pollicis longus, Pronator quadratus, Supinator
+thigh1 | Hip and thigh muscles | The big ones | lowmus | Gluteus maximus, Rectus femoris, Vastus lateralis, Vastus medialis, Biceps femoris, Sartorius
+thigh2 | Hip and thigh muscles | Back and inside | lowmus | Semitendinosus, Semimembranosus, Gracilis, Adductor longus, Adductor magnus
+thigh3 | Hip and thigh muscles | Round the hip | lowmus | Gluteus medius, Gluteus minimus, Tensor fasciae latae, Piriformis, Iliacus, Psoas major
+leg1 | Leg and foot muscles | Easy to feel | legmus | Gastrocnemius, Soleus, Achilles tendon, Tibialis anterior, Fibularis longus
+leg2 | Leg and foot muscles | Front and side | legmus | Extensor digitorum longus, Extensor hallucis longus, Fibularis brevis, Fibularis tertius, Extensor digitorum brevis
+leg3 | Leg and foot muscles | Deep in the calf | legmus | Popliteus, Plantaris, Tibialis posterior, Flexor digitorum longus, Flexor hallucis longus
+face1 | Face, jaw and neck muscles | Blink, kiss, chew | facemus | Orbicularis oculi, Orbicularis oris, Masseter, Temporalis, Sternocleidomastoid
+face2 | Face, jaw and neck muscles | Smile and frown | facemus | Occipitofrontalis, Zygomaticus major, Buccinator, Depressor anguli oris, Platysma
+face3 | Face, jaw and neck muscles | The small ones | facemus | Zygomaticus minor, Levator labii superioris, Nasalis, Procerus, Corrugator supercilii, Mentalis
+face4 | Face, jaw and neck muscles | Under the chin | facemus | Digastric, Mylohyoid, Sternohyoid, Omohyoid, Lateral pterygoid
+trunk1 | Back, chest and belly muscles | The outer layer | trunkmus | Trapezius, Latissimus dorsi, Serratus anterior, External oblique, Rectus abdominis
+trunk2 | Back, chest and belly muscles | Along the spine | trunkmus | Splenius capitis, Rhomboid major, Iliocostalis, Longissimus, Spinalis
+trunk3 | Back, chest and belly muscles | The deep wall | trunkmus | External intercostals, Internal oblique, Transversus abdominis, Diaphragm, Quadratus lumborum
+heart1 | Heart | Rooms and pipes | hearts | Right atrium, Left atrium, Ventricles, Superior vena cava, Arch of aorta, Pulmonary trunk
+heart2 | Heart | Its own blood supply | hearts | Left coronary artery, Right coronary artery, Coronary sinus, Cardiac veins, Ascending aorta
+heart3 | Heart | The four doors | hearts | Mitral valve, Tricuspid valve, Aortic valve, Pulmonary valve, Papillary muscles | V s=@valves,Papillary muscles; g=Ventricles,Left atrium,Right atrium; az=8; el=38; z=1.25; f=@valves
+vessel1 | Arteries and veins | The great pipes | vesselset | Arch of aorta, Abdominal aorta, Superior vena cava, Inferior vena cava, Femoral artery
+vessel2 | Arteries and veins | Down the arm | vesselset | Subclavian artery, Axillary artery, Brachial artery, Radial artery, Ulnar artery, Cephalic vein | V s=pack:arteries,pack:veins,@heart; g=sys:skeletal; f=Subclavian artery:L,Radial artery:L; az=14; el=4; z=1.06
+vessel3 | Arteries and veins | Down the leg | vesselset | Common iliac artery, External iliac artery, Femoral artery, Popliteal artery, Anterior tibial artery, Posterior tibial artery | V s=pack:arteries,pack:veins; g=sys:skeletal; f=Common iliac artery,Anterior tibial artery; az=14; el=4; z=1.04
+vessel4 | Arteries and veins | To the gut and kidneys | vesselset | Coeliac trunk, Superior mesenteric artery, Inferior mesenteric artery, Renal artery, Hepatic portal vein | V s=pack:arteries,Hepatic portal vein,Inferior vena cava; g=sys:skeletal; f=Coeliac trunk,Inferior mesenteric artery,Renal artery; az=10; el=6; z=1.25
+vessel5 | Arteries and veins | Veins and deep branches | vesselset | Internal jugular vein, Femoral vein, Great saphenous vein, Deep femoral artery, Fibular artery
+neck1 | Head and neck vessels | The main lines | neckves | Common carotid artery, Internal carotid artery, External carotid artery, Internal jugular vein, External jugular vein
+neck2 | Head and neck vessels | To the face and scalp | neckves | Superior thyroid artery, Lingual artery, Facial artery, Maxillary artery, Superficial temporal artery, Occipital artery
+neck3 | Head and neck vessels | In and out of the brain | neckves | Vertebral artery, Basilar artery, Superior sagittal sinus, Transverse sinus, Sigmoid sinus, Straight sinus
+lung1 | Lungs and airways | Lobes and pipe | lungs | Trachea, Upper lobe of lung, Middle lobe of lung, Lower lobe of lung, Diaphragm
+lung2 | Lungs and airways | The voice box | lungs | Epiglottis, Hyoid bone, Thyroid cartilage, Cricoid cartilage, Trachea | V s=@larynxview; az=40; el=8; z=1.15
+gut1 | Digestive organs | The famous ones | gut | Oesophagus, Stomach, Liver, Spleen, Gallbladder
+gut2 | Digestive organs | Small intestine | gut | Duodenum, Jejunum, Ileum, Appendix, Pancreas
+gut3 | Digestive organs | Large intestine | gut | Ascending colon, Transverse colon, Descending colon, Rectum, Appendix
+organ1 | Organs of the trunk | In the chest | trunkorg | Ventricles, Upper lobe of lung, Lower lobe of lung, Trachea, Thymus, Thyroid gland
+organ2 | Organs of the trunk | In the upper belly | trunkorg | Liver, Stomach, Spleen, Pancreas, Diaphragm
+organ3 | Organs of the trunk | The water works | trunkorg | Kidney, Adrenal gland, Ureter, Urinary bladder | V s=sys:urinary,Adrenal gland,Prostate; g=sys:skeletal; f=Kidney,Urinary bladder; az=12; el=4; z=1.12
+brain1 | Brain | The main parts | brain | Precentral gyrus, Superior temporal gyrus, Occipital lobe, Cerebellum, Medulla oblongata
+brain2 | Brain | Frontal lobe | brain | Superior frontal gyrus, Middle frontal gyrus, Inferior frontal gyrus, Orbital gyrus, Precentral gyrus
+brain3 | Brain | Side and back | brain | Postcentral gyrus, Superior parietal lobule, Supramarginal gyrus, Angular gyrus, Middle temporal gyrus, Inferior temporal gyrus
+deep1 | Deep brain | Memory, fear and hormones | deepb | Thalamus, Hippocampus, Amygdala, Pituitary gland, Corpus callosum
+deep2 | Deep brain | Smooth movement | deepb | Caudate nucleus, Putamen, Globus pallidus, Hypothalamus, Optic chiasm
+deep3 | Deep brain | Fluid and midline | deepb | Lateral ventricle, Third ventricle, Fourth ventricle, Fornix, Pineal gland
+nerve1 | Nerves | The great cables | nerveset | Spinal cord, Brachial plexus, Sciatic nerve, Femoral nerve, Vagus nerve
+nerve2 | Nerves | In the arm | nerveset | Median nerve, Ulnar nerve, Radial nerve, Musculocutaneous nerve, Axillary nerve | V s=pack:nerves; g=sys:skeletal; f=Brachial plexus:L,Median nerve:L; az=14; el=4; z=1.04
+nerve3 | Nerves | Leg and trunk | nerveset | Tibial nerve, Common fibular nerve, Obturator nerve, Cauda equina, Phrenic nerve
+kidney1 | Inside the kidney | Cut open | kidneyin | kidney|Renal cortex, kidney|Renal pyramid, kidney|Renal column, kidney|Minor calyx, kidney|Major calyx, kidney|Renal pelvis
+nephron1 | Nephron | The tiny filter | nephronp | nephron|Glomerulus, nephron|Bowman's capsule, nephron|Proximal convoluted tubule, nephron|Loop of Henle, nephron|Collecting duct
+nephron2 | Nephron | The full circuit | nephronp | nephron|Afferent arteriole, nephron|Efferent arteriole, nephron|Glomerulus, nephron|Distal convoluted tubule, nephron|Collecting duct
+eye1 | Eye | From outside | eyeset | eye|Sclera, eye|Iris, eye|Optic nerve, eye|Superior rectus, eye|Lateral rectus
+eye2 | Eye | Inside | eyeset | eye|Lens, eye|Retina, eye|Choroid, eye|Ciliary body, eye|Optic nerve
+ear1 | Ear | The big parts | earset | Ear canal, Eardrum (tympanic membrane), Cochlea, Semicircular canals, Eustachian tube
+ear2 | Ear | The smallest bones | earset | Malleus, Incus, Stapes, Vestibule, Cochlear nerve
+female1 | Female organs | Womb and ovaries | femrep | female|Uterus, female|Ovary, female|Uterine (fallopian) tube, female|Cervix, female|Vagina
+skin1 | Skin | Three layers | skinp | skinblock|Epidermis, skinblock|Dermis, skinblock|Hypodermis (fat), skinblock|Hair follicle, skinblock|Sweat gland
+skin2 | Skin | What sits inside | skinp | skinblock|Sebaceous gland, skinblock|Arrector pili muscle, skinblock|Sensory nerve, skinblock|Hair follicle, skinblock|Sweat gland

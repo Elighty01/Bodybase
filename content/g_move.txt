@@ -1,0 +1,34 @@
+# Move it: which muscle does the job? The body then shows what the chosen muscle really does.
+# @ id | level | one line
+# what to do | question | right muscle | three others | why
+@ legs1 | Legs | Kick, march and stand on your toes
+Kick a ball | Which muscle straightens the knee? | Rectus femoris | Biceps femoris, Gastrocnemius, Gluteus medius | It runs down the **front** of the thigh, over the kneecap, to the shin. When it shortens, the leg swings forward and straight.
+Pull your heel up to your bottom | Which muscle bends the knee? | Biceps femoris | Rectus femoris, Tibialis anterior, Adductor longus | It is one of the hamstrings, at the **back** of the thigh. Sprinters often tear it.
+Stand on your toes | Which muscle lifts the heel? | Gastrocnemius | Tibialis anterior, Rectus femoris, Biceps femoris | The calf muscle pulls the heel up with the Achilles tendon, the thickest tendon in the body.
+Lift your toes off the floor | Which muscle pulls the foot up? | Tibialis anterior | Gastrocnemius, Soleus, Rectus femoris | You can feel it beside the shin bone. When its nerve fails, the toes drag along the floor: **foot drop**.
+March on the spot | Which muscle lifts the thigh? | Psoas major | Gluteus maximus, Biceps femoris, Gluteus medius | It starts on the spine, deep behind the belly organs, and ends on the thigh bone.
+@ arms1 | Arms | Lift, push and turn
+Lift a cup to your mouth | Which muscle bends the elbow? | Biceps brachii | Triceps brachii, Deltoid, Pronator teres | It runs over the **front** of the elbow, so it can only pull the forearm up. A muscle can pull, never push.
+Push a door open | Which muscle straightens the elbow? | Triceps brachii | Biceps brachii, Brachialis, Deltoid | It lies at the **back** of the arm. For every bend there is a partner that straightens.
+Lift your arm out to the side | Which muscle raises the arm? | Deltoid | Latissimus dorsi, Pectoralis major, Triceps brachii | It covers the shoulder like a cap. Injections go here, because it is thick and easy to reach.
+Turn your palm down | Which muscle turns the forearm? | Pronator teres | Biceps brachii, Triceps brachii, Brachialis | It rolls the radius over the ulna. Put your hand on the forearm and feel the two bones cross.
+Turn a key, palm up | Which small muscle turns the palm up? | Supinator | Pronator teres, Brachialis, Flexor carpi radialis | It wraps round the top of the radius. For a hard turn, like a tight screw, the biceps joins in.
+@ trunk1 | Chest and back | Hug, pull, shrug and breathe
+Give someone a hug | Which muscle swings the arm across the chest? | Pectoralis major | Latissimus dorsi, Triceps brachii, Trapezius | It fans out from the breastbone and collarbone to the upper arm. Press-ups train it.
+Pull yourself up on a bar | Which muscle pulls the raised arm down? | Latissimus dorsi | Deltoid, Trapezius, Brachialis | The widest muscle of the back. Swimmers and climbers have big ones.
+Shrug: "I don't know" | Which muscle lifts the shoulders? | Trapezius | Latissimus dorsi, Pectoralis major, Sternocleidomastoid | It hangs the shoulder from the neck and back. It gets tight after hours at a screen.
+Take a deep breath | Which muscle pulls air into the lungs? | Diaphragm | Rectus abdominis, Pectoralis major, Trapezius | It is a dome under the lungs. When it shortens it goes **flat**, the chest gets bigger, and air rushes in.
+Do a sit-up | Which muscle bends the trunk forward? | Rectus abdominis | Longissimus, External oblique, Diaphragm | The "six-pack". It runs from the pubic bone up to the ribs.
+@ hips1 | Hips and trunk | Stand, step aside and twist
+Climb the stairs | Which muscle pushes the thigh back? | Gluteus maximus | Psoas major, Gluteus medius, Rectus femoris | The biggest muscle of the body. You need it to get up from a chair, but hardly when you walk on flat ground.
+Lift your leg out to the side | Which muscle takes the leg outwards? | Gluteus medius | Adductor magnus, Gluteus maximus, Iliacus | With every step it also keeps your pelvis level. If it is weak, the other hip drops.
+Squeeze your knees together | Which muscle pulls the leg inwards? | Adductor longus | Gluteus medius, Psoas major, Vastus lateralis | The groin muscles. Footballers know the pain of a pulled one.
+Stand up straight after tying your shoe | Which muscle pulls the back upright? | Longissimus | Rectus abdominis, External oblique, Psoas major | It is part of the erector spinae, two thick ropes beside the spine.
+Look over your shoulder with your whole body | Which muscle twists the trunk? | External oblique | Longissimus, Rectus abdominis, Latissimus dorsi | Its fibres run the way your hands go into your front pockets. The left one turns you to the right.
+@ head1 | Head and hand | Bite, nod and make a fist
+Bite into an apple | Which muscle closes the jaw? | Masseter | Sternocleidomastoid, Trapezius, Splenius capitis | Put your fingers on your cheeks and clench your teeth: that hard lump is the masseter.
+Turn your head to say no | Which muscle turns the head? | Sternocleidomastoid | Masseter, Temporalis, Pectoralis major | The rope you see at the side of the neck. The left one turns the face to the **right**.
+Look up at the ceiling | Which muscle pulls the head back? | Splenius capitis | Masseter, Temporalis, Latissimus dorsi | It lies at the back of the neck, under the trapezius.
+Make a fist | Which muscle bends the fingers? | Flexor digitorum superficialis | Extensor digitorum, Flexor carpi radialis, Extensor carpi radialis longus | The strength of your grip comes from the **forearm**. Long tendons run through the wrist to the fingers.
+Open your hand | Which muscle straightens the fingers? | Extensor digitorum | Flexor digitorum superficialis, Flexor carpi radialis, Pronator teres | It lies on the back of the forearm. Wiggle your fingers and watch its tendons on the back of your hand.
+Hold up your hand: stop! | Which muscle bends the wrist back? | Extensor carpi radialis longus | Flexor carpi radialis, Flexor digitorum superficialis, Pronator teres | It gets its orders from the radial nerve. When that nerve is hurt, the hand hangs down: **wrist drop**.

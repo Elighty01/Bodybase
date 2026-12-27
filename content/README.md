@@ -1,4 +1,4 @@
-# Writing lessons
+# Writing lessons and game levels
 
 Each `c_<id>.txt` file is one course. `order.txt` sets the order of the courses. After any change run `python3 tools/content.py`. If the site is on GitHub Pages you can skip that: commit the change to `main`, and the site compiles it.
 
@@ -60,12 +60,30 @@ dots:17/20:17 of 20 are clots                       so many out of so many
 
 Names: `Femur` is both sides, `Femur:L` is the left, `Biceps brachii/Long head` is one part, `kidney|Ureter` is a part of a close-up model, `sys:skeletal` is a whole system, `@carpals` is a set from `sets.txt`.
 
-Other files: `words.txt` holds plain meanings of hard words (`term, other form|meaning`), which a learner sees by tapping the word. `sets.txt` holds quiz topics and groups, `cases.txt` the clinical cases, `routes.txt` the Route runner journeys, and `info_*.txt` the note on each structure:
+Other files: `words.txt` holds plain meanings of hard words (`term, other form|meaning`), which a learner sees by tapping the word. `sets.txt` holds topics and groups of parts, and `info_*.txt` the note on each structure:
 
 ```
 i|Femur|What it is|In the clinic (optional)
 m|Deltoid|Origin|Insertion|Nerve|Action|What it is|In the clinic (optional)
 i|eye/Retina|A note for one part of a close-up model
 ```
+
+## Game levels
+
+One file per game. A line that starts with `#` is a remark. The first lines of each file show its format, and the easiest way to add a level is to copy one that is there and change it. The first word of a level is its id. Never change an id later, because players' best scores are kept under it.
+
+| File | Game | One level is |
+| --- | --- | --- |
+| `g_hunt.txt` | Body hunt | `id, topic, level, set that gives the picture, three to eight parts` |
+| `g_move.txt` | Move it | `@ id, title, one line`, then one movement per line: `what to do, question, right muscle, three others, why` |
+| `g_build.txt` | Put it back | `id, title, what happened, pieces`, a piece being `Name=part+part` |
+| `g_trail.txt` | The journey | `@ id, title, who you are, where you want to go`, then one stop per line: `part, what happens there` |
+| `g_call.txt` | On call | `@ id, title, one line`, then one patient per line |
+| `g_sort.txt` | Sort it | `id, question, left basket, right basket, the trick to remember`. A basket holds parts, or sentences with `;` between them |
+| `g_dig.txt` | Surgeon | `id, title, the patient, target, view, parts that must not be cut, bones that may be opened, what a real surgeon does` |
+
+The fields are separated by `|`. In Move it, a muscle has to be one of those that `public/js/moves.js` can move. In On call, the look of a patient is four signs, for example `f5sg`: woman or man (`f`, `m`), skin 1 to 6, hair style, hair colour. `public/js/portrait.js` lists them. Patients in this game are invented. Keep the first-aid lines in step with the advice of a current guideline.
+
+`tools/par.json` holds the shortest way in for every operation. A new operation without an entry there counts 4 moves as the best.
 
 `tools/hide.json` lists the parts that nobody could tap from outside, so the games ask for their name instead, and the deep muscles that the games uncover first.

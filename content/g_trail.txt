@@ -1,0 +1,124 @@
+# The journey. @ id | title | who you are | where you want to go | V what is see-through around you, and the camera | path (optional: a drawn route)
+# then one stop per line: part (or Name=part) | what happens there
+@ heart | A lap through the heart | You are a red blood cell. Your oxygen is used up. | Fetch new oxygen from the lungs and get back into the great artery. | V g=Ventricles,Left atrium,Right atrium,@lungview; az=8; el=6 | heart
+Superior vena cava | The great vein from the head and the arms. It drops you into the heart.
+Right atrium | The waiting room for used blood.
+Tricuspid valve | A door with three flaps. It lets you down, but never back up.
+Right ventricle=Right ventricle cavity | It squeezes and pushes you out. Its wall is thin, because the lungs are close.
+Pulmonary valve | The door to the lungs. It snaps shut behind you.
+Pulmonary trunk | The only great artery that carries dark blood.
+Pulmonary artery | It splits again and again, down to a tiny air sac. There you pick up oxygen and turn bright red.
+Pulmonary veins | Four veins bring fresh blood back to the heart.
+Left atrium | The waiting room for fresh blood.
+Mitral valve | A door with two flaps, shaped like a bishop's hat.
+Left ventricle=Left ventricle cavity | The strongest room. Its wall is about three times as thick as the one on the right.
+Aortic valve | The last door. When it shuts, you hear the "dub" of lub-dub.
+Ascending aorta | You are out, loaded with oxygen. The whole body is waiting for you.
+@ breath | One breath | You are a puff of air. | Get from the nose to the place where oxygen enters the blood. | V g=sys:skeletal; az=24; el=4 | air
+Nose=Septal nasal cartilage | Hairs and slime catch the dust. The air is warmed and made moist.
+Epiglottis | A lid. It stands open for air and folds down when food goes past.
+Voice box=Thyroid cartilage | You slip between the vocal cords. When they hum, that is the voice.
+Windpipe=Trachea | Rings shaped like a C hold it open.
+Main bronchus | The pipe splits in two, one for each lung.
+Small airways=Lower lobe bronchi | They split more than twenty times, and get narrower each time.
+Air sacs=Lower lobe of lung | Millions of tiny bubbles. Here oxygen steps over into the blood.
+@ rice | A mouthful of rice | You are a mouthful of rice. | Find the way through, from the plate to the exit. | V g=sys:skeletal; az=10; el=4 | food
+Mouth=Tongue | Teeth grind you. Spit starts to turn the starch into sugar.
+Oesophagus | Muscles squeeze you down in about ten seconds, even in somebody who stands on his head.
+Stomach | Acid and churning turn you into soup. That takes a few hours.
+Duodenum | Bile from the liver and juice from the pancreas pour in here.
+Jejunum | Here most of the food goes into the blood.
+Ileum | The long last part of the small intestine. It takes in vitamin B12.
+Ascending colon | Mostly water and fibre are left. The colon takes the water back.
+Transverse colon | It crosses the belly. Billions of bacteria live on what you could not digest.
+Descending colon | On the way down the waste gets firm.
+Rectum | The last stop. When it fills up, you feel that you have to go.
+@ finger | Blood to a fingertip | You are a drop of fresh blood. | Bring oxygen to the index finger. | V g=sys:skeletal,Ventricles; az=12; el=4
+Left ventricle=Left ventricle cavity | The pump squeezes, and off you go.
+Aortic valve | Three pockets open for you and shut behind you, so you cannot fall back.
+Arch of aorta | The great pipe bends over. Three branches leave here for the head and the arms.
+Subclavian artery | It dives under the collarbone. That is what its name says.
+Axillary artery | The same pipe with a new name: you are in the armpit.
+Brachial artery | Down the inner side of the upper arm. Here the cuff squeezes when somebody takes your blood pressure.
+Radial artery | On the thumb side of the wrist you can feel its pulse.
+Deep palmar arch | In the palm the arteries of the forearm join up. If one is cut, the other still feeds the hand.
+Finger artery=Arteria radialis indicis | A thin one along the side of the index finger. You have arrived.
+@ sole | Blood to the sole | You are a drop of fresh blood. | Travel all the way down to the sole of the foot. | V g=sys:skeletal; az=14; el=4
+Arch of aorta | You leave the heart and turn downwards.
+Descending aorta | Through the chest, close to the spine.
+Abdominal aorta | Past the diaphragm. Branches leave for the gut and the kidneys.
+Common iliac artery | Near the navel the aorta splits in two, one branch for each leg.
+External iliac artery | Along the rim of the pelvis.
+Femoral artery | You come out at the groin. The pulse is easy to feel here.
+Popliteal artery | Behind the knee, deep and well protected.
+Posterior tibial artery | Down the calf and round behind the inner ankle.
+Lateral plantar artery | Under the foot. You have arrived.
+@ climb | The long climb home | You are used blood in the foot. | Climb back up to the heart, against gravity. | V g=sys:skeletal; az=14; el=4
+Great saphenous vein | The longest vein of the body, just under the skin from ankle to groin.
+Femoral vein | At the groin you drop into the deep vein.
+External iliac vein | Into the pelvis.
+Common iliac vein | The blood of the pelvis joins you.
+Inferior vena cava | The widest vein of the body, just right of the spine.
+Right atrium | Home. Your calf muscles pushed you up, and little valves stopped you from falling back.
+@ sugar | Sugar goes through customs | You are sugar from a slice of bread. | Reach the heart. But the liver wants to see you first. | V g=sys:skeletal; az=12; el=4
+Jejunum | You slip through the wall of the gut into a tiny vein.
+Superior mesenteric vein | It gathers the blood of the small intestine.
+Hepatic portal vein | The blood of the whole gut comes together. It does not go to the heart, but to the liver.
+Liver | The customs office. It stores sugar and takes out poison.
+Hepatic veins | Checked blood leaves the liver.
+Inferior vena cava | The great vein up to the heart.
+Right atrium | Through! Now the whole body can have you.
+@ urine | A drop of urine | You are a drop of new urine. | Find the way out of the kidney. | V g=kidney|Renal cortex; az=-20; el=6
+kidney|Renal pyramid | Thousands of fine tubes run down to the tip.
+kidney|Renal papilla | The tip of the pyramid. From here on nothing is taken back.
+kidney|Minor calyx | A small cup catches the drops.
+kidney|Major calyx | A few small cups join into a bigger one.
+kidney|Renal pelvis | The funnel.
+kidney|Ureter | The pipe squeezes you down to the bladder, a few jets every minute.
+@ nephron | Through the tiny filter | You are water in the blood. | Get through the filter and become urine. | V g=space:nephron; az=8; el=6 | nephron
+nephron|Afferent arteriole | The way in. It is wider than the way out, so the pressure is high.
+nephron|Glomerulus | A knot of leaky vessels. The pressure pushes you through the wall.
+nephron|Bowman's capsule | The cup that catches you.
+nephron|Proximal convoluted tubule | Two thirds of the water goes back to the blood here, and all of the sugar.
+nephron|Loop of Henle | Down and up again. The loop makes the deep kidney salty.
+nephron|Distal convoluted tubule | The salts are set just right.
+nephron|Collecting duct | If you have drunk too little, the water is saved here. If not, you leave as urine.
+@ sound | A sound arrives | You are a sound. | Get from the air to the nerve that goes to the brain. | V g=@skull; az=32; el=8
+Ear canal | A short tunnel, about two and a half centimetres long.
+Eardrum=Eardrum (tympanic membrane) | A thin skin. It shakes when you hit it.
+Malleus | The hammer. Its handle is fixed to the eardrum.
+Incus | The anvil passes the shaking on.
+Stapes | The stirrup knocks on the window of the inner ear. It is the smallest bone of all.
+Vestibule | The fluid of the inner ear starts to move.
+Cochlea | In the snail you bend tiny hair cells. High notes bend them near the entrance, low notes at the tip.
+Cochlear nerve | Now you are electricity, on your way to the brain.
+@ light | Light becomes sight | You are a ray of light. | Get from the window of the eye to the cable at the back. | V g=eye|Sclera; az=-62; el=10
+eye|Cornea | The clear window. It bends you more than the lens does.
+eye|Aqueous humour | Clear water behind the window.
+Pupil=eye|Iris | The hole in the coloured ring: small in bright light, wide in the dark.
+eye|Lens | It gets rounder for near things and flatter for far ones.
+eye|Vitreous body | A clear jelly that fills the eye.
+eye|Retina | The film at the back. Its cells turn light into signals.
+eye|Optic nerve | A cable with about a million fibres. The brain does the rest.
+@ csf | The brain's own river | You are a drop of brain fluid. | Find the way out of the middle of the brain. | V g=@gyri; az=60; el=10 | csf
+Choroid plexus | Here you are made from blood, about half a litre every day.
+Lateral ventricle | A big chamber, one in each half of the brain.
+Interventricular foramen | A small hole that leads to the middle.
+Third ventricle | A narrow slit between the two halves of the thalamus.
+Cerebral aqueduct | The tightest place. If it is blocked, the fluid dams up behind it.
+Fourth ventricle | The last room, behind the brainstem. From here you flow out round the brain and the spinal cord.
+@ egg | The week of an egg | You are an egg cell. | Travel from the ovary to the womb. | V g=@fempelvis; az=10; el=20 | egg
+female|Ovary | Once a month an egg is let go.
+Fringe of the tube=female|Uterine (fallopian) tube/Infundibulum | Soft fingers sweep you in.
+Wide part of the tube=female|Uterine (fallopian) tube/Ampulla | This is where egg and sperm usually meet.
+Narrow part of the tube=female|Uterine (fallopian) tube/Isthmus | Tiny hairs and the muscle in the wall move you along.
+Womb=female|Uterus | You arrive after three or four days. A fertilised egg settles in the wall a few days later.
+@ thought | Bend your elbow | You are an order from the brain: bend the arm! | Get from the brain to the muscle. | V g=sys:skeletal,@gyri; az=30; el=4
+Motor strip=Precentral gyrus | The strip of brain that gives orders to the muscles.
+Internal capsule | Millions of cables squeeze through one narrow gap. Even a small stroke here does great harm.
+Midbrain | Into the brainstem, along the front.
+Medulla oblongata | Here most of the cables cross over. That is why the left brain moves the right hand.
+Spinal cord | Down to the neck part, where you change to a new nerve cell.
+Brachial plexus | The web of nerves between neck and armpit. All arm nerves come out of it.
+Musculocutaneous nerve | The nerve for the front of the upper arm.
+Biceps brachii | It shortens, and the elbow bends. The trip took less than a twentieth of a second.

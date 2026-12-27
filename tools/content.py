@@ -142,18 +142,56 @@ for f in glob.glob(W+'content/words.txt'):
             if x.lower() in taken: bad('"'+x+'" explained twice')
             taken[x.lower()]=1
         words.append([v,b])
-# ---- cases and routes
-cases=[]
-for f in glob.glob(W+'content/cases.txt'):
-    for ln in open(f,encoding='utf-8'):
-        if not ln.strip() or ln[0]=='#': continue
-        p=[un(x.strip()) for x in prot(ln).split('|')]; where='case '+p[0][:30]; chk(p[3].split('+')); cases.append(dict(c=p[:3],t=p[3],y=p[4],v=p[5] if len(p)>5 else ''))
-        if cases[-1]['v'] and not(cases[-1]['v'] in sets or cases[-1]['v'] in SP): bad('case view '+cases[-1]['v'])
-routes=[]
-for f in glob.glob(W+'content/routes.txt'):
-    for ln in open(f,encoding='utf-8'):
-        if not ln.strip() or ln[0]=='#': continue
-        p=[x.strip() for x in re.split(r'\s\|\s',ln)]; where='route '+p[0]; o=[x.strip() for x in p[2].split('>')]; chk([y for x in o for y in x.split('=')[0].split('+')]); routes.append(dict(t=p[0],s=p[1],o=[dict(a=x.split('=')[0].strip(),n=(x.split('=')[1] if '=' in x else base(x.split('+')[0])).strip()) for x in o],v=view('V'+p[3],{})))
+# ---- the games
+cells=lambda ln:[x.strip() for x in re.split(r'(?<=\s)\|(?=\s|$)',ln.rstrip('\n')+' ')]
+def rows(f):
+    global where
+    if not os.path.exists(W+'content/'+f): return
+    for no,ln in enumerate(open(W+'content/'+f,encoding='utf-8'),1):
+        if ln.strip() and ln[0]!='#': where=f'{f}:{no}'; yield ln.rstrip('\n')
+vw=lambda t:view('V'+t.lstrip()[1:],{})
+def named(x):                                                          # "Heart=Ventricles+Left atrium" or just "Femur:L"
+    n,_,q=x.partition('='); q=q.strip() or n.strip(); chk(q.split('+')); return dict(n=(n.strip() if _ else base(q.split('+')[0])),a=q.split('+'))
+def basket(t):
+    if t.strip()[:1]=='"': return [[y.strip() for y in x.split('>',1)] for x in t.strip()[1:].split(';')]
+    o=[]
+    for x in lst(t): o+=flat(x[1:]) if x[0]=='@' else chk([x])
+    return o
+games=dict(hunt=[],build=[],move=[],trail=[],call=[],sort=[],dig=[]); ids=set(); GN=collections.Counter()
+def new(game,key,**o):
+    if game+key in ids: bad('level "'+key+'" is there twice')
+    ids.add(game+key); games[game].append(dict(id=key,**o)); return games[game][-1]
+for ln in rows('g_hunt.txt'):
+    c=cells(ln); m=chk(lst(c[4])); L=new('hunt',c[0],g=c[1],t=c[2],set=c[3],m=m)
+    if c[3] not in sets: bad('no set '+c[3])
+    if not 4<=len(m)<=8: bad('4 to 8 parts, please')
+    if len(c)>5 and c[5]: L['v']=vw(c[5])
+for ln in rows('g_build.txt'):
+    c=cells(ln); L=new('build',c[0],t=c[1],s=c[2],p=[named(x) for x in c[3].split(';')],v=vw(c[4]))
+for ln in rows('g_move.txt'):
+    if ln[0]=='@': c=cells(ln[1:]); L=new('move',c[0],t=c[1],s=c[2],q=[]); continue
+    c=cells(ln); o=chk(lst(c[3])); chk([c[2]]); L['q'].append(dict(t=c[0],q=c[1],a=c[2],o=o,y=c[4])); GN['movements']+=1
+    if len(o)!=3 or c[2] in o: bad('three others, please')
+for ln in rows('g_trail.txt'):
+    if ln[0]=='@': c=cells(ln[1:]); L=new('trail',c[0],t=c[1],who=c[2],s=c[3],v=vw(c[4]),o=[]); L.update(dict(path=c[5]) if len(c)>5 and c[5] else {}); continue
+    c=cells(ln); x=named(c[0]); L['o'].append(dict(n=x['n'],a='+'.join(x['a']),f=c[1])); GN['stops']+=1
+for ln in rows('g_call.txt'):
+    if ln[0]=='@': c=cells(ln[1:]); L=new('call',c[0],t=c[1],s=c[2],q=[]); continue
+    c=cells(ln); o=[named(x) for x in lst(c[7])]; m=re.match(r'^(.*?)\s*\((\w{4})\)$',c[0]) or bad('no look for '+c[0]); q=dict(n=m[1],look=m[2],age=int(c[1]),w=c[2],x=c[3],k=[[y.strip() for y in x.split(':',1)] for x in c[4:6]],a=named(c[6]),o=o,d=c[8],y=c[9],do=c[10]); GN['patients']+=1; links(c[9])
+    if len(o)!=3 or q['a']['n'] in [x['n'] for x in o]: bad('three others, please')
+    for x in c[11:]:
+        if x[:2]=='R ': q['r']={k:v for k,v in view('V'+x[1:],{}).items()}
+        elif x[:2]=='Q ': q['q']=x[2:].strip()
+        elif x: bad('cannot read '+x[:30])
+    L['q'].append(q)
+for ln in rows('g_sort.txt'):
+    c=cells(ln); a,b=[x.partition('=') for x in c[2:4]]; L=new('sort',c[0],t=c[1],l=a[0].strip(),r=b[0].strip(),a=basket(a[2]),b=basket(b[2]),y=c[4])
+    if len(c)>5 and c[5]: L['v']=vw(c[5])
+    if isinstance(L['a'][0],list): continue
+    if set(L['a'])&set(L['b']): bad('in both baskets: '+', '.join(set(L['a'])&set(L['b'])))
+par=json.load(open(W+'tools/par.json')) if os.path.exists(W+'tools/par.json') else {}
+for ln in rows('g_dig.txt'):
+    c=cells(ln); L=new('dig',c[0],t=c[1],s=c[2],a=chk([c[3]]),v=vw(c[4]),no=chk(lst(c[5])),bone=chk(lst(c[6])),y=c[7]); L.update(par=par.get(c[0],{'n':4,'by':[]}))
 # ---- courses
 idx=[]; tot=collections.Counter()
 order=open(W+'content/order.txt').read().split() if os.path.exists(W+'content/order.txt') else []
@@ -215,9 +253,9 @@ for cid in order:
     idx.append(dict(id=cid,t=C['t'],s=C['s'],lessons=[dict(t=l['t'],m=l['m'],q=sum(x['k'] in('pick','tap','order','match') for x in l['s']),c=sum(x['k']=='case' and not x['w'].lower().startswith('typical') for x in l['s']),k=l['k']) for l in C['lessons']]))
 paths=json.load(open(W+'tools/paths.json'))
 seen=json.load(open(W+'tools/hide.json')); hide,peel=seen['hide'],seen['peel']                       # structures nobody could tap from outside: asked by name instead (made by a render check)
-json.dump(dict(sets=sets,courses=idx,cases=cases,routes=routes,paths=paths,hide=hide,peel=peel),open(OUT+'core.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(info,open(OUT+'info.json','w'),ensure_ascii=False,separators=(',',':'))
-json.dump(words,open(OUT+'words.json','w'),ensure_ascii=False,separators=(',',':'))
-print(len(idx),'courses',dict(tot),'|',len(words),'words',len(sets),'sets',len(info),'notes',len(cases),'cases',len(routes),'routes'); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')
+json.dump(dict(sets=sets,courses=idx,paths=paths,hide=hide,peel=peel),open(OUT+'core.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(info,open(OUT+'info.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump(games,open(OUT+'games.json','w'),ensure_ascii=False,separators=(',',':')); json.dump(words,open(OUT+'words.json','w'),ensure_ascii=False,separators=(',',':'))
+print(len(idx),'courses',dict(tot),'|',len(words),'words',len(sets),'sets',len(info),'notes','| levels',{k:len(v) for k,v in games.items()},dict(GN)); print('\n'.join(err[:60]) if err else 'all references found'); print(len(err),'problems')
 
 if '--view' in sys.argv:                                                          # the picture tool (look.py) asks for a few views
     err.clear(); json.dump([[x.split('|',1)[0],view(prot('V'+x.split('|',1)[1]),{})] for x in open(sys.argv[sys.argv.index('--view')+1],encoding='utf-8').read().split('\n') if x.strip()],open('/tmp/views.json','w')); print('\n'.join(err) or 'views fine')

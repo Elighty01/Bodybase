@@ -61,7 +61,7 @@ export class Stage {
     }
     const n = this.parts.length; this.rows = Math.ceil(n / PER) + 1; this.tex = new Float32Array(TW * this.rows * 4);
     this.op = new Float32Array(n); this.opT = new Float32Array(n); this.gh = new Float32Array(n); this.ghT = new Float32Array(n); this.hi = new Float32Array(n); this.hiT = new Float32Array(n);
-    this.off = new Float32Array(n * 3); this.offT = new Float32Array(n * 3); this.inf = new Float32Array(n); this.pose = new Map(); this.brk = new Uint8Array(n); this.wnd = new Uint8Array(n); this.sick = new Set();
+    this.off = new Float32Array(n * 3); this.offT = new Float32Array(n * 3); this.inf = new Float32Array(n); this.pose = new Map(); this.brk = new Uint8Array(n); this.wnd = new Uint8Array(n); this.home = new Uint8Array(n); this.sick = new Set();
     this.byName = new Map(); this.structs.forEach(s => { const k = s.name.toLowerCase(); if (!this.byName.has(k)) this.byName.set(k, []); this.byName.get(k).push(s); });
     this.pt = new THREE.DataTexture(this.tex, TW, this.rows, THREE.RGBAFormat, THREE.FloatType); this.pt.needsUpdate = true;
     this.parts.forEach(p => this.write(p.id));
@@ -72,7 +72,7 @@ export class Stage {
     else { t[o] = 1; t[o + 1] = 0; t[o + 2] = 0; t[o + 3] = x; t[o + 4] = 0; t[o + 5] = 1; t[o + 6] = 0; t[o + 7] = y; t[o + 8] = 0; t[o + 9] = 0; t[o + 10] = 1; t[o + 11] = z; }
     t[o + 12] = this.op[i]; t[o + 13] = this.hi[i]; t[o + 14] = p.mi ??= Math.max(0, TISSUE_NAMES.indexOf(p.mat)); t[o + 15] = this.inf[i];
     const c = p.ovr || p.tint; if (c) { t[o + 16] = c[0]; t[o + 17] = c[1]; t[o + 18] = c[2]; t[o + 19] = c[3] ?? 1; } else t[o + 19] = 0;
-    t[o + 20] = this.gh[i]; t[o + 21] = this.brk[i]; t[o + 22] = this.wnd[i]; this.texDirty = true;
+    t[o + 20] = this.gh[i]; t[o + 21] = this.brk[i]; t[o + 22] = this.wnd[i]; t[o + 23] = this.home[i]; this.texDirty = true;
   }
   buildMaterials() {
     const mt = this.mt = new Float32Array(3 * 96 * 4); TISSUE_NAMES.forEach((k, i) => { const m = TISSUES[k]; mt.set([...m.a, m.rough, ...m.b, m.wet, m.pat, m.scale, m.sss, m.bump], i * 12); });
@@ -187,7 +187,7 @@ export class Stage {
   setInset(o) { const a = this.insetT || this.inset; if (['l', 'r', 't', 'b'].every(k => Math.abs(a[k] - o[k]) < 2)) return; this.insetT = { ...o }; const g = this.last_ids; if (!this.shown) { this.inset = { ...o }; this.shown = true; } if (g && !this.touched) this.frame(g.ids, { ...g.o, dur: 500 }); this.wake(); }
   setDpr(d) { this.dpr = d; this.renderer.setPixelRatio(d); this.renderer.setSize(this.w, this.h, false); }
   frame(ids, o = {}) {                           // point the camera at parts, inside the free area of the screen
-    if (typeof ids === 'string' || (ids && typeof ids[0] === 'string')) ids = this.find(ids); if (!ids?.length) return; this.last_ids = { ids, o: { ...o, fast: false } }; this.touched = false; const b = this.box(ids), az = (o.az ?? this.goal.az) * DEG, el = (o.el ?? this.goal.el) * DEG, I = this.insetT || this.inset, fw = Math.max(60, this.w - I.l - I.r), fh = Math.max(60, this.h - I.t - I.b);
+    if (typeof ids === 'string' || (ids && typeof ids[0] === 'string')) ids = this.find(ids); if (!ids?.length) return; this.last_ids = { ids, o: { ...o, fast: false } }; this.touched = false; const b = o.box || this.box(ids), az = (o.az ?? this.goal.az) * DEG, el = (o.el ?? this.goal.el) * DEG, I = this.insetT || this.inset, fw = Math.max(60, this.w - I.l - I.r), fh = Math.max(60, this.h - I.t - I.b);
     const f = [Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)], r = [Math.cos(az), 0, -Math.sin(az)], u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]]; let mx = 0, my = 0, mz = 0;
     for (let k = 0; k < 8; k++) { const q = [(k & 1 ? 1 : -1) * b.h[0], (k & 2 ? 1 : -1) * b.h[1], (k & 4 ? 1 : -1) * b.h[2]], d = v => q[0] * v[0] + q[1] * v[1] + q[2] * v[2]; mx = Math.max(mx, Math.abs(d(r))); my = Math.max(my, Math.abs(d(u))); mz = Math.max(mz, d(f)); }
     const th = Math.tan(this.camera.fov * DEG / 2), pad = o.pad ?? 1.16, d = Math.max(my * pad / (th * fh / this.h), mx * pad / (th * fw / this.h)) + mz * .55, dy = (o.up || 0) * b.h[1];
@@ -202,15 +202,16 @@ export class Stage {
   bindInput() {
     const c = this.canvas, P = new Map(); let mode = null, moved = 0, t0 = 0, pinch = 0, mid = null, longT = 0; c.style.touchAction = 'none';
     const xy = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-    c.addEventListener('pointerdown', e => { c.setPointerCapture?.(e.pointerId); P.set(e.pointerId, xy(e)); this.vel.az = this.vel.el = 0; this.flyT = undefined; Object.assign(this.goal, this.cam); this.spin = 0; if (P.size === 1) { moved = 0; t0 = performance.now(); mode = e.button === 2 || e.shiftKey ? 'pan' : 'turn'; const p = xy(e); clearTimeout(longT); longT = setTimeout(() => { if (P.size === 1 && moved < 8) { mode = 'held'; this.emit('hold', { x: p[0], y: p[1] }); } }, 480); } else { mode = 'two'; const [a, b] = [...P.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; moved = 99; } this.dragging = true; this.wake(); });
+    c.addEventListener('pointerdown', e => { c.setPointerCapture?.(e.pointerId); P.set(e.pointerId, xy(e)); this.vel.az = this.vel.el = 0; this.flyT = undefined; Object.assign(this.goal, this.cam); this.spin = 0; if (P.size === 1) { moved = 0; t0 = performance.now(); mode = e.button === 2 || e.shiftKey ? 'pan' : 'turn'; const p = xy(e); if (this.grab && (this.held = this.grab(p[0], p[1], e))) { mode = 'grab'; this.dragging = false; this.wake(); return; } clearTimeout(longT); longT = setTimeout(() => { if (P.size === 1 && moved < 8) { mode = 'held'; this.emit('hold', { x: p[0], y: p[1] }); } }, 480); } else if (mode === 'grab') { /* one hand is full */ } else { mode = 'two'; const [a, b] = [...P.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; moved = 99; } this.dragging = true; this.wake(); });
     c.addEventListener('pointermove', e => {
       if (!P.has(e.pointerId)) { if (e.pointerType === 'mouse') this.emit('hover', xy(e)); return; } const o = P.get(e.pointerId), n = xy(e), dx = n[0] - o[0], dy = n[1] - o[1]; P.set(e.pointerId, n); moved += Math.abs(dx) + Math.abs(dy); if (this.locked) return;
-      if (mode === 'turn' && moved > 5) { this.goal.az -= dx * .42; this.goal.el = clamp(this.goal.el + dy * .32, -80, 85); this.vel.az = -dx * .42; this.vel.el = dy * .32; this.vt = performance.now(); this.user(); }
+      if (mode === 'grab') this.held?.move?.(n[0], n[1]);
+      else if (mode === 'turn' && moved > 5) { this.goal.az -= dx * .42; this.goal.el = clamp(this.goal.el + dy * .32, -80, 85); this.vel.az = -dx * .42; this.vel.el = dy * .32; this.vt = performance.now(); this.user(); }
       else if (mode === 'pan') this.pan(dx, dy);
       else if (mode === 'two' && P.size >= 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (pinch > 0) this.zoom(pinch / Math.max(d, 1)); this.pan(m[0] - mid[0], m[1] - mid[1]); pinch = d; mid = m; }
       this.wake();
     });
-    const up = e => { clearTimeout(longT); if (!P.has(e.pointerId)) return; const p = P.get(e.pointerId); P.delete(e.pointerId); if (P.size === 0) { this.dragging = false; if (mode === 'turn' && moved < 9 && performance.now() - t0 < 600 && e.type === 'pointerup') this.tap(p[0], p[1]); else if (performance.now() - (this.vt || 0) > 60) this.vel.az = this.vel.el = 0; mode = null; this.relayout = true; } else { mode = 'none'; } this.wake(); };
+    const up = e => { clearTimeout(longT); if (!P.has(e.pointerId)) return; const p = P.get(e.pointerId); P.delete(e.pointerId); if (mode === 'grab') { mode = P.size ? 'none' : null; const g = this.held; this.held = null; g?.end?.(p[0], p[1], e.type === 'pointerup'); return this.wake(); } if (P.size === 0) { this.dragging = false; if (mode === 'turn' && moved < 9 && performance.now() - t0 < 600 && e.type === 'pointerup') this.tap(p[0], p[1]); else if (performance.now() - (this.vt || 0) > 60) this.vel.az = this.vel.el = 0; mode = null; this.relayout = true; } else { mode = 'none'; } this.wake(); };
     c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); c.addEventListener('contextmenu', e => e.preventDefault());
     c.addEventListener('wheel', e => { e.preventDefault(); if (this.locked) return; this.flyT = undefined; this.zoom(Math.exp(clamp(e.deltaY, -90, 90) * .0022)); this.user(); this.wake(); }, { passive: false });
     c.addEventListener('dblclick', e => { const p = xy(e); this.emit('dbl', { x: p[0], y: p[1] }); });
@@ -249,6 +250,12 @@ export class Stage {
     const cam = { ...this.cam }, was = this.last_ids; this.frame(ids, { ...o, fast: true }); this.place(); this.flush(); const W = 110, H = Math.max(8, Math.round(W * this.h / this.w)); this.seenRT ||= new THREE.WebGLRenderTarget(W, H, { depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); if (this.seenRT.height !== H) this.seenRT.setSize(W, H);
     this.u.uOnly.value = alone ? 1 : 0; this.idPass(this.seenRT, this.camera); this.u.uOnly.value = 0; const d = new Uint8Array(W * H * 4); this.renderer.readRenderTargetPixels(this.seenRT, 0, 0, W, H, d); const S = new Set(ids); let n = 0; for (let k = 0; k < d.length; k += 4) if (S.has(d[k] + d[k + 1] * 256 + d[k + 2] * 65536 - 1)) n++; Object.assign(this.cam, cam); this.last_ids = was; return n;
   }
+  share(ids) {                                   // parts that are still fading in or out count as if they had finished
+    const moving = []; for (let i = 0; i < this.parts.length; i++) if (this.op[i] !== this.opT[i]) { moving.push([i, this.op[i]]); this.op[i] = this.opT[i]; this.write(i); }
+    this.place(); this.flush(); const W = 150, H = Math.max(8, Math.round(W * this.h / this.w)); this.shareRT ||= new THREE.WebGLRenderTarget(W, H, { depthBuffer: true, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); if (this.shareRT.height !== H) this.shareRT.setSize(W, H); const S = new Set(ids), d = new Uint8Array(W * H * 4);
+    const count = only => { this.u.uOnly.value = only; this.idPass(this.shareRT, this.camera); this.renderer.readRenderTargetPixels(this.shareRT, 0, 0, W, H, d); let n = 0; const who = new Map(); for (let k = 0; k < d.length; k += 4) { const i = d[k] + d[k + 1] * 256 + d[k + 2] * 65536 - 1; if (S.has(i)) { n++; if (only) this.mask.add(k); } else if (!only && i >= 0 && this.mask.has(k)) who.set(i, (who.get(i) || 0) + 1); } return [n, who]; };
+    this.mask = new Set(); const hi = ids.map(i => this.hi[i]); for (const i of ids) { this.hi[i] = 1; this.write(i); } this.flush(); const [all] = count(1); this.u.uOnly.value = 0; const [n, over] = count(0); ids.forEach((i, k) => { this.hi[i] = hi[k]; this.write(i); }); for (const [i, v] of moving) { this.op[i] = v; this.write(i); } return { all, n, k: all ? Math.min(1, n / all) : 0, over: [...over].sort((a, b) => b[1] - a[1]) };
+  }
   // turn about the vertical through c, scale by s, and put it down at (x, y, z)
   mat4(x, y, z, a, s, c) { return new THREE.Matrix4().makeTranslation(x, y, z).multiply(new THREE.Matrix4().makeRotationY(a)).multiply(new THREE.Matrix4().makeScale(s, s, s)).multiply(new THREE.Matrix4().makeTranslation(-c[0], -c[1], -c[2])); }
 
@@ -256,8 +263,8 @@ export class Stage {
   // list: [{ids, text, sub, key, cls, point}]
   setLabels(list) {
     this.labels.forEach(l => { l.el.remove(); l.ln.remove(); l.dot.remove(); }); this.labels = (list || []).map((d, i) => {
-      const el = document.createElement(d.tap ? 'button' : 'div'); el.className = 'lab ' + (d.cls || ''); el.textContent = d.text; if (d.sub) { const s = document.createElement('small'); s.textContent = d.sub; el.append(s); } if (d.tap) el.onclick = () => d.tap(d);
-      const ns = 'http://www.w3.org/2000/svg', ln = document.createElementNS(ns, 'polyline'), dot = document.createElementNS(ns, 'circle'); dot.setAttribute('r', 2.6); if (d.cls) { ln.setAttribute('class', d.cls); dot.setAttribute('class', d.cls); } this.lines.append(ln, dot); el.style.opacity = 0; this.overlay.append(el);
+      const el = document.createElement(d.tap ? 'button' : 'div'); el.className = (d.pin ? 'pinb ' : 'lab ') + (d.cls || ''); el.textContent = d.text; if (d.pin) el.style.background = d.pin; if (d.col) el.style.setProperty('--c', d.col); if (d.sub) { const s = document.createElement('small'); s.textContent = d.sub; el.append(s); } if (d.tap) el.onclick = () => d.tap(d);
+      const ns = 'http://www.w3.org/2000/svg', ln = document.createElementNS(ns, 'polyline'), dot = document.createElementNS(ns, 'circle'); dot.setAttribute('r', 2.6); if (d.col || d.pin) { ln.style.stroke = d.col || d.pin; dot.style.fill = d.col || d.pin; } if (d.cls) { ln.setAttribute('class', d.cls); dot.setAttribute('class', d.cls); } this.lines.append(ln, dot); el.style.opacity = 0; this.overlay.append(el);
       return { ...d, set: new Set(d.ids || []), el, ln, dot, p3: d.point || null, seen: !!d.point };
     }); this.relayout = true; this.wake();
   }
@@ -265,11 +272,18 @@ export class Stage {
     if (!this.labels.length) return; const W = 150, H = Math.max(8, Math.round(W * this.h / this.w)); if (this.lowRT.width !== W || this.lowRT.height !== H) this.lowRT.setSize(W, H); this.idPass(this.lowRT, this.camera); const d = new Uint8Array(W * H * 4); this.renderer.readRenderTargetPixels(this.lowRT, 0, 0, W, H, d);
     const pix = new Map(); for (let k = 0; k < W * H; k++) { const id = d[k * 4] + d[k * 4 + 1] * 256 + d[k * 4 + 2] * 65536 - 1; if (id >= 0) for (const l of this.labels) if (l.set.has(id)) { if (!pix.has(l)) pix.set(l, []); pix.get(l).push(k); } }
     for (const l of this.labels) { if (l.point) continue; const P = pix.get(l); if (!P) { l.seen = !!l.ids?.length && l.ids.every(i => this.isGlass(i)); if (!l.p3 && l.ids?.length) l.p3 = this.box(l.ids).c; continue; } let sx = 0, sy = 0; for (const k of P) { sx += k % W; sy += (k / W) | 0; } sx /= P.length; sy /= P.length; let b = P[0], bd = 1e9; for (const k of P) { const q = (k % W - sx) ** 2 + (((k / W) | 0) - sy) ** 2; if (q < bd) { bd = q; b = k; } }
-      const x = b % W, y = (b / W) | 0, id = d[b * 4] + d[b * 4 + 1] * 256 + d[b * 4 + 2] * 65536 - 1; l.p3 = this.surface(id, (x + .5) / W * 2 - 1, (y + .5) / H * 2 - 1); l.seen = true; }
+      const x = b % W, y = (b / W) | 0, id = d[b * 4] + d[b * 4 + 1] * 256 + d[b * 4 + 2] * 65536 - 1; l.p3 = this.surface(id, (x + .5) / W * 2 - 1, (y + .5) / H * 2 - 1); l.seen = true; const M = l.pin && this.pose.get(id); l.on = l.pin ? id : null; l.r3 = M ? new THREE.Vector3(...l.p3).applyMatrix4(M.clone().invert()).toArray() : l.p3; }
+  }
+  drawPins() {                                   // letters that sit on the parts themselves, pushed apart where they would overlap
+    const P = this.labels.filter(l => l.pin && l.p3); if (!P.length) return; for (const l of P) { const M = l.on != null && this.pose.get(l.on); if (l.on != null) l.p3 = M ? new THREE.Vector3(...l.r3).applyMatrix4(M).toArray() : l.r3; const p = this.project(l.p3);      // a letter rides along when its part moves
+      l.sx = l.px = p[0]; l.sy = l.py = p[1]; }
+    for (let k = 0; k < 6; k++) for (let a = 0; a < P.length; a++) for (let b = a + 1; b < P.length; b++) { const p = P[a], q = P[b]; let dx = q.px - p.px, dy = q.py - p.py; const d = Math.hypot(dx, dy); if (d >= 36) continue; if (d < .5) { dx = 1; dy = .3; } const m = (36 - d) / 2 / Math.max(1, Math.hypot(dx, dy)); p.px -= dx * m; p.py -= dy * m; q.px += dx * m; q.py += dy * m; }
+    const I = this.inset; for (const l of P) { const x = Math.max(I.l + 20, Math.min(this.w - I.r - 20, l.px)), y = Math.max(I.t + 20, Math.min(this.h - I.b - 20, l.py)), far = Math.hypot(x - l.sx, y - l.sy) > 9; l.el.style.transform = `translate(${(x - 15).toFixed(1)}px,${(y - 15).toFixed(1)}px)`; l.el.style.opacity = l.seen ? 1 : .6; l.ln.setAttribute('points', `${x.toFixed(1)},${y.toFixed(1)} ${l.sx.toFixed(1)},${l.sy.toFixed(1)}`); l.ln.style.opacity = far ? 1 : 0; l.dot.setAttribute('cx', l.sx); l.dot.setAttribute('cy', l.sy); l.dot.style.opacity = far ? 1 : 0; }
   }
   drawLabels() {
+    this.drawPins();
     const I = this.inset, L = I.l + 8, R = this.w - I.r - 8, T = I.t + 6, B = this.h - I.b - 8, cx = (L + R) / 2, side = { l: [], r: [] };
-    for (const l of this.labels) { if (!l.p3) continue; const p = this.project(l.p3); l.sx = p[0]; l.sy = p[1]; l.w ||= l.el.offsetWidth; l.hh ||= l.el.offsetHeight || 22; if (l.lock === undefined || this.relaid) l.lock = p[0] < cx ? 'l' : 'r'; side[l.lock].push(l); }
+    for (const l of this.labels) { if (!l.p3 || l.pin) continue; const p = this.project(l.p3); l.sx = p[0]; l.sy = p[1]; if (l.near) { const out = p[0] < I.l || p[0] > this.w - I.r || p[1] < I.t || p[1] > this.h - I.b; l.el.style.visibility = l.ln.style.visibility = l.dot.style.visibility = out ? 'hidden' : ''; if (out) { l.lock = undefined; continue; } } l.w ||= l.el.offsetWidth; l.hh ||= l.el.offsetHeight || 22; if (l.lock === undefined || this.relaid) l.lock = p[0] < cx ? 'l' : 'r'; side[l.lock].push(l); }
     if (this.relaid) { const d = side.l.length - side.r.length; if (Math.abs(d) > 1) { const [a, b, s] = d > 0 ? [side.l, side.r, 'r'] : [side.r, side.l, 'l']; a.sort((p, q) => Math.abs(p.sx - cx) - Math.abs(q.sx - cx)); for (let k = 0; k < Math.floor(Math.abs(d) / 2); k++) { const m = a.shift(); m.lock = s; b.push(m); } } }
     for (const s of ['l', 'r']) {
       const A = side[s].sort((a, b) => a.sy - b.sy); let y = T; for (const l of A) { l.y = Math.max(y, l.sy - l.hh / 2); y = l.y + l.hh + 5; } const over = y - 5 - B; if (over > 0) { let lim = B; for (let k = A.length - 1; k >= 0; k--) { A[k].y = Math.min(A[k].y, lim - A[k].hh); lim = A[k].y - 5; } }

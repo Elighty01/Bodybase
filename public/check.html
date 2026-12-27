@@ -31,7 +31,7 @@ small{color:#a9c6be;font-size:15px;overflow-wrap:anywhere}
 <body>
 <main>
   <h1>Check this phone</h1>
-  <p id="lead">Four quick tests of what Bodybase needs. If something is red, send a screenshot of this page to your tutor.</p>
+  <p id="lead">Five quick tests of what Bodybase needs. If something is red, send a screenshot of this page to your tutor.</p>
   <ol id="list" aria-live="polite"></ol>
   <a class="btn" href="./">Open Bodybase</a>
   <small id="ua"></small>
@@ -39,12 +39,12 @@ small{color:#a9c6be;font-size:15px;overflow-wrap:anywhere}
 <script>globalThis.BODYBASE_HOSTED = true;</script>
 <script type="module">
 // Runs the app's own code for each part, so a green line here means that part works in the app as well.
-const list = document.getElementById('list'), sec = ms => ms < 950 ? `${Math.max(1, Math.round(ms / 10)) / 100} seconds` : `${(ms / 1000).toFixed(1)} seconds`, pause = ms => new Promise(f => setTimeout(f, ms)); let bad = 0, left = 4;
+const list = document.getElementById('list'), sec = ms => ms < 950 ? `${Math.max(1, Math.round(ms / 10)) / 100} seconds` : `${(ms / 1000).toFixed(1)} seconds`, pause = ms => new Promise(f => setTimeout(f, ms)); let bad = 0, left = 5;
 document.getElementById('ua').textContent = navigator.userAgent;
 function row(title, first, test) {
   const li = document.createElement('li'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = first; li.append(b, p); list.append(li); const say = t => { p.textContent = t; };
   const end = (ok, t) => { li.className = ok ? 'good' : 'bad'; say(t); if (!ok) bad++; if (!--left) document.getElementById('lead').textContent = bad ? 'Something needs attention. Send a screenshot of this page to your tutor.' : 'Everything Bodybase needs works on this phone.'; };
-  test(say).then(t => end(true, t), e => end(false, e?.told || `Something went wrong: ${e?.message || e}`));
+  return test(say).then(t => { end(true, t.soft || t); if (t.soft) li.className = ''; }, e => end(false, e?.told || `Something went wrong: ${e?.message || e}`));
 }
 const no = told => Object.assign(new Error(told), { told });
 
@@ -64,12 +64,18 @@ row('Use without a connection', 'Looking', async say => {
   const c = await caches.open('bodybase ' + new URL('./', location).pathname); return `Works. ${(await c.keys()).length} files are kept on this phone.`;
 });
 
-row('Live classes', 'Calling the class server', async say => {
+const live = row('Live classes', 'Calling the class server', async say => {
   const A = await import('./js/net.js'), B = await import('./js/net.js?second'); await Promise.all([A.ready, B.ready]); if (A.server.none) throw no('Live classes are not switched on in this copy of the app.');
   const name = 'chk' + Math.random().toString(36).slice(2, 9), t = performance.now(); let slept = false, r1, r2; try { r1 = await A.openRoom(name, () => { slept = true; say('Waking the class server. It sleeps when nobody is in class, so this can take a minute.'); }); r2 = await B.openRoom(name); } catch (e) { r1?.leave(); throw no(e.message === 'timeout' || e.message === 'socket' ? 'The class server did not answer. Check the connection, then reload this page.' : `The class server did not let us in (${e.message}).`); }
   const up = performance.now() - t, there = [], see = (r, k) => r.peers().find(p => !p.me)?.s?.[k]; let a = 0; r2.on(() => { const q = see(r2, 'q'); if (q && q !== a) { a = q; r2.set({ a }); } });
   for (let n = 1; n <= 5; n++) { const t0 = performance.now(); r1.set({ q: n }); while (see(r1, 'a') !== n) { if (performance.now() - t0 > 8000) { r1.leave(); r2.leave(); throw no('The class server answered, but messages are not getting through.'); } await pause(5); } there.push((performance.now() - t0) / 2); }
   r1.leave(); r2.leave(); there.sort((a, b) => a - b); return `Work. The class server ${slept ? 'woke up and ' : ''}let us in after ${sec(up)}. What the tutor does reaches a student about ${sec(there[2])} later.`;
+});
+
+row('Leaderboard', 'Waiting for the class server', async () => {
+  await live; const { ready, server } = await import('./js/net.js'); await ready; if (server.none) return { soft: 'There is no shared table in this copy of the app. Your own points are still counted.' };
+  const at = (server.web || location.origin) + '/', t = await fetch(at + 'board', { cache: 'no-store' }).then(r => r.json()).catch(() => null); if (t?.v === 1) return `Works. ${t.n === 1 ? '1 player is' : `${t.n} players are`} on the table now.`;
+  if (!await fetch(at + 'healthz', { cache: 'no-store' }).then(r => r.ok, () => false)) throw no('The class server did not answer. Check the connection, then reload this page.'); return { soft: 'The class server has an older version without the full table. Until it is updated, phones that are open at the same time share their points. For the person who runs it: open bodybase-rooms on render.com, tap Manual Deploy, then Deploy latest commit.' };
 });
 </script>
 </body>

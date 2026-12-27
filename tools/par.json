@@ -1,0 +1,154 @@
+{
+"brain1": {
+"n": 3,
+"by": [
+"Epicranial aponeurosis",
+"Occipitofrontalis",
+"Frontal bone"
+],
+"az": 30,
+"el": 18
+},
+"appendix1": {
+"n": 5,
+"by": [
+"External oblique",
+"Internal oblique",
+"Transversus abdominis",
+"Rectus abdominis",
+"Ileum"
+],
+"az": 51,
+"el": 6
+},
+"kidney1": {
+"n": 6,
+"by": [
+"External oblique",
+"Internal oblique",
+"Rectus abdominis",
+"Transversus abdominis",
+"Descending colon",
+"Stomach"
+],
+"az": 8,
+"el": 6
+},
+"heart1": {
+"n": 6,
+"by": [
+"Pectoralis major",
+"Internal intercostals",
+"Body of sternum",
+"Upper lobe of lung",
+"Transversus thoracis",
+"Costal cartilages"
+],
+"az": 6,
+"el": 4
+},
+"airway1": {
+"n": 6,
+"by": [
+"Platysma",
+"Sternohyoid",
+"Platysma",
+"Sternocleidomastoid",
+"Sternothyroid",
+"Thyroid gland"
+],
+"az": 10,
+"el": 6
+},
+"sciatic1": {
+"n": 2,
+"by": [
+"Gluteus maximus",
+"Biceps femoris"
+],
+"az": 168,
+"el": 4
+},
+"cuff1": {
+"n": 1,
+"by": [
+"Trapezius"
+],
+"az": 223,
+"el": 26
+},
+"plexus1": {
+"n": 2,
+"by": [
+"Deltoid",
+"Platysma"
+],
+"az": 50,
+"el": 8
+},
+"knee1": {
+"n": 4,
+"by": [
+"Gastrocnemius",
+"Semimembranosus",
+"Plantaris",
+"Popliteus"
+],
+"az": 237,
+"el": 2
+},
+"bladder1": {
+"n": 4,
+"by": [
+"External oblique",
+"Internal oblique",
+"Transversus abdominis",
+"Ileum"
+],
+"az": -57,
+"el": 24
+},
+"spleen1": {
+"n": 7,
+"by": [
+"External oblique",
+"External intercostals",
+"Internal intercostals",
+"Innermost intercostals",
+"Transversus abdominis",
+"Diaphragm",
+"Rib 9"
+],
+"az": 62,
+"el": 6
+},
+"pancreas1": {
+"n": 6,
+"by": [
+"External oblique",
+"Internal oblique",
+"Rectus abdominis",
+"Transversus abdominis",
+"Transverse colon",
+"Stomach"
+],
+"az": -26,
+"el": 4
+},
+"aorta1": {
+"n": 9,
+"by": [
+"External oblique",
+"Internal oblique",
+"Rectus abdominis",
+"Transversus abdominis",
+"Liver",
+"Stomach",
+"Diaphragm",
+"Transverse colon",
+"Duodenum"
+],
+"az": 4,
+"el": 6
+}
+}

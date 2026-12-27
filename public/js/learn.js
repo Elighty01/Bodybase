@@ -1,7 +1,7 @@
 // Courses, and the player that walks a learner through one lesson.
 import { h, ib, icon, clear, sfx, rich, toast, plural } from './ui.js';
 import { D, course, loadWords } from './data.js';
-import { S, addXp, meet, mark, save, streak } from './store.js';
+import { S, addXp, meet, mark, save, streak, learned } from './store.js';
 import { askPick, askTap, askOrder, askMatch, verdict } from './quiz.js';
 import { figure } from './draw.js';
 
@@ -57,7 +57,7 @@ export async function lesson(A, root, cid, n, live) {
     const paint = first => { clear(seg, names.map((t, k) => h('button', { role: 'tab', 'aria-selected': String(k === mode), onclick: () => { if (k !== mode) { mode = k; sfx('peel'); paint(); } } }, t))); const v = mode ? s.v : s.w; applyView(A, v, {}); clear(rows, s.p.map(([a, b, sel]) => h('button', { onclick: () => { const ids = A.stage.find(mode ? sel.split('+') : s.m + '|' + a); A.stage.highlight(ids, 1); A.stage.setLabels([{ ids, text: mode ? b : a.replace(/ \(.*\)$/, ''), cls: 'on' }]); sfx('tap'); } }, h('span', a.replace(/ \(.*\)$/, '')), icon('swap'), h('span', b)))); }; paint(true); return [h('h2', s.t), rich(s.x, go), seg, rows, h('p.sub', 'Tap a pair to see both sides of it.')];
   }
   function finish() {
-    q?.end?.(); const key = cid + '/' + n, stars = asked ? (good / asked >= .9 ? 3 : good / asked >= .6 ? 2 : 1) : 3, first = !S.done[key], xp = (first ? 20 : 8) + good * 5; S.done[key] = Math.max(S.done[key] || 0, stars); const fresh = meet(L.k); addXp(xp); A.resume = null; sfx('win'); A.motion.stop(); if (live) return live.lessonDone(good, asked); bar.remove(); const nx = nextLesson({ c: meta, i: n - 1 });
+    q?.end?.(); const key = cid + '/' + n, stars = asked ? (good / asked >= .9 ? 3 : good / asked >= .6 ? 2 : 1) : 3, first = !S.done[key], xp = (first ? 20 : 8) + good * 5; S.done[key] = Math.max(S.done[key] || 0, stars); learned(key); const fresh = meet(L.k); addXp(xp); A.resume = null; sfx('win'); A.motion.stop(); if (live) return live.lessonDone(good, asked); bar.remove(); const nx = nextLesson({ c: meta, i: n - 1 });
     const ids = A.stage.find(L.k).filter(i => A.stage.parts[i].space === 'body'); if (ids.length) { A.stage.view({ show: ids, ghost: ['sys:skeletal'], hi: [], dim: 0 }); A.stage.setLabels([]); A.stage.frame('sys:skeletal', { az: 12, el: 4, pad: 1.05 }); A.stage.spin = 14; }
     clear(box, h('div.body.fin', h('div.stars.big', { 'aria-label': stars + ' of 3 stars' }, [1, 2, 3].map(k => icon('star', k <= stars ? 'full' : ''))), h('h2', L.t), h('div.row.stat', h('div', h('b', '+' + xp), h('span', 'points')), h('div', h('b', `${good}/${asked}`), h('span', 'right')), h('div', h('b', String(streak())), h('span', 'day streak'))), ids.length ? h('p.txt', fresh ? `${plural(fresh, 'new structure')} added to your body map. They will come back for review tomorrow.` : 'These structures are on your body map.') : null), h('div.col', nx && h('button.btn.red.wide', { onclick: () => A.go(`lesson-${nx.c.id}-${nx.i + 1}`) }, 'Next: ' + nx.l.t), h('div.row', h('button.btn.line.grow', { onclick: () => A.play({ mode: 'find', custom: L.k.filter(k => A.stage.find(k).length), title: L.t }) }, icon('game'), 'Play it'), h('button.btn.line.grow', { onclick: () => A.go('learn') }, 'All courses')))); A.layout();
   }

@@ -4,9 +4,25 @@
 
 **Open it: https://elighty01.github.io/Bodybase/**
 
-A 3D anatomy app: peel and slice a real-time body, take 69 lessons, play eight games, and teach a live class where everyone's phone shows the same body.
+A 3D anatomy app: peel and slice a real-time body, take 69 lessons, play seven games with 146 levels, climb a leaderboard, and teach a live class where everyone's phone shows the same body.
 
 Every lesson explains one idea per card, next to the 3D body. It has everyday examples or something to try on yourself, drawings, a real or typical patient with the injury shown on the model, a few questions and a short summary. The 60 real cases come from medical history, and each one links to its source.
+
+The games:
+
+![Four phone screens: coloured and named arm muscles in Body hunt, a glass skull waiting for loose bones in Put it back, an invented patient with a hurt leg in On call, and the leaderboard with a podium. The names are made up](docs/games.jpg)
+
+| Game | What you do |
+| --- | --- |
+| Body hunt | See a few parts with their names, then find them again |
+| Move it | The skeleton moves. Pick the muscle that does it, and the body shows what your choice really does |
+| Put it back | Drag loose bones or organs to their gaps in the body |
+| On call | Meet an invented patient, check two signs, and tap the part that is in trouble |
+| The journey | Be a drop of blood, a bite of food or a nerve signal, and choose where to go next |
+| Sort it | Swipe parts or sentences into one of two baskets |
+| Surgeon | Reach an organ by moving as few other parts aside as you can |
+
+There is also Today's ten, the same ten questions for everybody on the same day, and Face-off for two people with one phone. Every level gives up to 1,000 points and three stars. All seven games also work live in a room.
 
 This is the whole app. It needs no database and no build step.
 
@@ -32,9 +48,9 @@ GitHub can host the app itself, free for a public repository. Switch it on once,
 
 The app is then at https://elighty01.github.io/Bodybase/. Every change on `main` reaches it by itself: `.github/workflows/site.yml` compiles the lessons, stops if one of them names a structure that is not in the 3D model, and updates the site.
 
-### Live classes, on a small room server
+### Live classes and the leaderboard, on a small room server
 
-GitHub Pages hands out files and runs no programs. Live classes and room games need a program that passes messages between phones, and `server.js` is that program. This copy uses the one at `bodybase-rooms.onrender.com`, named in `public/config.json`. With no address there, the Class screen says that live classes are not switched on, and everything else works.
+GitHub Pages hands out files and runs no programs. Live classes, room games and the leaderboard need a program that passes messages between phones, and `server.js` is that program. This copy uses the one at `bodybase-rooms.onrender.com`, named in `public/config.json`. With no address there, the Class screen says that live classes are not switched on, and everything else works.
 
 To set up another one:
 
@@ -42,7 +58,9 @@ To set up another one:
 2. Copy the address Render gives it. It ends in `.onrender.com`.
 3. Put that address between the quotes in `public/config.json` and commit the change.
 
-Render does not follow this repository. After a change to `server.js` or `public/js/patch.js`, open the service there and choose **Manual Deploy**. Lessons and everything else need nothing from it.
+After a change to `server.js`, `board.js` or `public/js/patch.js`, open the service on Render and choose **Manual Deploy > Deploy latest commit**, unless Render has already done it by itself. Lessons, games and everything else need nothing from it.
+
+**The leaderboard** has three tables: today's ten, this week and all time. People join with a nickname. Those who type the same class name also get a table of their own. A free server forgets everything when it sleeps, so every phone keeps a copy of the table and hands it back when the server wakes. The server signs each row, and refuses a copy that somebody has changed. It cannot tell whether a phone reports honest points, so use the table for fun and not for marks. If the server is too old to have a table, phones that are open at the same time tell each other their points.
 
 Render's free servers sleep after 15 quiet minutes and take about a minute to wake. The app wakes the server as soon as somebody opens the app, and tells anyone who still has to wait.
 
@@ -53,9 +71,18 @@ Any host that runs Node and allows WebSockets can serve the app and the rooms to
 - **Render, Railway, Fly.io and similar:** build command `npm install`, start command `npm start`. The server listens on `PORT`.
 - **Your own server:** `docker build -t bodybase . && docker run -p 8080:8080 bodybase`, then put HTTPS in front of it. Browsers only allow offline use and installing to the home screen over HTTPS.
 
-Settings, all optional: `PORT` (default 8080), `MAX_PEOPLE` in one room (default 80), and `APP_URL`, the app's address when this server only carries rooms.
+Settings, all optional:
 
-If something does not work for somebody, ask them to open [check.html](https://elighty01.github.io/Bodybase/check.html) on their phone and send you a screenshot. It tests 3D drawing, downloads, offline use and the class server.
+| Name | What it does |
+| --- | --- |
+| `PORT` | The port to listen on, 8080 if you leave it out |
+| `MAX_PEOPLE` | How many people fit in one room, 80 if you leave it out |
+| `APP_URL` | The app's address, when this server only carries rooms |
+| `BOARD_KEY` | The secret that signs the leaderboard. Any long text, always the same one. On Render it is made for you |
+| `BOARD_HIDE` | Nicknames that must not be shown on the leaderboard, separated by commas |
+| `DATA_DIR` | A folder that survives a restart, if your server has one. The leaderboard is then kept there too |
+
+If something does not work for somebody, ask them to open [check.html](https://elighty01.github.io/Bodybase/check.html) on their phone and send you a screenshot. It tests 3D drawing, downloads, offline use, the class server and the leaderboard.
 
 However it is hosted, people can add the app to their home screen. Lessons they have opened keep working without a connection. Live rooms always need one.
 
@@ -65,14 +92,15 @@ However it is hosted, people can add the app to their home screen. Lessons they 
 | --- | --- |
 | `public/` | The app itself: plain JavaScript modules, styles, 3D models, course data |
 | `server.js` | Serves `public/` and passes messages between people in a room |
-| `content/` | Every lesson, quiz, clinical case and structure note, as text you can edit |
+| `board.js` | The leaderboard, used by `server.js` |
+| `content/` | Every lesson, quiz, case, game level and structure note, as text you can edit |
 | `tools/content.py` | Turns `content/` into the app's data and checks every structure name |
 | `tools/site.py` | Makes the copy for GitHub Pages, in `_site/` |
 | `public/config.json` | The address of the room server, when it is not the server that serves the app |
 | `render.yaml` | Settings for the free room server |
 | `blender/` | The Python and Blender scripts that made the 3D models and course covers |
 
-## Change or add lessons
+## Change or add lessons and game levels
 
 Edit the files in `content/`. `content/README.md` explains the format. If the site is on GitHub Pages, commit the change to `main` and the site updates itself.
 
@@ -81,7 +109,8 @@ To see it on your own computer first, run `python3 tools/content.py`. It rebuild
 ## Good to know
 
 - **Tutor button:** it answers from the app's own notes. The full AI tutor works only in the version of Bodybase that runs inside Claude.
-- **Progress:** kept in each person's browser. There are no accounts and no weekly board.
+- **Progress:** kept in each person's browser. There are no accounts.
+- **Leaderboard:** nobody is on it without joining. It shows a nickname, a class name and points, to everybody who opens the app. Anyone can leave it again, in Me or on the leaderboard page.
 - **Live rooms:** a room code is four characters, and rooms are not password-protected, so anyone with the address and the code can join. Do not share anything private in one. The server keeps nothing that is said or done in a room. The tutor can hide a person's messages from the people list.
 
 ## Licences

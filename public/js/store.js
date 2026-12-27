@@ -1,15 +1,15 @@
 // Progress for one learner. Kept on the device, and in the app's database when the viewer has one.
 const KEY = 'bodybase.v1', DAY = 864e5;
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-const fresh = () => ({ v: 1, name: '', xp: 0, days: {}, done: {}, box: {}, wins: 0, games: 0, best: {}, sets: [], set: { sound: true, narrate: false, rate: 1, still: false }, at: 0 });
+const fresh = () => ({ v: 1, name: '', xp: 0, days: {}, done: {}, box: {}, wins: 0, games: 0, best: {}, lv: {}, ld: {}, ten: ['', 0], cls: '', key: '', seen: {}, sets: [], set: { sound: true, narrate: false, rate: 1, still: false }, at: 0 });
 export const S = Object.assign(fresh(), read()); const subs = new Set();
 function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
 export const onStore = f => { subs.add(f); return () => subs.delete(f); };
 let t1 = 0, remote = null, busy = false, again = false;
 export function save() { S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } subs.forEach(f => f(S)); clearTimeout(t1); t1 = setTimeout(push, 2500); }
-async function push() { if (!remote) return; if (busy) { again = true; return; } busy = true; try { await remote.mine.set(JSON.parse(JSON.stringify(S))); if (S.xp && S.set.board) await remote.board.set({ xp: S.xp, week: weekKey(), wxp: weekXp(), n: (S.name || '').slice(0, 24), at: Date.now() }); } catch { remote = null; } busy = false; if (again) { again = false; push(); } }
+async function push() { if (!remote) return; if (busy) { again = true; return; } busy = true; try { await remote.mine.set(JSON.parse(JSON.stringify(S))); } catch { remote = null; } busy = false; if (again) { again = false; push(); } }
 // Two devices, one learner: keep the furthest progress from each.
-function merge(o) { if (!o || typeof o !== 'object') return; S.xp = Math.max(S.xp, +o.xp || 0); S.wins = Math.max(S.wins, +o.wins || 0); S.games = Math.max(S.games, +o.games || 0); if (!S.name && typeof o.name === 'string') S.name = o.name; for (const k in o.days || {}) S.days[k] = Math.max(S.days[k] || 0, +o.days[k] || 0); for (const k in o.done || {}) S.done[k] = Math.max(S.done[k] || 0, +o.done[k] || 0); for (const k in o.best || {}) S.best[k] = Math.max(S.best[k] || 0, +o.best[k] || 0); for (const k in o.box || {}) if (!S.box[k] || (o.box[k]?.[1] || 0) > S.box[k][1]) S.box[k] = o.box[k]; for (const s of o.sets || []) if (!S.sets.some(x => x.id === s.id)) S.sets.push(s); if ((o.at || 0) > S.at && o.set) Object.assign(S.set, o.set); }
+function merge(o) { if (!o || typeof o !== 'object') return; S.xp = Math.max(S.xp, +o.xp || 0); S.wins = Math.max(S.wins, +o.wins || 0); S.games = Math.max(S.games, +o.games || 0); if (!S.name && typeof o.name === 'string') S.name = o.name; for (const k in o.days || {}) S.days[k] = Math.max(S.days[k] || 0, +o.days[k] || 0); for (const k in o.done || {}) S.done[k] = Math.max(S.done[k] || 0, +o.done[k] || 0); for (const k in o.best || {}) S.best[k] = Math.max(S.best[k] || 0, +o.best[k] || 0); for (const k in o.lv || {}) { const a = S.lv[k] || [0, 0, '', 0], b = o.lv[k]; if (Array.isArray(b)) S.lv[k] = [Math.max(a[0], +b[0] || 0), Math.max(a[1], +b[1] || 0), a[2] > b[2] ? a[2] : b[2], a[2] === b[2] ? Math.max(a[3], +b[3] || 0) : a[2] > b[2] ? a[3] : +b[3] || 0]; } for (const k in o.ld || {}) S.ld[k] ||= o.ld[k]; if (Array.isArray(o.ten) && o.ten[0] > S.ten[0]) S.ten = o.ten; if (!S.cls && typeof o.cls === 'string') S.cls = o.cls; if (!S.key && typeof o.key === 'string') S.key = o.key; Object.assign(S.seen, o.seen || {}); for (const k in o.box || {}) if (!S.box[k] || (o.box[k]?.[1] || 0) > S.box[k][1]) S.box[k] = o.box[k]; for (const s of o.sets || []) if (!S.sets.some(x => x.id === s.id)) S.sets.push(s); if ((o.at || 0) > S.at && o.set) Object.assign(S.set, o.set); }
 export async function connect() {
   const use = globalThis.claude?.use; if (!use) return null; const [db, user] = await Promise.all([use('db').catch(() => null), use('user').catch(() => null)]); const id = await user?.id?.(); if (!S.name) { const me = await user?.me?.(); if (me?.name) S.name = me.name.split(' ')[0]; } if (!db || !id) { subs.forEach(f => f(S)); return null; }
   try {
@@ -27,6 +27,13 @@ const monday = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay()
 export const weekXp = () => { let n = 0; const d = monday(); for (let i = 0; i < 7; i++) { n += S.days[today(d)] || 0; d.setDate(d.getDate() + 1); } return n; };
 const LV = ['Bystander', 'First-aider', 'Fresher', 'Dissector', 'Clerk', 'House officer', 'Registrar', 'Consultant', 'Professor', 'Vesalius'], AT = [0, 120, 350, 750, 1400, 2400, 3800, 5800, 8500, 12000];
 export function level() { let i = 0; while (i < AT.length - 1 && S.xp >= AT[i + 1]) i++; return { i, name: LV[i], from: AT[i], to: AT[i + 1] ?? null }; }
+
+// ---------- points for the leaderboard: a level gives up to 1,000 and only the best try counts, so nobody gets ahead by repeating an easy one ----------
+export const LESSON = 200, stars = p => p >= 850 ? 3 : p >= 600 ? 2 : p >= 300 ? 1 : 0;
+export function record(id, p) { const w = weekKey(), o = S.lv[id] || [0, 0, '', 0]; p = Math.min(1000, Math.max(0, Math.round(p))); S.lv[id] = [Math.max(o[0], p), Math.max(o[1], stars(p)), w, o[2] === w ? Math.max(o[3], p) : p]; S.games++; save(); return { p, was: o[0], best: p > o[0], stars: stars(p) }; }
+export const learned = k => { S.ld[k] ||= weekKey(); };                      // the week a lesson was first finished
+export function points() { const w = weekKey(); let all = Object.keys(S.done).length * LESSON, week = 0, st = 0; for (const k in S.ld) if (S.ld[k] === w) week += LESSON; for (const k in S.lv) { const v = S.lv[k]; all += v[0]; st += v[1]; if (v[2] === w) week += v[3]; } return { all, week, stars: st, ten: S.ten[0] === today() ? S.ten[1] : 0 }; }
+export const secret = () => { if (!S.key) { S.key = [...crypto.getRandomValues(new Uint8Array(18))].map(b => (b % 36).toString(36)).join('') + Date.now().toString(36); save(); } return S.key; };       // proves to the leaderboard that this is the same player
 
 // ---------- spaced repetition: six boxes, longer gaps each time you get it right ----------
 const GAP = [0, 1, 3, 7, 16, 35];

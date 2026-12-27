@@ -23,6 +23,9 @@ vec3 place(out vec3 n){
   P0=uLo+aPos.xyz*uScale; N0=octDec(aNor);
   vec4 p=vec4(P0+N0*st.w,1.); n=normalize(vec3(dot(a.xyz,N0),dot(c.xyz,N0),dot(d.xyz,N0)));
   vec3 w=vec3(dot(a,p),dot(c,p),dot(d,p)); brk=0.;
+#ifdef GHOST
+  if(gs.w>.5){ w=p.xyz; n=N0; }                     // the glass copy stays where the part belongs while the part itself is somewhere else
+#endif
   if(gs.z>.5){ int bits=int(gs.z+.5); for(int i=0;i<4;i++) if(((bits>>i)&1)==1&&uWk[i].z!=0.){ vec3 e=P0-uW[i].xyz; float r=uW[i].w,q=1.-dot(e,e)/(r*r); if(q>0.){ float h=uWk[i].z*uWs; w+=n*h*q*q; vec3 g=e*(-4.*h*q/(r*r)); n=normalize(n-(g-n*dot(g,n))); } } }
   if(gs.y>.5&&dot(uBr.xyz,P0)>uBr.w){ brk=1.; w=(uBm*vec4(w,1.)).xyz; n=mat3(uBm)*n; }
   return w;
