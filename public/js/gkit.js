@@ -61,7 +61,7 @@ export class Frame {
 
 // ---------- up to four coloured choices: the same colour and letter on the body and on the button ----------
 export function choices(G, list, onPick, { tint = true } = {}) {
-  const st = G.st, btns = []; let live = true; if (tint) list.forEach((o, k) => st.tint(o.ids, rgb(PAL[k]))); st.setLabels(list.map((o, k) => ({ ids: o.ids, text: 'ABCD'[k], pin: PAL[k], tap: () => pick(k) })));
+  const st = G.st, btns = []; let live = true; if (tint) list.forEach((o, k) => st.tint(o.ids, rgb(PAL[k]))); st.setLabels(list.map((o, k) => ({ ids: o.at || o.ids, text: 'ABCD'[k], pin: PAL[k], tap: () => pick(k) })));
   const pick = k => { if (live && !btns[k].disabled) onPick(k); }, el = h('div.opts', { class: cols(list.map(o => o.n), true) }, list.map((o, k) => btns[k] = h('button.opt', { onclick: () => pick(k) }, h('span.key', { style: { background: PAL[k] } }, 'ABCD'[k]), h('span', o.n))));
   const off = st.on('tap', e => { if (e.part == null) return; const k = list.findIndex(o => o.ids.includes(e.part)); if (k >= 0) pick(k); });
   return { el, btns, key: k => btns[k] && pick(k), mark(k, cls) { btns[k].classList.add(cls); btns[k].disabled = true; }, lock() { live = false; btns.forEach(b => { b.disabled = true; }); }, end() { live = false; off(); if (tint) list.forEach(o => st.tint(o.ids, null)); st.setLabels([]); } };

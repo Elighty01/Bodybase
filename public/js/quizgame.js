@@ -28,7 +28,7 @@ const speak = (G, t) => G.A.sayBtn(t);
 
 // ---------- one kind of question each: draws the sheet, calls done once, says afterwards what there is to know ----------
 function find(G, q, done) {
-  const { st, A } = G, T = targetsOf(st, q.t), nm = bare(q.t), msg = h('p.sub', 'Turn the body with one finger. Pinch to come closer.'); let n = 0; applyView(A, viewFor(A, q), { quiet: true });
+  const { st, A } = G, T = targetsOf(st, q.t), nm = bare(q.t), msg = h('p.sub', matchMedia('(hover:hover) and (pointer:fine)').matches ? 'Drag to turn the body. Scroll to come closer.' : 'Turn the body with one finger. Pinch to come closer.'); let n = 0; applyView(A, viewFor(A, q), { quiet: true });
   G.say(G.head('Tap', h('span.withsay', nm, speak(G, nm)), 'target'), msg);
   const off = st.on('tap', e => { if (e.part == null) return; if (T.includes(e.part)) { off(); return done({ ok: true, part: e.part, x: e.x, y: e.y }); } n++; G.cost(.25); sfx('bad'); buzz(30); if (n >= 3) { off(); return done({ ok: false }); } msg.className = 'sub miss'; msg.textContent = `That is ${the(nameOf(st, e.part))}. ${n > 1 ? first(about(st, q.t)) + ' ' : ''}${toward(st, e.point || st.parts[e.part].c, T)}`; A.layout(); });
   return { end: off, late: () => { off(); done({ ok: false, late: 1 }); }, after(r) { const one = T.filter(i => st.parts[i].side !== 'R'); st.show(T); st.highlight(T, true); if (!r.ok) aim(A, T, { az: st.goal.az, el: st.goal.el }, st.room(one.length ? one : T)); st.setLabels([{ ids: r.part != null ? [r.part] : T, text: nm, cls: 'on' }]); return { t: nm, x: about(st, q.t) }; } };
