@@ -1,7 +1,12 @@
 // Everything that is words: the model index, structure notes, topic sets and courses.
 import { rng } from './ui.js';
 export const D = { atlas: null, info: {}, sets: {}, courses: [], paths: {}, hide: {}, peel: [], games: null };
-const V = 'data/'; const get = async f => { const r = await fetch(f); if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); };
+const V = 'data/';
+async function get(f, n = 0) {                   // a weak line gets a second try, and a dead one is given up after a while
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 45000); let no = false;
+  try { const r = await fetch(f, { signal: c.signal }); if (!r.ok) { no = true; throw new Error(f + ' ' + r.status); } return await r.json(); } catch (e) { if (n || no) throw e; } finally { clearTimeout(t); }
+  await new Promise(s => setTimeout(s, 1200)); return get(f, n + 1);
+}
 export async function boot() { const [atlas, core] = await Promise.all([get('models/atlas.json'), get(V + 'core.json')]); D.atlas = atlas; Object.assign(D, core); return D; }
 const C = new Map(); export function course(id) { if (!C.has(id)) C.set(id, get(`${V}course-${id}.json`).catch(e => { C.delete(id); throw e; })); return C.get(id); }
 let games; export const loadGames = () => games ||= get(V + 'games.json').then(x => { D.games = x; return x; }).catch(e => { games = null; throw e; });       // the levels of every game
@@ -23,6 +28,6 @@ export function makeQuestions({ seed, topic, kinds = ['find', 'name'], n = 10, c
   let deal = [], last; const kind = () => { if (!deal.length) { deal = r.shuffle(kinds); if (deal[deal.length - 1] === last) deal.reverse(); } return last = deal.pop(); };   // every kind of question comes round before one repeats
   for (let i = 0; i < Math.min(n, pool.length * kinds.length); i++) {
     const k = kind(), t = next(); if (k === 'find' && !buried.has(t)) { out.push({ k, t, view }); continue; }
-    const sy = sysOf(t), kin = r.shuffle(pool.filter(x => x !== t)), near = [...kin.filter(x => sysOf(x) === sy), ...kin.filter(x => sysOf(x) !== sy)].slice(0, 3); while (near.length < 3) { const x = r.pick(Object.keys(D.info)); if (x !== t && !near.includes(x)) near.push(x); } const o = r.shuffle([t, ...near]); out.push({ k: 'name', t, o, a: o.indexOf(t), view });
+    const sy = sysOf(t), kin = r.shuffle(pool.filter(x => x !== t)), near = [...kin.filter(x => sysOf(x) === sy), ...kin.filter(x => sysOf(x) !== sy)].slice(0, 3); if (near.length < 3) near.push(...r.shuffle([...new Set(D.atlas.structs.filter(s => s[1] === sy).map(s => s[0]))].filter(x => x !== t && !near.includes(x) && x !== t.replace(/^.*\|/, ''))).slice(0, 3 - near.length)); const o = r.shuffle([t, ...near]); out.push({ k: 'name', t, o, a: o.indexOf(t), view });
   } return out;
 }

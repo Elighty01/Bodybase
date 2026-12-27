@@ -3,7 +3,13 @@ const KEY = 'bodybase.v1', DAY = 864e5;
 export const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fresh = () => ({ v: 1, name: '', xp: 0, days: {}, done: {}, box: {}, wins: 0, games: 0, best: {}, lv: {}, ld: {}, ten: ['', 0], cls: '', key: '', seen: {}, sets: [], set: { sound: true, narrate: false, rate: 1, still: false }, at: 0 });
 export const S = Object.assign(fresh(), read()); const subs = new Set();
-function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
+function read() {                              // whatever is damaged starts afresh, so a bad save can never keep the app from opening
+  const kind = x => Array.isArray(x) ? 'list' : x === null ? 'none' : typeof x, tidy = (o, ok) => { for (const k in o) if (!ok(o[k])) delete o[k]; }, num = Number.isFinite;
+  try {
+    const o = JSON.parse(localStorage.getItem(KEY)), f = fresh(); if (kind(o) !== 'object') return {}; for (const k in f) if (k in o && kind(o[k]) !== kind(f[k])) delete o[k];
+    tidy(o.days, num); tidy(o.done, num); tidy(o.best, num); tidy(o.box, Array.isArray); tidy(o.lv, Array.isArray); for (const k of ['xp', 'wins', 'games', 'at']) if (k in o && !num(o[k])) delete o[k]; if (o.sets) o.sets = o.sets.filter(s => s && Array.isArray(s.m)); if (o.set) o.set = { ...f.set, ...o.set }; return o;
+  } catch { return {}; }
+}
 export const onStore = f => { subs.add(f); return () => subs.delete(f); };
 let t1 = 0, remote = null, busy = false, again = false;
 export function save() { S.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } subs.forEach(f => f(S)); clearTimeout(t1); t1 = setTimeout(push, 2500); }

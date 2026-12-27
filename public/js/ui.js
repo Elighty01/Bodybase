@@ -23,10 +23,18 @@ export function icon(n, cls = '') { const s = document.createElementNS('http://w
 export const ib = (n, label, fn, cls = '') => h('button.ic', { 'aria-label': label, title: label, onclick: fn, class: cls }, icon(n));
 
 export function toast(msg, kind = '', ms = 2600) { const t = h('div.toast', { class: kind, role: 'status' }, msg); document.getElementById('toasts').append(t); setTimeout(() => t.remove(), ms); }
+// The back button closes a dialog first. On the web an open dialog adds one step to the history, and going back takes both away.
+const dialogs = [], steps = !!globalThis.BODYBASE_HOSTED && !globalThis.claude?.use; let onStep = !!globalThis.history?.state?.dlg, page = location.hash, quiet = false;
+const step = () => { if (!steps || onStep) return; try { history.pushState({ dlg: 1 }, ''); onStep = true; } catch { /* too many in a short time */ } };
+addEventListener('popstate', e => {
+  const from = onStep, same = location.hash === page; onStep = !!e.state?.dlg; page = location.hash; if (quiet) { quiet = false; return; }
+  if (dialogs.length) { if (same) { dialogs.at(-1).close(); if (dialogs.length) step(); } } else if (onStep) { quiet = true; history.back(); } else if (from && same) history.back();      // steps whose dialog was closed with its own button are passed over
+});
+addEventListener('hashchange', () => { page = location.hash; for (const d of [...dialogs]) if (d.page !== page) d.close(); });       // a dialog does not stay behind on another page
 export function modal(build, { onclose } = {}) {
-  const back = h('div.modal'), box = h('div.sheet', { role: 'dialog', 'aria-modal': 'true' }), was = document.activeElement; let open = true;
-  const close = () => { if (!open) return; open = false; back.remove(); removeEventListener('keydown', key, true); was?.focus?.(); onclose?.(); }; const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
-  back.addEventListener('pointerdown', e => { if (e.target === back) close(); }); addEventListener('keydown', key, true); add(box, [build(close)]); back.append(box); document.getElementById('app').append(back); (box.querySelector('input,textarea,button.red,button') || box).focus?.({ preventScroll: true }); return close;
+  const back = h('div.modal'), box = h('div.sheet', { role: 'dialog', 'aria-modal': 'true' }), was = document.activeElement, me = { page: location.hash }; let open = true;
+  const close = me.close = () => { if (!open) return; open = false; const i = dialogs.indexOf(me); if (i >= 0) dialogs.splice(i, 1); back.remove(); removeEventListener('keydown', key, true); was?.focus?.(); onclose?.(); }; const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+  back.addEventListener('pointerdown', e => { if (e.target === back) close(); }); addEventListener('keydown', key, true); add(box, [build(close)]); back.append(box); if (!open) return close; dialogs.push(me); step(); document.getElementById('app').append(back); (box.querySelector('input,textarea,button.red,button') || box).focus?.({ preventScroll: true }); return close;
 }
 export const sheetHead = (title, close, sub) => h('div.row', h('div.grow', h('h2', title), sub && h('p.sub', sub)), ib('x', 'Close', close, 'flat'));
 
@@ -47,3 +55,5 @@ export function rich(s, onGo) {
 export const sideName = s => s === 'L' ? 'left' : s === 'R' ? 'right' : '';
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 export function rng(seed) { let s = typeof seed === 'string' ? [...seed].reduce((a, c) => Math.imul(a ^ c.charCodeAt(0), 16777619), 2166136261) : seed | 0; const f = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; f.int = n => Math.floor(f() * n); f.pick = a => a[f.int(a.length)]; f.shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = f.int(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; }; return f; }
+// computers, tablets and phones on their side: the body on the left, the words on the right. The same question as in app.css
+export const wide = () => matchMedia('(min-width:900px),(min-width:560px) and (max-height:500px)').matches, side = () => innerHeight > 500 ? 430 : Math.min(430, Math.max(270, innerWidth * .44));

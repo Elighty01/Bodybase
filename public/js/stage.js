@@ -27,6 +27,7 @@ function noiseTexture(n = 48) {                  // smooth tiling 3D noise, two 
   t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.unpackAlignment = 1; t.needsUpdate = true; return t;
 }
 
+const calm = ms => new Promise(f => { let t = 0; const end = () => { clearTimeout(t); removeEventListener('online', end); f(); }; t = setTimeout(end, navigator.onLine === false ? 6e4 : ms); addEventListener('online', end); });      // wait a moment, or until the phone is back on the network
 export class Stage {
   constructor({ canvas, overlay, manifest, base = 'models/', decoder }) {
     this.canvas = canvas; this.overlay = overlay; this.m = manifest; this.base = base; this.decoder = decoder; this.handlers = {};
@@ -91,7 +92,8 @@ export class Stage {
   load(name) {                                   // fetch and unpack one pack; repeat calls share the work
     const pk = this.packs[name]; if (!pk) return Promise.reject(new Error('no pack ' + name)); if (pk.promise) return pk.promise;
     pk.state = 'loading'; return pk.promise = (async () => {
-      const buf = await this.fetchPack(pk), m = pk.meta, L = m.len; if (buf.length !== m.bytes) throw new Error('version'); await this.decoder.ready; let o = 0; const cut = n => buf.subarray(o, o += n), D = this.decoder;
+      const m = pk.meta, L = m.len; let buf = null; for (let n = 0; !buf; n++) try { buf = await this.fetchPack(pk); } catch (e) { if (n > 3 || /^HTTP 4/.test(e.message)) throw e; pk.got = 0; this.emit('packerror', { name, e, again: true }); await calm(1500 * 2 ** n); }
+      if (buf.length !== m.bytes) throw new Error('version'); await this.decoder.ready; let o = 0; const cut = n => buf.subarray(o, o += n), D = this.decoder;
       const vb = (n, st) => { const t = new Uint8Array(m.v * st); D.decodeVertexBuffer(t, m.v, st, cut(n)); return t.buffer; };
       const A = new Uint16Array(vb(L[0], 8)), B = new Int16Array(vb(L[1], 4)), C = new Uint8Array(vb(L[2], 4)), F = L[3] ? new Int16Array(vb(L[3], 4)) : null;
       const ib = (n, c) => { const t = new Uint8Array(c * 4); D.decodeIndexBuffer(t, c, 4, cut(n)); return new Uint32Array(t.buffer); }; pk.I0 = ib(L[4], m.i[0]); pk.I1 = ib(L[5], m.i[1]); pk.A = A;
@@ -102,13 +104,16 @@ export class Stage {
     })().catch(e => { pk.state = 'error'; pk.promise = null; this.emit('packerror', { name, e }); throw e; });
   }
   async fetchPack(pk) {
-    const m = pk.meta, z = m.z && globalThis.DecompressionStream ? m.z : null, r = await fetch(this.base + (z ? z.file + '?v=' + z.h : m.file + (m.h ? '?v=' + m.h : ''))); if (!r.ok) throw new Error('HTTP ' + r.status);
-    if (m.file.endsWith('.json')) { const t = await this.progress(r, pk, m.wire || m.bytes); const b = JSON.parse(new TextDecoder().decode(t)).b64; if (Uint8Array.fromBase64) return Uint8Array.fromBase64(b); const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
-    const b = await this.progress(r, pk, z ? z.bytes : m.bytes); return z && b[0] === 31 && b[1] === 139 ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : b;   // a host that only hands out files gets ready-squeezed copies
+    const m = pk.meta, z = m.z && globalThis.DecompressionStream ? m.z : null, line = new AbortController(); let t = 0; const alive = () => { clearTimeout(t); t = setTimeout(() => line.abort(), 25000); }; alive(); try { return await this.read(await fetch(this.base + (z ? z.file + '?v=' + z.h : m.file + (m.h ? '?v=' + m.h : '')), { signal: line.signal }), pk, z, alive); } finally { clearTimeout(t); }   // 25 seconds without a single byte: that line is dead
   }
-  async progress(r, pk, total) {
+  async read(r, pk, z, alive) {
+    const m = pk.meta; if (!r.ok) throw new Error('HTTP ' + r.status);
+    if (m.file.endsWith('.json')) { const t = await this.progress(r, pk, m.wire || m.bytes, alive); const b = JSON.parse(new TextDecoder().decode(t)).b64; if (Uint8Array.fromBase64) return Uint8Array.fromBase64(b); const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+    const b = await this.progress(r, pk, z ? z.bytes : m.bytes, alive); return z && b[0] === 31 && b[1] === 139 ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : b;   // a host that only hands out files gets ready-squeezed copies
+  }
+  async progress(r, pk, total, alive) {
     if (!r.body?.getReader) { const b = new Uint8Array(await r.arrayBuffer()); pk.got = 1; this.emit('progress', pk); return b; }
-    const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; pk.got = Math.min(1, n / total); this.emit('progress', pk); }
+    const rd = r.body.getReader(), parts = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; alive(); parts.push(value); n += value.length; pk.got = Math.min(1, n / total); this.emit('progress', pk); }
     const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
   }
 
