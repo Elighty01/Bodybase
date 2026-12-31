@@ -12,9 +12,10 @@ import { createHash } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import { diff, patch } from './public/js/patch.js';
 import { serve } from './board.js';
+import { ice, lines, open, enter, leave, slip, take } from './relay.js';
 
 const APP = /^https?:\/\//.test(process.env.APP_URL || '') ? process.env.APP_URL : ''; const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public'), PORT = Number(process.env.PORT) || 8080, zip = promisify(gzip);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.bin': 'application/octet-stream', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.bin': 'application/octet-stream', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
 const cache = new Map();                          // path -> { at, tag, raw, gz }
 
 async function load(path) {
@@ -37,25 +38,34 @@ const server = createServer(async (req, res) => {
 // ---------- rooms ----------
 // Each person keeps one small state object in their room and hears about everyone else's: whole when somebody new arrives, then only
 // what changed. The lobby is the list of open rooms. Anyone may look at it, so there it is only passed on who has a room to show.
-const MAX_PEOPLE = Number(process.env.MAX_PEOPLE) || 80, MAX_LOOKING = 3000, MAX_STATE = 8192, LOBBY = '_lobby', NAME = /^[a-z0-9_]{1,12}$/, ID = /^[a-z0-9]{6,24}$/;
-const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16384 }), rooms = new Map(), obj = x => x !== null && typeof x === 'object' && !Array.isArray(x), send = (w, m) => { if (w.readyState === 1) w.send(typeof m === 'string' ? m : JSON.stringify(m)); };
+// People in a call also send each other messages (to), and the one who opened the room can lock it or show somebody out (rule).
+const MAX_PEOPLE = Number(process.env.MAX_PEOPLE) || 80, MAX_LOOKING = 3000, MAX_STATE = 8192, MAX_NOTE = 14000, LOBBY = '_lobby', NAME = /^[a-z0-9_]{1,12}$/, ID = /^[a-z0-9]{6,24}$/, KEY = /^[\w-]{8,64}$/, key = x => typeof x === 'string' && KEY.test(x) ? x : '';
+const wss = new WebSocketServer({ noServer: true, maxPayload: 16384 }), rooms = new Map(), obj = x => x !== null && typeof x === 'object' && !Array.isArray(x), send = (w, m) => { if (w.readyState === 1) w.send(typeof m === 'string' ? m : JSON.stringify(m)); };
 const room = n => { let r = rooms.get(n); if (!r) rooms.set(n, r = { name: n, people: new Map(), dirty: new Set(), gone: new Set(), timer: 0 }); return r; }, seen = (r, x) => r.name !== LOBBY || !!x.s.rm;
 const tell = (r, id) => { if (id) r.dirty.add(id); r.timer ||= setTimeout(flush, 45, r); };
 function flush(r) {
   clearTimeout(r.timer); r.timer = 0; const p = [], gone = [...r.gone].filter(id => !r.people.has(id)); for (const id of r.dirty) { const x = r.people.get(id); if (!x) continue; if (!x.shown) p.push({ id, s: x.s }); else { const d = diff(x.shown, x.s); if (d) p.push({ id, d }); } x.shown = x.s; }
   r.dirty.clear(); r.gone.clear(); if (!p.length && !gone.length) return; const all = JSON.stringify({ t: 'up', p, gone }), own = new Set(p.map(q => q.id)); for (const [id, x] of r.people) { if (!own.has(id)) send(x.ws, all); else { const rest = p.filter(q => q.id !== id); if (rest.length || gone.length) send(x.ws, { t: 'up', p: rest, gone }); } }
 }
+server.on('upgrade', (req, sock, head) => { const p = String(req.url).split('?')[0], w = p === '/ws' ? wss : p === '/av' ? lines : null; if (!w) return sock.destroy(); w.handleUpgrade(req, sock, head, ws => w.emit('connection', ws, req)); }); open(rooms);
 wss.on('connection', ws => {
-  let r = null, id = '', left = 60; ws.alive = true; ws.on('pong', () => { ws.alive = true; }); const refill = setInterval(() => { left = 60; }, 1000), late = setTimeout(() => ws.close(), 15000);
+  let r = null, id = '', left = 60, notes = 400; ws.alive = true; ws.on('pong', () => { ws.alive = true; }); const refill = setInterval(() => { left = 60; notes = Math.min(400, notes + 60); }, 1000), late = setTimeout(() => ws.close(), 15000);
   const join = m => {
-    if (!NAME.test(m.room) || !ID.test(m.id) || !obj(m.s)) return ws.close(); const q = room(m.room), old = q.people.get(m.id); if (!old && q.people.size >= (q.name === LOBBY ? MAX_LOOKING : MAX_PEOPLE)) { send(ws, { t: 'full' }); return ws.close(); }
-    clearTimeout(late); if (q.timer) flush(q); r = q; id = m.id; const me = { ws, s: m.s, shown: old?.shown }; r.people.set(id, me); if (old && old.ws !== ws) old.ws.terminate(); send(ws, { t: 'peers', you: id, peers: [...r.people].filter(([k, x]) => k === id || seen(r, x)).map(([k, x]) => ({ id: k, s: x.s })) }); if (seen(r, me) || me.shown) tell(r, id);
+    if (!NAME.test(m.room) || !ID.test(m.id) || !obj(m.s)) return ws.close(); const no = t => { send(ws, { t }); ws.close(); }, q = room(m.room), old = q.people.get(m.id), dev = key(m.dev), k = key(m.k); if (old && old.k !== k) return no('full'); if (q.out?.has(m.id) || dev && q.out?.has(dev)) return no('out'); if (!old && q.lock && !q.lock.has(m.id)) return no('locked'); take(m.u);
+    if (!old && q.people.size >= (q.name === LOBBY ? MAX_LOOKING : MAX_PEOPLE)) { send(ws, { t: 'full' }); return ws.close(); }
+    clearTimeout(late); if (q.timer) flush(q); r = q; id = m.id; const me = { ws, s: m.s, shown: old?.shown, k, dev }; r.people.set(id, me); if (old && old.ws !== ws) old.ws.terminate(); if (q.name !== LOBBY) enter(q, id, me, old); send(ws, { t: 'peers', you: id, can: 2, key: me.key, u: slip(), peers: [...r.people].filter(([k, x]) => k === id || seen(r, x)).map(([k, x]) => ({ id: k, s: x.s })) }); if (seen(r, me) || me.shown) tell(r, id);
+  };
+  // the first who brings a key owns the room. After a restart the server has forgotten him, so his phone says it again, with the list of who is in
+  const rule = m => {
+    const own = key(m.own); if (!own || r.name === LOBBY) return; r.own ||= own; if (r.own !== own) return; clearTimeout(r.free); r.people.get(id).boss = true; if (m.lock !== undefined) r.lock = m.lock ? new Set([...r.people.keys(), ...(Array.isArray(m.in) ? m.in : []).filter(x => ID.test(x)).slice(0, 200)]) : null;
+    for (const x of (Array.isArray(m.out) ? m.out : []).slice(0, 50)) { if (!ID.test(x) || x === id) continue; (r.out ||= new Set()).add(x); r.lock?.delete(x); const y = r.people.get(x); if (y) { if (y.dev) r.out.add(y.dev); send(y.ws, { t: 'out' }); y.ws.close(); } }
   };
   ws.on('message', buf => {
-    if (left-- <= 0 || buf.length > MAX_STATE) return; let m; try { m = JSON.parse(buf); } catch { return; } if (!obj(m)) return; if (m.t === 'hi') return send(ws, '{"t":"hi"}'); if (m.t === 'join' && !r) return join(m); const me = r?.people.get(id); if (m.t !== 'set' || me?.ws !== ws || !obj(m.d)) return;
+    if (buf.length > MAX_STATE && !(notes > 0 && buf.length <= MAX_NOTE && buf.subarray(0, 9).toString() === '{"t":"to"')) return; if (buf.subarray(0, 9).toString() === '{"t":"to"' ? notes-- <= 0 : left-- <= 0) return; let m; try { m = JSON.parse(buf); } catch { return; } if (!obj(m)) return; if (m.t === 'hi') return send(ws, '{"t":"hi"}'); if (m.t === 'join' && !r) return join(m); const me = r?.people.get(id); if (me?.ws === ws && r.name !== LOBBY) { if (m.t === 'to') return send(r.people.get(m.to)?.ws || {}, { t: 'to', from: id, d: m.d }); if (m.t === 'ice') return void ice().then(s => send(ws, { t: 'ice', s })); if (m.t === 'rule') return rule(m); } if (m.t !== 'set' || me?.ws !== ws || !obj(m.d)) return;
     const s = patch(me.s, m.d); if (JSON.stringify(s).length > MAX_STATE) return ws.close(); const was = seen(r, me); me.s = s; if (was || seen(r, me)) tell(r, id);
   });
-  ws.on('close', () => { clearInterval(refill); clearTimeout(late); const me = r?.people.get(id); if (me?.ws !== ws) return; r.people.delete(id); if (seen(r, me)) { r.gone.add(id); tell(r); } if (!r.people.size) { clearTimeout(r.timer); rooms.delete(r.name); } }); ws.on('error', () => {});
+  ws.on('close', () => { clearInterval(refill); clearTimeout(late); const me = r?.people.get(id); if (me?.ws !== ws) return; r.people.delete(id); if (r.name !== LOBBY) leave(r, me); if (me.boss) { const q = r; clearTimeout(q.free); q.free = setTimeout(() => { q.own = ''; q.lock = null; }, 120000); q.free.unref(); }   // nobody stays locked out by somebody who is gone
+    if (seen(r, me)) { r.gone.add(id); tell(r); } if (!r.people.size) { clearTimeout(r.timer); rooms.delete(r.name); } }); ws.on('error', () => {});
 });
-setInterval(() => { for (const w of wss.clients) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } }, 15000).unref();
+setInterval(() => { for (const w of [...wss.clients, ...lines.clients]) { if (!w.alive) { w.terminate(); continue; } w.alive = false; w.ping(); } }, 15000).unref();
 server.listen(PORT, () => console.log(APP ? `Bodybase rooms are open on port ${PORT}. The app is at ${APP}` : `Bodybase is running at http://localhost:${PORT}`));

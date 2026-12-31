@@ -15,6 +15,7 @@ The nerves, the vessels of the face, neck and skull, the parotid and thyroid gla
 - [three.js](https://github.com/mrdoob/three.js), MIT, © three.js authors
 - [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT, © Arseny Kapoulkine
 - [ws](https://github.com/websockets/ws), MIT
+- [Opus](https://opus-codec.org) 1.5.2, the voice codec for calls through the class server, BSD 3-clause, © Xiph.Org, Skype Limited and others. Full text in `public/vendor/voice-license.txt`
 
 ## Fonts
 

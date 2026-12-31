@@ -8,6 +8,10 @@ export function h(tag, a, ...kids) {
 export function add(el, kids) { for (const k of kids.flat(9)) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k)); return el; }
 export const clear = (el, ...kids) => { el.replaceChildren(); return add(el, kids); };
 const P = {
+  mic: 'M12 14.5a3 3 0 0 0 3-3v-5a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21M9 21h6', micoff: 'M4 4l16 16M9 6.5a3 3 0 0 1 6 0V11M9 9.5v2a3 3 0 0 0 4.500 2.600M6 11.5a6 6 0 0 0 9.500 4.900M18 11.5a6 6 0 0 1-.6 2.500M12 17.500V21M9 21h6',
+  cam: 'M3.5 7h11v10h-11zM14.5 10.5l6-3.500v10l-6-3.500', camoff: 'M4 4l16 16M8.500 7h6v6M14.500 15v2h-11V7H6M14.500 10.500l6-3.500v10l-2.800-1.600', flip: 'M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500',
+  hang: 'M3.400 14.600c-.6-1.700-.3-3.400 1.100-4.400 4.300-3 10.700-3 15 0 1.400 1 1.700 2.700 1.100 4.400-.2.600-.7.900-1.300.8l-3.100-.6a1.300 1.300 0 0 1-1.100-1.300v-1.900c-2-.6-4.200-.6-6.200 0v1.900c0 .6-.4 1.200-1.100 1.300l-3.100.6c-.6.1-1.100-.2-1.300-.8z', screen: 'M3.5 5h17v11.500h-17zM9 20.500h6M12 16.500v4M12 13.500v-5M9.600 10.700L12 8.300l2.400 2.400',
+  lock: 'M6 10.500h12V20H6zM8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500M12 14v2.500', dots: 'M6 12v.01M12 12v.01M18 12v.01', grow: 'M14.500 4H20v5.500M20 4l-6.500 6.500M9.500 20H4v-5.500M4 20l6.500-6.500', shrink: 'M20 9.500h-5.500V4M14.500 9.500L20 4M4 14.500h5.500V20M9.500 14.500L4 20',
   body: 'M12 5.2a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6zM5 8.5c3 1.2 11 1.2 14 0M9 9v5l-1.6 7M15 9v5l1.6 7M9 14h6',
   book: 'M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20',
   play: 'M7.5 4.5l12 7.5-12 7.5z', game: 'M7 8h10a4.5 4.5 0 0 1 4.400 5.400l-.7 3.300a2.600 2.600 0 0 1-4.600 1L14.5 16h-5l-1.600 1.700a2.600 2.600 0 0 1-4.600-1l-.7-3.300A4.5 4.5 0 0 1 7 8zM8 10.5v3M6.5 12h3M15.5 11h.01M17.5 13h.01',
@@ -31,8 +35,8 @@ addEventListener('popstate', e => {
   if (dialogs.length) { if (same) { dialogs.at(-1).close(); if (dialogs.length) step(); } } else if (onStep) { quiet = true; history.back(); } else if (from && same) history.back();      // steps whose dialog was closed with its own button are passed over
 });
 addEventListener('hashchange', () => { page = location.hash; for (const d of [...dialogs]) if (d.page !== page) d.close(); });       // a dialog does not stay behind on another page
-export function modal(build, { onclose } = {}) {
-  const back = h('div.modal'), box = h('div.sheet', { role: 'dialog', 'aria-modal': 'true' }), was = document.activeElement, me = { page: location.hash }; let open = true;
+export function modal(build, { onclose, cls } = {}) {
+  const back = h('div.modal', { class: cls }), box = h('div.sheet', { role: 'dialog', 'aria-modal': 'true' }), was = document.activeElement, me = { page: location.hash }; let open = true;
   const close = me.close = () => { if (!open) return; open = false; const i = dialogs.indexOf(me); if (i >= 0) dialogs.splice(i, 1); back.remove(); removeEventListener('keydown', key, true); was?.focus?.(); onclose?.(); }; const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
   back.addEventListener('pointerdown', e => { if (e.target === back) close(); }); addEventListener('keydown', key, true); add(box, [build(close)]); back.append(box); if (!open) return close; dialogs.push(me); step(); document.getElementById('app').append(back); (box.querySelector('input,textarea,button.red,button') || box).focus?.({ preventScroll: true }); return close;
 }
@@ -40,7 +44,8 @@ export const sheetHead = (title, close, sub) => h('div.row', h('div.grow', h('h2
 
 // ---------- sound: tiny synthesised cues, nothing to download ----------
 let ac, on = true; export const setSound = v => { on = v; };
-const ctx = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume().catch(() => {}); return ac; };
+export const sound = () => ctx();
+const ctx = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running' && ac.state !== 'closed') ac.resume().catch(() => {}); return ac; };
 function tone(f, t, d, type = 'sine', g = .12, to) { const c = ctx(), o = c.createOscillator(), a = c.createGain(), s = c.currentTime + t; o.type = type; o.frequency.setValueAtTime(f, s); if (to) o.frequency.exponentialRampToValueAtTime(to, s + d); a.gain.setValueAtTime(0, s); a.gain.linearRampToValueAtTime(g, s + .012); a.gain.exponentialRampToValueAtTime(.0008, s + d); o.connect(a).connect(c.destination); o.start(s); o.stop(s + d + .03); }
 const S = { tap: () => tone(420, 0, .06, 'triangle', .06), good: () => { tone(523, 0, .14, 'triangle'); tone(784, .09, .24, 'triangle'); }, bad: () => tone(196, 0, .28, 'sawtooth', .05, 110), go: () => { tone(392, 0, .12, 'square', .04); tone(587, .12, .2, 'square', .04); }, tick: () => tone(880, 0, .04, 'square', .025), win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .11, .34, 'triangle', .11)), lub: () => { tone(62, 0, .16, 'sine', .5, 42); tone(58, .3, .12, 'sine', .34, 46); }, join: () => { tone(660, 0, .1, 'sine', .08); tone(990, .08, .16, 'sine', .08); }, peel: () => tone(260, 0, .08, 'triangle', .035, 520) };
 export function sfx(n) { if (!on) return; try { S[n]?.(); } catch { /* audio blocked until the first tap */ } }

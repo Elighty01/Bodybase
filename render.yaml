@@ -13,6 +13,7 @@ services:
       paths:
         - server.js
         - board.js
+        - relay.js
         - package.json
         - public/js/patch.js
     envVars:
