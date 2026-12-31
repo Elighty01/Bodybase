@@ -27,7 +27,7 @@ export async function ice() {
 // ---------- the month's allowance. A free server forgets it when it sleeps, so phones bring the last signed count back ----------
 const month = () => new Date().toISOString().slice(0, 7); let now = month(), used = 0;
 const purse = { get left() { if (now !== month()) { now = month(); used = 0; } return LIMIT - used; }, slip() { this.left; const r = ['relay', now, Math.ceil(used / 1e6)]; return `${r[1]}.${r[2]}.${board.sign(r)}`; }, take(s) { const [m, mb, sig] = String(s || '').split('.'); if (m === month() && +mb >= 0 && this.left < Infinity && board.honest(['relay', m, +mb], sig || '')) used = Math.max(used, +mb * 1e6); } };
-export const slip = () => purse.slip(), take = s => purse.take(s);
+export const slip = () => purse.slip(), take = s => purse.take(s), spent = () => purse.left <= 0;
 
 // ---------- the lines ----------
 export const lines = new WebSocketServer({ noServer: true, maxPayload: 20000, perMessageDeflate: false });

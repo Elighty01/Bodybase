@@ -32,7 +32,7 @@ In a room, the tutor taps **Call** and the others are asked to join. Everybody h
 
 Microphones and cameras stay off until their owner switches them on, the tutor cannot switch them on for anybody, and nothing is recorded.
 
-Voices and pictures go straight from phone to phone (WebRTC). Up to eight people are all connected with each other. In a bigger class the tutor, and whoever is speaking, reaches ten people directly and the others through the class server.
+Voices and pictures go straight from phone to phone (WebRTC). Up to eight people are all connected with each other. In a bigger class the tutor, and whoever is speaking, reaches ten listeners directly and the others through the class server. When the server may not help, because its month is used up, a voice reaches 24 listeners.
 
 Some mobile networks refuse direct connections. Then `relay.js` on the class server passes on the voice and a small still picture. A free Render server may send [5 GB a month](https://render.com/docs/outbound-bandwidth), so it stops passing them on at 4 GB; that is several hundred hours of listening.
 

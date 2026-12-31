@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { WebSocketServer } from 'ws';
 import { diff, patch } from './public/js/patch.js';
 import { serve } from './board.js';
-import { ice, lines, open, enter, leave, slip, take } from './relay.js';
+import { ice, lines, open, enter, leave, slip, take, spent } from './relay.js';
 
 const APP = /^https?:\/\//.test(process.env.APP_URL || '') ? process.env.APP_URL : ''; const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), 'public'), PORT = Number(process.env.PORT) || 8080, zip = promisify(gzip);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.bin': 'application/octet-stream', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
@@ -53,7 +53,7 @@ wss.on('connection', ws => {
   const join = m => {
     if (!NAME.test(m.room) || !ID.test(m.id) || !obj(m.s)) return ws.close(); const no = t => { send(ws, { t }); ws.close(); }, q = room(m.room), old = q.people.get(m.id), dev = key(m.dev), k = key(m.k); if (old && old.k !== k) return no('full'); if (q.out?.has(m.id) || dev && q.out?.has(dev)) return no('out'); if (!old && q.lock && !q.lock.has(m.id)) return no('locked'); take(m.u);
     if (!old && q.people.size >= (q.name === LOBBY ? MAX_LOOKING : MAX_PEOPLE)) { send(ws, { t: 'full' }); return ws.close(); }
-    clearTimeout(late); if (q.timer) flush(q); r = q; id = m.id; const me = { ws, s: m.s, shown: old?.shown, k, dev }; r.people.set(id, me); if (old && old.ws !== ws) old.ws.terminate(); if (q.name !== LOBBY) enter(q, id, me, old); send(ws, { t: 'peers', you: id, can: 2, key: me.key, u: slip(), peers: [...r.people].filter(([k, x]) => k === id || seen(r, x)).map(([k, x]) => ({ id: k, s: x.s })) }); if (seen(r, me) || me.shown) tell(r, id);
+    clearTimeout(late); if (q.timer) flush(q); r = q; id = m.id; const me = { ws, s: m.s, shown: old?.shown, k, dev }; r.people.set(id, me); if (old && old.ws !== ws) old.ws.terminate(); if (q.name !== LOBBY) enter(q, id, me, old); send(ws, { t: 'peers', you: id, can: 2, spent: spent() ? 1 : undefined, key: me.key, u: slip(), peers: [...r.people].filter(([k, x]) => k === id || seen(r, x)).map(([k, x]) => ({ id: k, s: x.s })) }); if (seen(r, me) || me.shown) tell(r, id);
   };
   // the first who brings a key owns the room. After a restart the server has forgotten him, so his phone says it again, with the list of who is in
   const rule = m => {
