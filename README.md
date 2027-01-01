@@ -40,13 +40,31 @@ In a room, the tutor taps **Call** and the others are asked to join. Everybody h
 
 Microphones and cameras stay off until their owner switches them on, the tutor cannot switch them on for anybody, and nothing is recorded.
 
-Voices and pictures go straight from phone to phone (WebRTC). Up to eight people are all connected with each other. In a bigger class the tutor, and whoever is speaking, reaches ten listeners directly and the others through the class server. When the server may not help, because its month is used up, a voice reaches 24 listeners.
+A voice or a picture can reach the others in three ways. The app picks the way by itself, for each pair of phones, and changes over when one of them breaks down.
 
-Some mobile networks refuse direct connections. Then `relay.js` on the class server passes on the voice and a small still picture. A free Render server may send [5 GB a month](https://render.com/docs/outbound-bandwidth), so it stops passing them on at 4 GB; that is several hundred hours of listening.
+| Way | When | What arrives |
+| --- | --- | --- |
+| Straight from phone to phone (WebRTC) | In small calls: up to four people, or eight when there is no video server | Voice and live video |
+| By a video server | In bigger calls, and on networks that refuse direct connections. It has to be set up once, see below | Voice and live video, for thirty people and more |
+| By the class server (`relay.js`) | For whoever cannot be reached in the other two ways | Voice and a small still picture |
 
-What an hour costs a listener, roughly: 15 MB for the voice alone, 45 MB with the tutor's face in the small window, 175 MB with the full view.
+Without a video server, the tutor, and whoever is speaking, reaches ten listeners directly and the others through the class server. When the class server may not help, because its month is used up, a voice reaches 24 listeners. A free Render server may send [5 GB a month](https://render.com/docs/outbound-bandwidth), so it stops passing voices on at 4 GB; that is several hundred hours of listening.
 
-**Full video on every network.** A relay made for calls (a TURN server) gets through nearly everywhere. Cloudflare gives [1,000 GB a month free](https://developers.cloudflare.com/realtime/turn/faq/). [Make a TURN key](https://developers.cloudflare.com/realtime/turn/generate-credentials/), then add `TURN_KEY_ID` and `TURN_KEY_TOKEN` under **Environment** of your service on Render. The app finds them by itself.
+What an hour costs a listener, roughly: 15 MB for the voice alone, 65 MB with the tutor's face in the small window, 170 MB with the full view.
+
+### A video server for big classes
+
+Without one, a phone that speaks sends a separate copy to every listener, and no phone can do that for thirty. With one, it sends a single copy to [Cloudflare Realtime](https://developers.cloudflare.com/realtime/sfu/), and everybody takes it from there. So the tutor needs no stronger connection than a listener, thirty people and more see and hear each other live, and it also works on networks that refuse calls from phone to phone. Metabolis and PhysioQuest use the same class server, so this one setting serves all three apps.
+
+Cloudflare sends [1,000 GB a month free of charge](https://developers.cloudflare.com/realtime/sfu/platform/pricing/). An hour in which thirty students see the tutor counts for about 6 GB, so there is room for some 150 such hours. `sfu.js` counts what goes out and stops at 900 GB. Calls then go on as they do without a video server, until the next month.
+
+1. Make an account at [dash.cloudflare.com](https://dash.cloudflare.com), open **Realtime** and create an **SFU** application. Any name will do. Cloudflare then shows an **App ID** and an **App Secret**.
+2. On [render.com](https://dashboard.render.com) open the service `bodybase-rooms`, then **Environment**. Add `SFU_APP_ID` and `SFU_APP_SECRET` with these two values and save. The server starts again by itself.
+3. Open [check.html](https://elighty01.github.io/Bodybase/check.html) on a phone. The line "Calls with a big class" should be green. If it is yellow, it says what is missing.
+
+Keep the secret to yourself. It belongs on the server only, never in the app or in this repository. Phones do not need it: they ask the class server, and it lets them send and take only inside the room they are in.
+
+**Live video without a video server.** A relay made for calls (a TURN server) also gets through on nearly every network, but each speaker still sends a copy to every listener. Cloudflare's [1,000 free gigabytes](https://developers.cloudflare.com/realtime/turn/faq/) cover both. [Make a TURN key](https://developers.cloudflare.com/realtime/turn/generate-credentials/), then add `TURN_KEY_ID` and `TURN_KEY_TOKEN` in the same place on Render. The app finds them by itself.
 
 ## Teaching tools
 
@@ -81,7 +99,7 @@ The app is then at https://elighty01.github.io/Bodybase/. Every change on `main`
 
 ### Live classes and the leaderboard, on a small room server
 
-GitHub Pages hands out files and runs no programs. Live classes, room games and the leaderboard need a program that passes messages between phones, and `server.js` is that program. This copy uses the one at `bodybase-rooms.onrender.com`, named in `public/config.json`. With no address there, the Class screen says that live classes are not switched on, and everything else works.
+GitHub Pages hands out files and runs no programs. Live classes, room games and the leaderboard need a program that passes messages between phones, and `server.js` is that program. This copy uses the one at `bodybase-rooms.onrender.com`, named in `public/config.json`. Metabolis and PhysioQuest use it too, for calls. With no address there, the Class screen says that live classes are not switched on, and everything else works.
 
 To set up another one:
 
@@ -89,7 +107,7 @@ To set up another one:
 2. Copy the address Render gives it. It ends in `.onrender.com`.
 3. Put that address between the quotes in `public/config.json` and commit the change.
 
-After a change to `server.js`, `board.js`, `relay.js` or `public/js/patch.js`, open the service on Render and choose **Manual Deploy > Deploy latest commit**, unless Render has already done it by itself. Lessons, games and everything else need nothing from it.
+After a change to `server.js`, `board.js`, `relay.js`, `sfu.js`, `purse.js` or `public/js/patch.js`, open the service on Render and choose **Manual Deploy > Deploy latest commit**, unless Render has already done it by itself. Lessons, games and everything else need nothing from it.
 
 **The leaderboard** has three tables: today's ten, this week and all time. People join with a nickname. Those who type the same class name also get a table of their own. A free server forgets everything when it sleeps, so every phone keeps a copy of the table and hands it back when the server wakes. The server signs each row, and refuses a copy that somebody has changed. It cannot tell whether a phone reports honest points, so use the table for fun and not for marks. If the server is too old to have a table, phones that are open at the same time tell each other their points.
 
@@ -112,11 +130,14 @@ Settings, all optional:
 | `BOARD_KEY` | The secret that signs the leaderboard. Any long text, always the same one. On Render it is made for you |
 | `BOARD_HIDE` | Nicknames that must not be shown on the leaderboard, separated by commas |
 | `RELAY_GB` | How many gigabytes a month the server may pass on for calls, 4 if you leave it out. 0 switches this off |
+| `SFU_APP_ID`, `SFU_APP_SECRET` | A Cloudflare Realtime SFU application: the video server for big classes |
+| `SFU_GB` | How many gigabytes a month the video server may send, 900 if you leave it out |
+| `ORIGINS` | Other web addresses whose pages may use the video server, separated by commas. The address in `APP_URL` always may |
 | `TURN_KEY_ID`, `TURN_KEY_TOKEN` | A Cloudflare TURN key, for calls on strict networks |
 | `TURN_URL`, `TURN_USER`, `TURN_PASS` | Any other TURN server instead |
 | `DATA_DIR` | A folder that survives a restart, if your server has one. The leaderboard is then kept there too |
 
-If something does not work for somebody, ask them to open [check.html](https://elighty01.github.io/Bodybase/check.html) on their phone and send you a screenshot. It tests 3D drawing, downloads, offline use, the class server, calls and the leaderboard.
+If something does not work for somebody, ask them to open [check.html](https://elighty01.github.io/Bodybase/check.html) on their phone and send you a screenshot. It tests 3D drawing, downloads, offline use, the class server, calls, the video server and the leaderboard.
 
 However it is hosted, people can add the app to their home screen. Lessons they have opened keep working without a connection. Live rooms always need one.
 
@@ -128,10 +149,13 @@ However it is hosted, people can add the app to their home screen. Lessons they 
 | `server.js` | Serves `public/` and passes messages between people in a room |
 | `board.js` | The leaderboard, used by `server.js` |
 | `relay.js` | Calls for phones that cannot reach each other directly, used by `server.js` |
+| `sfu.js` | The video server for big classes, used by `server.js` |
+| `purse.js` | Counts what both of them may still send this month |
 | `content/` | Every lesson, quiz, case, game level and structure note, as text you can edit |
 | `tools/content.py` | Turns `content/` into the app's data and checks every structure name |
 | `tools/voice/` | Builds the voice codec, `public/vendor/voice.wasm` |
 | `tools/site.py` | Makes the copy for GitHub Pages, in `_site/` |
+| `public/js/call.js` | A call, as a phone sees it. `sfu.js`, `relay.js`, `voiceline.js`, `voicebox.js` and `patch.js` beside it are the same files as in `js/far/` of Metabolis and PhysioQuest |
 | `public/config.json` | The address of the room server, when it is not the server that serves the app |
 | `render.yaml` | Settings for the free room server |
 | `blender/` | The Python and Blender scripts that made the 3D models and course covers |
