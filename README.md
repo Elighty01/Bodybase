@@ -22,7 +22,15 @@ The games:
 | Sort it | Swipe parts or sentences into one of two baskets |
 | Surgeon | Reach an organ by moving as few other parts aside as you can |
 
-There is also Today's ten, the same ten questions for everybody on the same day, and Face-off for two people with one phone. Every level gives up to 1,000 points and three stars. All seven games also work live in a room.
+There is also Today's ten, the same ten questions for everybody on the same day, and Face-off for two people with one phone. Every level gives up to 1,000 points and three stars. All seven games also work live in a room. After a level you can challenge a friend: the link gives them the very same round and your score to beat.
+
+More ways to learn:
+
+- **Search** looks through all lessons, 117 words and 1,000 structures, and understands everyday names and small spelling mistakes. **Words** explains the language of anatomy on one page.
+- **Every course has a test** of ten questions. 70% passes, and with all lessons done there is a certificate to keep. **On one page** is the short version of a course, with a table of origins, insertions, nerves and actions, ready to print.
+- **My notes** holds your own words for every lesson. **Badges** and twelve weeks of study days are on the Me page.
+- **Backup** copies all progress to another phone. Two open tabs keep each other up to date. **Use it without internet** keeps every lesson, model and game on the phone, about 20 MB.
+- **Settings:** larger text, reading speed, calm motion.
 
 This is the whole app. It needs no database and no build step.
 
@@ -39,6 +47,15 @@ Some mobile networks refuse direct connections. Then `relay.js` on the class ser
 What an hour costs a listener, roughly: 15 MB for the voice alone, 45 MB with the tutor's face in the small window, 175 MB with the full view.
 
 **Full video on every network.** A relay made for calls (a TURN server) gets through nearly everywhere. Cloudflare gives [1,000 GB a month free](https://developers.cloudflare.com/realtime/turn/faq/). [Make a TURN key](https://developers.cloudflare.com/realtime/turn/generate-credentials/), then add `TURN_KEY_ID` and `TURN_KEY_TOKEN` under **Environment** of your service on Render. The app finds them by itself.
+
+## Teaching tools
+
+In a class, **Teach** has all of these. Everybody in the room sees them at once.
+
+- **Draw on the body.** The lines lie on the surface, so they stay in place when the body turns.
+- **Ask anything:** your own question with two to four answers, or one from any course. Questions can be kept for the next class.
+- **Podium** shows the best three on every phone. **Class list** saves names, points and right answers as a table for a spreadsheet.
+- **Zoom or Meet:** paste a link, and everybody gets a button for it.
 
 ## Run it
 
@@ -127,8 +144,8 @@ To see it on your own computer first, run `python3 tools/content.py`. It rebuild
 
 ## Good to know
 
-- **Tutor button:** it answers from the app's own notes. The full AI tutor works only in the version of Bodybase that runs inside Claude.
-- **Progress:** kept in each person's browser. There are no accounts.
+- **Tutor button:** on the website it answers from the lessons, the words and the notes of the app, and one tap takes the question to claude.ai, also in Nigerian Pidgin, Yoruba, Hausa, Igbo and other languages. The tutor that talks freely works inside the version of Bodybase that runs in Claude.
+- **Progress:** kept in each person's browser. There are no accounts. A backup (Me, then Keep) takes it to another phone.
 - **Leaderboard:** nobody is on it without joining. It shows a nickname, a class name and points, to everybody who opens the app. Anyone can leave it again, in Me or on the leaderboard page.
 - **Live rooms:** a room code is four characters, and rooms are not password-protected, so anyone with the address and the code can join. Do not share anything private in one. The server keeps nothing that is said or done in a room. The tutor can hide a person's messages from the people list.
 
