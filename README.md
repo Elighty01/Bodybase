@@ -58,7 +58,7 @@ Without one, a phone that speaks sends a separate copy to every listener, and no
 
 Cloudflare sends [1,000 GB a month free of charge](https://developers.cloudflare.com/realtime/sfu/platform/pricing/). An hour in which thirty students see the tutor counts for about 6 GB, so there is room for some 150 such hours. `sfu.js` counts what goes out and stops at 900 GB. Calls then go on as they do without a video server, until the next month.
 
-1. Make an account at [dash.cloudflare.com](https://dash.cloudflare.com), open **Realtime** and create an **SFU** application. Any name will do. Cloudflare then shows an **App ID** and an **App Secret**.
+1. Make an account at [dash.cloudflare.com](https://dash.cloudflare.com). It is free and [asks for no credit card](https://www.cloudflare.com/products/turn-sfu/). Open **Realtime > Serverless SFU** and create an app; any name will do. Copy the **App ID** and the **App Secret** that it shows.
 2. On [render.com](https://dashboard.render.com) open the service `bodybase-rooms`, then **Environment**. Add `SFU_APP_ID` and `SFU_APP_SECRET` with these two values and save. The server starts again by itself.
 3. Open [check.html](https://elighty01.github.io/Bodybase/check.html) on a phone. The line "Calls with a big class" should be green. If it is yellow, it says what is missing.
 
