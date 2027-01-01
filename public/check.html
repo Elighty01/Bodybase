@@ -31,7 +31,7 @@ small{color:#a9c6be;font-size:15px;overflow-wrap:anywhere}
 <body>
 <main>
   <h1>Check this phone</h1>
-  <p id="lead">Six quick tests of what Bodybase needs. If something is red, send a screenshot of this page to your tutor.</p>
+  <p id="lead">Seven quick tests of what Bodybase needs. If something is red, send a screenshot of this page to your tutor.</p>
   <ol id="list" aria-live="polite"></ol>
   <a class="btn" href="./">Open Bodybase</a>
   <small id="ua"></small>
@@ -39,7 +39,7 @@ small{color:#a9c6be;font-size:15px;overflow-wrap:anywhere}
 <script>globalThis.BODYBASE_HOSTED = true;</script>
 <script type="module">
 // Runs the app's own code for each part, so a green line here means that part works in the app as well.
-const list = document.getElementById('list'), sec = ms => ms < 950 ? `${Math.max(1, Math.round(ms / 10)) / 100} seconds` : `${(ms / 1000).toFixed(1)} seconds`, pause = ms => new Promise(f => setTimeout(f, ms)); let bad = 0, half = 0, left = 6;
+const list = document.getElementById('list'), sec = ms => ms < 950 ? `${Math.max(1, Math.round(ms / 10)) / 100} seconds` : `${(ms / 1000).toFixed(1)} seconds`, pause = ms => new Promise(f => setTimeout(f, ms)); let bad = 0, half = 0, left = 7;
 document.getElementById('ua').textContent = navigator.userAgent;
 function row(title, first, test) {
   const li = document.createElement('li'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = title; p.textContent = first; li.append(b, p); list.append(li); const say = t => { p.textContent = t; };
@@ -83,6 +83,14 @@ row('Voice and video', 'Waiting for the class server', async say => {
   if (relay) return 'Work. A relay is ready for networks that refuse direct calls.';
   if (can >= 2) return { all: 'Work. This network allows direct calls. Where one is not possible, voices go through the class server.', some: 'Work. This network allows direct calls with some people only. The other voices go through the class server.', none: 'Work. This network refuses direct calls, so voices and small still pictures go through the class server.' }[way];
   return { soft: { all: 'Work from here. People on stricter networks need the newest version of the class server.', some: 'Work with some people only: this network is strict. The class server can pass on the other voices once it has its newest version.', none: 'Not from this network, because it refuses direct calls. The class server can pass the voices on once it has its newest version.' }[way] + ' For the person who runs it: open bodybase-rooms on render.com, tap Manual Deploy, then Deploy latest commit.' };
+});
+
+row('Calls with a big class', 'Waiting for the class server', async say => {
+  await live; if (!globalThis.RTCPeerConnection) throw no('This browser cannot make calls.'); const { openRoom } = await import('./js/net.js'), { echo } = await import('./js/sfu.js'), r = await openRoom('chs' + Math.random().toString(36).slice(2, 9)).catch(() => null), v = r?.video?.(), ask = ' For the person who runs the class server: ';
+  try {
+    if (!r || v?.s !== 'on') return { soft: { keys: 'The video server does not accept the keys of the class server.' + ask + 'compare SFU_APP_ID and SFU_APP_SECRET on render.com with those in Cloudflare.', page: 'The class server does not let this web address use the video server.' + ask + 'add the address to ORIGINS on render.com.', spent: 'The video server has sent all it may this month. Until the 1st, ten people in a big class get live video, and the others hear the voice and see still pictures.' }[v?.s] || 'Work, but without a video server: ten people get live video, and the others hear the voice and see still pictures.' + ask + 'the README says how to add one. It is free.' };
+    say('Sending a picture to the video server and back'); const t = await echo({ ask: r.ask, ice: r.ice }).catch(e => { console.warn('video server', e); return 0; }); return t ? `Work. A moving picture reached the video server and came back after ${sec(t * 1000)}. It has sent ${v.gb} of ${v.of} GB this month.` : { soft: 'There is a video server, but this network does not let the phone reach it. Voices and small still pictures go through the class server instead.' };
+  } finally { r?.leave(); }
 });
 
 row('Leaderboard', 'Waiting for the class server', async () => {

@@ -1,8 +1,7 @@
 // A worker with a line of its own to the class server, for voices and small pictures that cannot go straight from phone to phone.
-// It speaks Opus, the usual codec for calls, from vendor/voice.wasm. Nothing is stored.
+// It speaks Opus, the usual codec for calls, from voice.wasm. Nothing is stored.
 const PARCEL = 960, VOICE = 1, PICTURE = 2, MOST = 12; let ws = null, at = null, X = null, enc = 0, inp = 0, box = 0, pcm = 0, ear = null, mouth = null, want = { a: [], v: [] }, speaking = false, seq = 0, quiet = true, tries = 0, again = 0, beat = 0, heard = 0, shut = false; const D = new Map(), count = { up: 0, down: 0 };
-const codec = (async () => { const r = await fetch(new URL('../vendor/voice.wasm', import.meta.url)); if (!r.ok) throw new Error('codec ' + r.status); const { instance } = await WebAssembly.instantiate(await r.arrayBuffer(), { env: { emscripten_notify_memory_growth() {} } }); X = instance.exports; X._initialize(); inp = X.malloc(PARCEL * 4); box = X.malloc(1500); pcm = X.malloc(5760 * 4); })();
-codec.catch(e => postMessage({ t: 'fail', why: String(e.message) }));
+let codec = null; const load = url => codec ||= (async () => { const r = await fetch(url); if (!r.ok) throw new Error('codec ' + r.status); const { instance } = await WebAssembly.instantiate(await r.arrayBuffer(), { env: { emscripten_notify_memory_growth() {} } }); X = instance.exports; X._initialize(); inp = X.malloc(PARCEL * 4); box = X.malloc(1500); pcm = X.malloc(5760 * 4); })().catch(e => postMessage({ t: 'fail', why: String(e.message) }));
 const text = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); }, tell = t => postMessage({ t });
 
 function dial() {
@@ -13,7 +12,7 @@ function dial() {
 }
 async function take(b) {
   const l = b[1], id = String.fromCharCode(...b.subarray(2, 2 + l)), body = b.subarray(2 + l); if (b[0] === PICTURE) { const c = body.slice().buffer; return postMessage({ t: 'pic', id, jpg: c }, [c]); } if (b[0] !== VOICE || !mouth) return; if (!X) await codec;
-  if (body[2] & 1) return mouth.postMessage([id, null, 1]); let d = D.get(id); if (!d) { if (D.size >= MOST) { const [k, o] = D.entries().next().value; X.dec_end(o); D.delete(k); } D.set(id, d = X.dec_new()); } const n = body.length - 3; if (n < 1 || n > 1500) return; new Uint8Array(X.memory.buffer, box, n).set(body.subarray(3)); const m = X.dec_run(d, box, n, pcm, 5760); if (m > 0) { const out = new Float32Array(X.memory.buffer, pcm, m).slice(); mouth.postMessage([id, out, 0], [out.buffer]); }
+  if (!X) return; if (body[2] & 1) return mouth.postMessage([id, null, 1]); let d = D.get(id); if (!d) { if (D.size >= MOST) { const [k, o] = D.entries().next().value; X.dec_end(o); D.delete(k); } D.set(id, d = X.dec_new()); } const n = body.length - 3; if (n < 1 || n > 1500) return; new Uint8Array(X.memory.buffer, box, n).set(body.subarray(3)); const m = X.dec_run(d, box, n, pcm, 5760); if (m > 0) { const out = new Float32Array(X.memory.buffer, pcm, m).slice(); mouth.postMessage([id, out, 0], [out.buffer]); }
 }
 function parcel(p) {                               // 60 ms from the microphone. While nobody speaks, nothing is sent
   if (!speaking || !X || ws?.readyState !== 1) return; enc ||= X.enc_new(16000); new Float32Array(X.memory.buffer, inp, PARCEL).set(p); const n = X.enc_run(enc, inp, PARCEL, box, 1400), end = n <= 2; seq = seq + 1 & 65535; if (end && quiet || ws.bufferedAmount > 5000) return; quiet = end;
@@ -21,7 +20,7 @@ function parcel(p) {                               // 60 ms from the microphone.
 }
 onmessage = e => {
   const m = e.data;
-  if (m.t === 'open') { const fresh = at?.key !== m.at.key; at = m.at; shut = false; if (fresh && ws) { const w = ws; ws = null; w.close(); } dial(); beat ||= setInterval(() => { if (ws?.readyState !== 1) return; if (heard && Date.now() - heard > 24000) { const w = ws; ws = null; w.close(); return dial(); } text({ t: 'hi' }); postMessage({ t: 'count', ...count }); }, 8000); }
+  if (m.t === 'open') { if (m.codec) load(m.codec); const fresh = at?.key !== m.at.key; at = m.at; shut = false; if (fresh && ws) { const w = ws; ws = null; w.close(); } dial(); beat ||= setInterval(() => { if (ws?.readyState !== 1) return; if (heard && Date.now() - heard > 24000) { const w = ws; ws = null; w.close(); return dial(); } text({ t: 'hi' }); postMessage({ t: 'count', ...count }); }, 8000); }
   else if (m.t === 'ear') { ear?.close(); ear = m.port; ear.onmessage = x => parcel(x.data); } else if (m.t === 'mouth') { mouth = m.port; }
   else if (m.t === 'want') { want = { a: m.a, v: m.v }; text({ t: 'sub', ...want }); for (const [k, d] of D) if (!m.a.includes(k)) { X.dec_end(d); D.delete(k); mouth?.postMessage([k, null, 1]); } }
   else if (m.t === 'speak') { speaking = m.on; if (!m.on && !quiet && ws?.readyState === 1) { quiet = true; ws.send(new Uint8Array([VOICE, 0, 0, 1])); } }
