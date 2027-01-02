@@ -8,6 +8,7 @@ export function h(tag, a, ...kids) {
 export function add(el, kids) { for (const k of kids.flat(9)) if (k != null && k !== false) el.append(k instanceof Node ? k : String(k)); return el; }
 export const clear = (el, ...kids) => { el.replaceChildren(); return add(el, kids); };
 const P = {
+  note: 'M6 3.500h9l4 4V20.500H6zM14.500 3.500V8H19M9 12h6.500M9 15.500h6.500', save: 'M12 4v10.500M7.500 10.500L12 15l4.500-4.500M5 17v3h14v-3', link: 'M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1', pen: 'M4.500 19.500l1-4.200L16.200 4.600a1.700 1.700 0 0 1 2.400 0l.8.8a1.700 1.700 0 0 1 0 2.400L8.700 18.500zM14.300 6.500l3.200 3.200', wifi: 'M3 9.500c5.500-4.700 12.500-4.700 18 0M6 13c3.700-3 8.300-3 12 0M9.200 16.300c1.800-1.400 3.800-1.400 5.600 0M12 19.500v.01',
   mic: 'M12 14.5a3 3 0 0 0 3-3v-5a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zM6 11.5a6 6 0 0 0 12 0M12 17.5V21M9 21h6', micoff: 'M4 4l16 16M9 6.5a3 3 0 0 1 6 0V11M9 9.5v2a3 3 0 0 0 4.500 2.600M6 11.5a6 6 0 0 0 9.500 4.900M18 11.5a6 6 0 0 1-.6 2.500M12 17.500V21M9 21h6',
   cam: 'M3.5 7h11v10h-11zM14.5 10.5l6-3.500v10l-6-3.500', camoff: 'M4 4l16 16M8.500 7h6v6M14.500 15v2h-11V7H6M14.500 10.500l6-3.500v10l-2.800-1.600', flip: 'M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500',
   hang: 'M3.400 14.600c-.6-1.700-.3-3.400 1.100-4.400 4.300-3 10.700-3 15 0 1.400 1 1.700 2.700 1.100 4.400-.2.600-.7.900-1.300.8l-3.100-.6a1.300 1.300 0 0 1-1.100-1.300v-1.900c-2-.6-4.200-.6-6.200 0v1.900c0 .6-.4 1.200-1.100 1.300l-3.100.6c-.6.1-1.100-.2-1.300-.8z', screen: 'M3.5 5h17v11.500h-17zM9 20.500h6M12 16.500v4M12 13.500v-5M9.600 10.700L12 8.300l2.400 2.400',
@@ -41,6 +42,12 @@ export function modal(build, { onclose, cls } = {}) {
   back.addEventListener('pointerdown', e => { if (e.target === back) close(); }); addEventListener('keydown', key, true); add(box, [build(close)]); back.append(box); if (!open) return close; dialogs.push(me); step(); document.getElementById('app').append(back); (box.querySelector('input,textarea,button.red,button') || box).focus?.({ preventScroll: true }); return close;
 }
 export const sheetHead = (title, close, sub) => h('div.row', h('div.grow', h('h2', title), sub && h('p.sub', sub)), ib('x', 'Close', close, 'flat'));
+
+// a file for the reader: an ordinary download on the web, Claude's own dialog inside Claude
+export async function saveFile(name, data, type = '') {
+  const b = data instanceof Blob ? data : new Blob([data], { type }); if (!globalThis.claude?.use) { const a = h('a', { href: URL.createObjectURL(b), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); return; }
+  try { await (await globalThis.claude.use('downloads')).save({ filename: name, data: b }); toast('Saved', 'good'); } catch (e) { if (e?.code !== 'declined') toast('Saving files is switched off here.', '', 4000); }
+}
 
 // ---------- sound: tiny synthesised cues, nothing to download ----------
 let ac, on = true; export const setSound = v => { on = v; };

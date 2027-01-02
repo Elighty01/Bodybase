@@ -4,6 +4,7 @@ import { h, ib, icon, clear, sfx, rich } from './ui.js';
 import { D, SYS, note, lessonsWith, loadInfo, topics } from './data.js';
 import { S, due } from './store.js';
 import { search } from './explore.js';
+import { answer, openCard } from './find.js';
 
 let ask, off = false, tools = false; const chats = new Map();
 const ready = () => ask ||= (async () => { const s = await globalThis.claude?.use?.('sample').catch(() => null); if (!s) return null; tools = !!(await s.limits().catch(() => null))?.tools; return s; })();
@@ -17,8 +18,15 @@ function present(A, names, xray) {
   A.motion.stop(); st.spin = 0; st.slice(null); st.view({ show: use, ghost: xray === false ? [] : sp === 'body' ? ['sys:skeletal'] : ['space:' + sp], hi: use.length < 60 ? use : [] }); st.setLabels(ok.filter(o => st.parts[o[1][0]].space === sp).slice(0, 8).map(([text, f]) => ({ ids: f.filter(i => st.parts[i].side !== 'R').length ? f.filter(i => st.parts[i].side !== 'R') : f, text, cls: 'on' }))); st.frame(F, { pad: F.length > 1 ? 1.5 : 2.4 }); return { ok: ok.map(o => o[0]), no };
 }
 
+// A new chat on claude.ai with the question already written in it: for free talk, and for other languages
+const LANG = ['Nigerian Pidgin', 'Yoruba', 'Hausa', 'Igbo', 'French', 'Arabic', 'Swahili', 'Spanish', 'Portuguese', 'Hindi'];
+function toClaude(about, last) {
+  const sel = h('select', { id: 'lang', 'aria-label': 'Language', onchange: () => set() }, h('option', { value: '' }, 'In English'), LANG.map(l => h('option', { value: l }, 'In ' + l))), a = h('a.btn.line.sm', { target: '_blank', rel: 'noopener' }, 'Ask Claude');
+  const set = () => { a.href = 'https://claude.ai/new?q=' + encodeURIComponent(`I am learning human anatomy. ${about} ${last() || 'Explain this to me simply, with one everyday comparison.'}${sel.value ? ` Please answer in ${sel.value}, and keep the anatomical names in English.` : ''}`.slice(0, 1700)); }; set(); return { el: h('div.toc', h('p.sub', 'For a free conversation, or in your own language, take the question to Claude. It opens claude.ai, where you sign in with your own account.'), h('div.row', sel, a)), set };
+}
+
 export async function openTutor(A, name, ctx) {
-  const st = A.stage, root = document.getElementById('view'), key = name || ctx || ''; root.querySelector('.tutor')?.remove(); loadInfo().then(() => first && idle()).catch(() => {}); const turns = chats.get(key) || []; chats.set(key, turns); let ctl = null, first = !turns.length, moved = false;
+  const st = A.stage, root = document.getElementById('view'), key = name || ctx || ''; root.querySelector('.tutor')?.remove(); loadInfo().then(() => first && idle()).catch(() => {}); const turns = chats.get(key) || []; chats.set(key, turns); let ctl = null, first = !turns.length, moved = false, claude = null, asked = '';
   const log = h('div.body.tlog', { 'aria-live': 'polite' }), inp = h('input', { type: 'text', id: 'ask', maxlength: 400, placeholder: name ? `Ask about the ${name.toLowerCase()}` : 'Ask anything about this', autocomplete: 'off' }), go = h('button.btn.red', { 'aria-label': 'Send' }, icon('send')), form = h('form.row', { onsubmit: e => { e.preventDefault(); if (ctl) return ctl.abort(); const t = inp.value.trim(); if (t) { inp.value = ''; put(t); } } }, inp, go);
   const close = () => { ctl?.abort(); box.remove(); root.classList.remove('asking'); A.hush(); if (moved) { A.restore?.(); st.setLabels([]); A.restore?.(); } A.layout(); }, box = h('section.sheet.tutor', { role: 'dialog', 'aria-label': 'Tutor' }, h('div.row', h('span.gi.sm', icon('spark')), h('div.grow', h('h2', 'Tutor'), h('p.sub', name || (ctx || 'Ask anything').slice(0, 60))), ib('x', 'Close the tutor', close, 'flat')), log, form); root.append(box); root.classList.add('asking');
   const peek = k => { moved = true; sfx('tap'); present(A, [k]); }, down = () => { log.scrollTop = log.scrollHeight; };
@@ -54,9 +62,13 @@ Lessons in the app: ${D.courses.map(c => `${c.t} [${c.id}]: ${c.lessons.map((l, 
     if (text) { turns.push({ role: 'assistant', content: text }); const b = !err && A.sayBtn(text.replace(/\[\[|\]\]|\*\*/g, '')); if (b) el.append(b); } else turns.pop(); ctl = null; reset(); down();
   }
   const reset = () => { go.replaceChildren(icon('send')); go.setAttribute('aria-label', 'Send'); };
-  function local(el, q) {                         // no Claude here: answer from the app's own notes
-    const hit = name ? [name] : [], words = q.toLowerCase(); for (const s of st.structs) if (s.space === 'body' && s.name.length > 4 && words.includes(s.name.toLowerCase()) && !hit.includes(s.name)) hit.push(s.name); if (!hit.length) { const f = search(st, q.replace(/[?.!]/g, '').split(' ').pop(), 1)[0]; if (f) hit.push(f.name); } const n = hit.length ? hit.slice(0, 2) : [], ls = n.flatMap(lessonsWith).slice(0, 2);
-    clear(el, n.length ? n.map(k => { const p = st.parts[st.find(k)[0]], t = note(k, p?.sys, p?.space); return [h('b', plain(k)), t.d && rich(t.d, peek), t.x && rich(t.x, peek)]; }) : h('p.txt', 'Name a structure, and I will look it up.'), ls.map(x => h('button.chip', { type: 'button', onclick: () => A.go(`lesson-${x.c.id}-${x.i + 1}`) }, icon('book'), x.l.t)), n.length ? h('button.chip', { type: 'button', onclick: () => peek(n[0]) }, icon('eye'), 'Show me') : null, h('p.sub', 'These are the app\'s own notes. Free questions need Claude, which is not available in this window.')); down(); A.layout();
+  async function local(el, q) {                   // no Claude here: answer from the app's own notes, words and lessons
+    asked = q; const hit = name ? [name] : [], words = ' ' + q.toLowerCase().replace(/[^a-z0-9' -]/g, ' ') + ' '; for (const s of st.structs) if (s.space === 'body' && s.name.length > 3 && words.includes(' ' + s.name.toLowerCase() + ' ') && !hit.includes(s.name)) hit.push(s.name); let r = { word: null, from: [] }; try { r = await answer(q, /^lesson-(.+)-(\d+)$/.exec(A.view?.() || '')?.slice(1)); } catch { /* the lessons did not load: the notes still answer */ } if (!el.isConnected) return;
+    if (!hit.length && !r.word && !r.from.length) { const f = search(st, q.replace(/[?.!]/g, '').split(' ').pop(), 1)[0]; if (f) hit.push(f.name); } const own = name && !/\b(nerve|muscle|bone|artery|vein|why|how|where)\b/i.test(q) || !r.from.length, n = hit.slice(0, own ? 2 : 1).filter((k, i) => own || i || k !== name), ls = n.flatMap(lessonsWith).slice(0, 2);
+    const lines = p => [p.text].map(x => { const t = x.split(/(?<=[.!?])\s+/); let o = ''; for (const s of t) { if (o.length > 260) break; o += (o ? ' ' : '') + s; } return rich(o, peek); });
+    clear(el, r.word ? h('p.txt', h('b', r.word[0][0].toUpperCase() + r.word[0].slice(1)), ' ' + r.word[1]) : null, n.map(k => { const p = st.parts[st.find(k)[0]], t = note(k, p?.sys, p?.space); return [h('b', plain(k)), t.d && rich(t.d, peek), ['o', 'i', 'n', 'a'].some(x => t[x]) ? h('p.txt', [['From', t.o], ['To', t.i], ['Nerve', t.n], ['Action', t.a]].filter(x => x[1]).map(([a, b], i) => [i ? ' ' : '', h('b', a + ': '), b + '.'])) : null, t.x && rich(t.x, peek)]; }),
+      r.from.map(p => h('div.tcard', h('b', p.head), lines(p), h('button.chip', { type: 'button', onclick: () => { close(); openCard(A, p); } }, icon('book'), p.lesson.t))), !r.word && !n.length && !r.from.length ? h('p.txt', 'The app has nothing on that. Try another word for it, or take the question to Claude below.') : null,
+      ls.length && !r.from.length ? ls.map(x => h('button.chip', { type: 'button', onclick: () => A.go(`lesson-${x.c.id}-${x.i + 1}`) }, icon('book'), x.l.t)) : null, n.length ? h('button.chip', { type: 'button', onclick: () => peek(n[0]) }, icon('eye'), 'Show me') : null); claude ||= box.insertBefore(h('div'), form.nextSibling); const c = toClaude(name ? `I am looking at the ${name}.` : ctx ? `My lesson is "${ctx}".` : '', () => asked && `My question: ${asked}`); claude.replaceChildren(c.el); down(); A.layout();
   }
   if (first) idle(); else { for (const t of turns) { const el = bubble(t.role === 'user' ? 'me' : 'ai', t.content); if (t.role !== 'user') paint(el, t.content); } down(); } ready(); A.layout();
 }

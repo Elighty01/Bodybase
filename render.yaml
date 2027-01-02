@@ -14,6 +14,8 @@ services:
         - server.js
         - board.js
         - relay.js
+        - sfu.js
+        - purse.js
         - package.json
         - public/js/patch.js
     envVars:
@@ -23,3 +25,5 @@ services:
         value: https://elighty01.github.io/Bodybase/
       - key: BOARD_KEY          # Render makes this secret once and keeps it. It signs the leaderboard
         generateValue: true
+      # For classes of thirty and more, add SFU_APP_ID and SFU_APP_SECRET by hand, under Environment on render.com (README, "A video server for big classes").
+      # They are secret, so they do not belong in this file

@@ -230,21 +230,22 @@ export class Stage {
     const list = []; for (const k in this.packs) { const p = this.packs[k]; if (p.state === 'ready') { list.push(p); p.gv = p.ghost.visible; if (this.pickGhosts) { p.sv = p.solid.visible; p.solid.visible = false; p.ghost.material = p.mats.pickG; } else p.ghost.visible = false; p.solid.material = p.mats.pick; } } const ev = this.extra.visible; this.extra.visible = false; const r = this.renderer;
     r.setRenderTarget(rt); r.setClearColor(0, 0); r.clear(); r.render(this.scene, cam); r.setRenderTarget(null); for (const p of list) { p.ghost.visible = p.gv; p.ghost.material = p.mats.ghost; if (this.pickGhosts) p.solid.visible = p.sv; p.solid.material = p.mats.solid; } this.extra.visible = ev;
   }
-  pick(x, y) {                                   // part under a point, and where on its surface
+  pick(x, y, once) {                             // part under a point, and where on its surface. once: only this very pixel, not the ones around it
     this.flush(); const cam = this.camera.clone(), d = new Uint8Array(4), nx = x / this.w * 2 - 1, ny = 1 - y / this.h * 2; let best = null;
-    for (const s of this.mobile ? [0, 7, 14] : [0, 4]) for (const [ox, oy] of s ? [[s, 0], [-s, 0], [0, s], [0, -s]] : [[0, 0]]) {
+    for (const s of once ? [0] : this.mobile ? [0, 7, 14] : [0, 4]) for (const [ox, oy] of s ? [[s, 0], [-s, 0], [0, s], [0, -s]] : [[0, 0]]) {
       const cx = nx + ox / this.w * 2, cy = ny + oy / this.h * 2, M = new THREE.Matrix4().set(this.w / 2, 0, 0, -cx * this.w / 2, 0, this.h / 2, 0, -cy * this.h / 2, 0, 0, 1, 0, 0, 0, 0, 1); cam.projectionMatrix.copy(M.multiply(this.camera.projectionMatrix)); cam.matrixWorldInverse.copy(this.camera.matrixWorldInverse);
       this.idPass(this.idRT, cam); this.renderer.readRenderTargetPixels(this.idRT, 0, 0, 1, 1, d); const id = d[0] + d[1] * 256 + d[2] * 65536 - 1; if (id >= 0) { best = { part: id, point: this.surface(id, cx, cy) }; break; }
       if (best) break;
     } if (best) return best; return null;
   }
-  surface(i, nx, ny) {                           // exact point on part i along the ray through (nx,ny)
+  surface(i, nx, ny, sure) {                     // exact point on part i along the ray through (nx,ny). sure: nothing, rather than the middle of the part, when the ray misses it
     const p = this.parts[i], pk = this.packs[p.pack], A = pk.A, I = pk.I0, m = pk.meta, k = m.size / m.q; this.ray.setFromCamera({ x: nx, y: ny }, this.camera); const R = this.ray.ray.clone(), o = new THREE.Vector3(this.off[i * 3], this.off[i * 3 + 1], this.off[i * 3 + 2]); R.origin.sub(o); const inv = this.pose.get(i)?.clone().invert(); if (inv) R.applyMatrix4(inv);
     const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), h = new THREE.Vector3(), g = (v, j) => v.set(m.lo[0] + A[j * 4] * k, m.lo[1] + A[j * 4 + 1] * k, m.lo[2] + A[j * 4 + 2] * k), cl = this.u.uClip.value; let bd = 1e9, bp = null;
     for (let t = p.i0; t < p.i0 + p.n0; t += 3) { g(a, I[t]); g(b, I[t + 1]); g(c, I[t + 2]); if (R.intersectTriangle(a, b, c, false, h)) { if (this.clip && h.x * cl.x + h.y * cl.y + h.z * cl.z + cl.w > 0) continue; const d = h.distanceToSquared(R.origin); if (d < bd) { bd = d; bp = h.clone(); } } }
-    if (!bp) bp = new THREE.Vector3(...p.c); if (inv) bp.applyMatrix4(this.pose.get(i)); return bp.add(o).toArray();
+    if (!bp && sure) return null; if (!bp) bp = new THREE.Vector3(...p.c); if (inv) bp.applyMatrix4(this.pose.get(i)); return bp.add(o).toArray();
   }
   tap(x, y) { if (this.noTap) return; const h = this.pick(x, y); this.emit('tap', h ? { ...h, x, y } : { x, y }); }
+  unproject(x, y, z) { return new THREE.Vector3(x / this.w * 2 - 1, 1 - y / this.h * 2, z).unproject(this.camera).toArray(); }
   project(v) { const q = new THREE.Vector3(...v).project(this.camera); return [(q.x + 1) / 2 * this.w, (1 - q.y) / 2 * this.h, q.z]; }
 
   // how much room to leave round a part: small things get context, long things fill the screen
