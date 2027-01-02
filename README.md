@@ -59,7 +59,7 @@ Without one, a phone that speaks sends a separate copy to every listener, and no
 Cloudflare sends [1,000 GB a month free of charge](https://developers.cloudflare.com/realtime/sfu/platform/pricing/). An hour in which thirty students see the tutor counts for about 6 GB, so there is room for some 150 such hours. `sfu.js` counts what goes out and stops at 900 GB. Calls then go on as they do without a video server, until the next month.
 
 1. Make an account at [dash.cloudflare.com](https://dash.cloudflare.com). It is free and [asks for no credit card](https://www.cloudflare.com/products/turn-sfu/). Open **Realtime > Serverless SFU** and create an app; any name will do. Copy the **App ID** and the **App Secret** that it shows.
-2. On [render.com](https://dashboard.render.com) open the service `bodybase-rooms`, then **Environment**. Add `SFU_APP_ID` and `SFU_APP_SECRET` with these two values and save. The server starts again by itself.
+2. On [render.com](https://dashboard.render.com) open the service `bodybase-rooms`. It needs the newest version first: **Manual Deploy > Deploy latest commit**. Then, under **Environment**, add `SFU_APP_ID` and `SFU_APP_SECRET` with these two values and save. The server starts again by itself.
 3. Open [check.html](https://elighty01.github.io/Bodybase/check.html) on a phone. The line "Calls with a big class" should be green. If it is yellow, it says what is missing.
 
 Keep the secret to yourself. It belongs on the server only, never in the app or in this repository. Phones do not need it: they ask the class server, and it lets them send and take only inside the room they are in.
@@ -107,7 +107,7 @@ To set up another one:
 2. Copy the address Render gives it. It ends in `.onrender.com`.
 3. Put that address between the quotes in `public/config.json` and commit the change.
 
-After a change to `server.js`, `board.js`, `relay.js`, `sfu.js`, `purse.js` or `public/js/patch.js`, open the service on Render and choose **Manual Deploy > Deploy latest commit**, unless Render has already done it by itself. Lessons, games and everything else need nothing from it.
+After a change to `server.js`, `board.js`, `relay.js`, `sfu.js`, `purse.js` or `public/js/patch.js`, open the service on Render and choose **Manual Deploy > Deploy latest commit**. Render does it by itself if **Auto-Deploy** is set to **On Commit** in the service's **Settings**. [check.html](https://elighty01.github.io/Bodybase/check.html) says when the server is too old. Lessons, games and everything else need nothing from it.
 
 **The leaderboard** has three tables: today's ten, this week and all time. People join with a nickname. Those who type the same class name also get a table of their own. A free server forgets everything when it sleeps, so every phone keeps a copy of the table and hands it back when the server wakes. The server signs each row, and refuses a copy that somebody has changed. It cannot tell whether a phone reports honest points, so use the table for fun and not for marks. If the server is too old to have a table, phones that are open at the same time tell each other their points.
 
