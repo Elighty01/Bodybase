@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bodybase</title>
+<meta name="description" content="Learn anatomy on a real-time 3D body: peel it, slice it, take illustrated courses, and play or teach live with others.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062b29">
+<link rel="stylesheet" href="vendor/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","meshopt":"./vendor/meshopt_decoder.js"}}</script>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="modulepreload" href="vendor/meshopt_decoder.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/data.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/stage.js">
+<link rel="modulepreload" href="js/shaders.js">
+<link rel="modulepreload" href="js/tissues.js">
+<link rel="modulepreload" href="js/fx.js">
+<link rel="modulepreload" href="js/explore.js">
+<link rel="preload" href="data/core.json" as="fetch" crossorigin>
+<link rel="preload" href="models/atlas.json" as="fetch" crossorigin>
+<link rel="canonical" href="https://elighty01.github.io/Bodybase/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bodybase">
+<meta property="og:title" content="Bodybase: learn anatomy in 3D">
+<meta property="og:description" content="Learn anatomy on a 3D body: peel it from skin to skeleton, take illustrated courses, and play against friends.">
+<meta property="og:url" content="https://elighty01.github.io/Bodybase/">
+<meta property="og:image" content="https://elighty01.github.io/Bodybase/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D body, half skin and half muscle, beside the name Bodybase">
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="canvas" tabindex="0" aria-label="3D anatomy model. Drag to turn, pinch to zoom, tap a part to name it."></canvas><div id="overlay"></div></div>
+  <div id="busy" aria-hidden="true"><i></i></div>
+  <main id="view"></main>
+  <nav id="tabs" aria-label="Main"></nav>
+  <div id="toasts"></div>
+  <div id="boot"><h1>Bodybase</h1><p>The human body in 3D. Peel it, pull it apart, and play with it until you know it.</p><div class="bar"><i style="width:4%"></i></div></div>
+</div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-content:center;background:#0b3f3b;color:#f4ecdc;padding:24px">Bodybase needs JavaScript to draw the 3D body.</p></noscript>
+<script>
+/* Speaks up when the app itself does not arrive: a weak line, or a browser that is too old. Plain old JavaScript on purpose. */
+(function () {
+  var box = document.getElementById('boot'), S = window.HTMLScriptElement, old = !(S && S.supports && S.supports('importmap')), note;
+  function tell(text) {
+    if (!box || !box.parentNode || (!note && box.querySelector('button'))) return;
+    if (!note) {
+      note = document.createElement('p'); note.className = 'slow'; note.setAttribute('role', 'status'); box.appendChild(note);
+      var b = document.createElement('button'); b.className = 'btn red'; b.textContent = 'Try again'; b.onclick = function () { location.reload(); }; box.appendChild(b);
+      if (window.BODYBASE_HOSTED) { var a = document.createElement('a'); a.className = 'btn line'; a.href = 'check.html'; a.textContent = 'Check this phone'; box.appendChild(a); }
+    }
+    note.textContent = text;
+  }
+  var gone = function () { tell(old ? 'This browser is too old for Bodybase. Update it, or open this page in another browser.' : 'Bodybase did not load. Check your connection, then try again.'); };
+  addEventListener('error', function (e) { if ((e.target && e.target.tagName === 'SCRIPT') || (e.message && !window.bodybase)) gone(); }, true);
+  setTimeout(function () { if (window.bodybase || !old) tell('Your connection is slow. Bodybase is still loading.'); else gone(); }, 18000);
+})();
+</script>
+<script>window.BODYBASE_HOSTED = true;</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>

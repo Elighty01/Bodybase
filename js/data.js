@@ -1,0 +1,33 @@
+// Everything that is words: the model index, structure notes, topic sets and courses.
+import { rng } from './ui.js';
+export const D = { atlas: null, info: {}, sets: {}, courses: [], paths: {}, hide: {}, peel: [], games: null };
+const V = 'data/';
+async function get(f, n = 0) {                   // a weak line gets a second try, and a dead one is given up after a while
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 45000); let no = false;
+  try { const r = await fetch(f, { signal: c.signal }); if (!r.ok) { no = true; throw new Error(f + ' ' + r.status); } return await r.json(); } catch (e) { if (n || no) throw e; } finally { clearTimeout(t); }
+  await new Promise(s => setTimeout(s, 1200)); return get(f, n + 1);
+}
+export async function boot() { const [atlas, core] = await Promise.all([get('models/atlas.json'), get(V + 'core.json')]); D.atlas = atlas; Object.assign(D, core); return D; }
+const C = new Map(); export function course(id) { if (!C.has(id)) C.set(id, get(`${V}course-${id}.json`).catch(e => { C.delete(id); throw e; })); return C.get(id); }
+let games; export const loadGames = () => games ||= get(V + 'games.json').then(x => { D.games = x; return x; }).catch(e => { games = null; throw e; });       // the levels of every game
+let words; export const loadWords = () => words ||= get(V + 'words.json').catch(() => { words = null; return []; });
+let info; export const loadInfo = () => info ||= get(V + 'info.json').then(x => { D.info = x; return x; }).catch(e => { info = null; throw e; });
+export const SYS = { skeletal: 'Skeleton', muscular: 'Muscles', connective: 'Ligaments and fascia', arterial: 'Arteries', venous: 'Veins', cardiac: 'Heart', respiratory: 'Airways and lungs', digestive: 'Digestive', urinary: 'Urinary', endocrine: 'Glands', lymphatic: 'Lymphatic', nervous: 'Brain and nerves', sensory: 'Eye and ear', reproductive: 'Reproductive', integumentary: 'Skin and hair', micro: 'Under the microscope', medical: 'Medical object', analogy: 'Everyday object' };
+export const REGION = (p) => { const [x, y] = [Math.abs(p.c[0]), p.c[1]]; if (y > 1.49) return 'head'; if (y > 1.4 && x < .09) return 'neck'; if (x > .155 && y > .62) return 'arm'; if (y > 1.17) return 'chest'; if (y > .98) return 'abdomen'; if (y > .84 && x < .16) return 'pelvis'; return 'leg'; };
+// a note for any structure, even ones without a hand-written entry
+export function note(name, sys, space) { const i = (space && space !== 'body' && D.info[space + '|' + name]) || D.info[name]; if (i) return i; const w = { skeletal: 'Part of the skeleton.', muscular: 'A skeletal muscle.', arterial: 'An artery: it carries blood away from the heart.', venous: 'A vein: it returns blood towards the heart.', nervous: 'Part of the nervous system.', connective: 'Connective tissue that ties structures together.', digestive: 'Part of the digestive system.', respiratory: 'Part of the airways.', sensory: 'Part of a sense organ.', cardiac: 'Part of the heart.', urinary: 'Part of the urinary system.', reproductive: 'Part of the reproductive system.', endocrine: 'A gland that releases hormones into the blood.', lymphatic: 'Part of the lymphatic and immune system.', integumentary: 'Part of the body covering.' }; return { d: w[sys] || '', auto: true }; }
+export const lessonsWith = name => { const o = []; for (const c of D.courses) c.lessons.forEach((l, i) => { if (l.k?.includes(name)) o.push({ c, i, l }); }); return o; };
+
+// ---------- question maker: same seed, same questions, on every phone in the room ----------
+export const topics = () => Object.entries(D.sets).filter(([, s]) => s.t).map(([k, s]) => ({ k, ...s }));
+const uniq = a => [...new Set(a)]; let SO; const sysOf = n => { SO ||= new Map(D.atlas.structs.map(([k, s]) => [k.toLowerCase(), s])); return SO.get(n.replace(/^.*\|/, '').replace(/:[LR]$/, '').split(/[/+]/)[0].toLowerCase()); };
+export function members(k) { if (Array.isArray(k)) return k; const s = D.sets[k]; return s ? s.m : []; }
+export function makeQuestions({ seed, topic, kinds = ['find', 'name'], n = 10, custom, only }) {
+  const r = rng(seed), pool = uniq(only || custom || members(topic)), T = D.sets[topic] || {}, view = custom || only ? null : T.v, out = []; let bag = []; const next = () => { if (!bag.length) bag = r.shuffle(pool); return bag.pop(); };
+  const buried = new Set((D.hide[custom || only ? '*' : topic] || []).flatMap(x => [x, x.replace(/^.*\|/, '')]));   // cannot be tapped from any side, so ask for the name instead
+  let deal = [], last; const kind = () => { if (!deal.length) { deal = r.shuffle(kinds); if (deal[deal.length - 1] === last) deal.reverse(); } return last = deal.pop(); };   // every kind of question comes round before one repeats
+  for (let i = 0; i < Math.min(n, pool.length * kinds.length); i++) {
+    const k = kind(), t = next(); if (k === 'find' && !buried.has(t)) { out.push({ k, t, view }); continue; }
+    const sy = sysOf(t), kin = r.shuffle(pool.filter(x => x !== t)), near = [...kin.filter(x => sysOf(x) === sy), ...kin.filter(x => sysOf(x) !== sy)].slice(0, 3); if (near.length < 3) near.push(...r.shuffle([...new Set(D.atlas.structs.filter(s => s[1] === sy).map(s => s[0]))].filter(x => x !== t && !near.includes(x) && x !== t.replace(/^.*\|/, ''))).slice(0, 3 - near.length)); const o = r.shuffle([t, ...near]); out.push({ k: 'name', t, o, a: o.indexOf(t), view });
+  } return out;
+}
