@@ -56,6 +56,9 @@ export async function answer(r, id, x, m) {
   throw no('bad');
 }
 
+/** Somebody was shown out of the room: what they are still taking ends here. */
+export function cut(x) { const S = new Map(); for (const k of x.sfu?.takes.keys() || []) { const [s, mid] = k.split(' '); S.set(s, [...(S.get(s) || []), { mid }]); } x.sfu?.takes.clear(); for (const [s, tracks] of S) api('PUT', s + '/tracks/close', { tracks, force: true }).catch(e => console.error('The pictures of somebody who was shown out could not be stopped:', e.message)); }
+
 /** Counts what the video server sends out: every sound and picture that somebody takes, at its largest. rooms: all rooms. told(room) passes the new count on to the phones, which keep it for a server that forgets when it sleeps. */
 export function count(rooms, told, every = 10000) {
   if (!ID || !SECRET) return; let last = Date.now(), noted = 0; setInterval(() => {
